@@ -183,6 +183,39 @@
     a.click();
   }
 
+  function openInNewTab() {
+    const blob = new Blob([buildDoc()], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const win = window.open(url, "_blank");
+    if (!win) {
+      showToast("Popup blocked – allow popups for this site");
+      return;
+    }
+    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+    showToast("Opened in new tab");
+  }
+
+  function openLocalServerModal() {
+    const modal = document.getElementById("localServerModal");
+    if (modal) modal.classList.add("open");
+  }
+
+  function closeLocalServerModal() {
+    const modal = document.getElementById("localServerModal");
+    if (modal) modal.classList.remove("open");
+  }
+
+  function copyCommand(codeId) {
+    const el = document.getElementById(codeId);
+    if (!el) return;
+    const text = el.textContent.trim();
+    navigator.clipboard.writeText(text).then(function () {
+      showToast("Command copied");
+    }).catch(function () {
+      prompt("Copy this command:", text);
+    });
+  }
+
   function exportJson() {
     const data = {
       html: htmlEl.value,
@@ -400,7 +433,45 @@ async function doShare() {
   document.getElementById("btnRefresh").onclick = function () { runPreview({ record: false }); };
   document.getElementById("btnCopy").onclick = copyCode;
   document.getElementById("btnDownload").onclick = downloadFile;
+  document.getElementById("btnOpenTab").onclick = openInNewTab;
+  document.getElementById("btnLocalServer").onclick = openLocalServerModal;
   document.getElementById("btnExportJson").onclick = exportJson;
+
+  // Local server modal wiring
+  (function () {
+    const modal = document.getElementById("localServerModal");
+    const closeBtn = document.getElementById("localServerClose");
+    const downloadBtn = document.getElementById("localServerDownload");
+    const openTabBtn = document.getElementById("localServerOpenTab");
+    if (!modal) return;
+
+    if (closeBtn) closeBtn.onclick = closeLocalServerModal;
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeLocalServerModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeLocalServerModal();
+    });
+    if (downloadBtn) {
+      downloadBtn.onclick = function () {
+        downloadFile();
+        showToast("preview.html downloaded");
+      };
+    }
+    if (openTabBtn) {
+      openTabBtn.onclick = function () {
+        openInNewTab();
+        closeLocalServerModal();
+      };
+    }
+    modal.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        copyCommand(btn.getAttribute("data-copy"));
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+      });
+    });
+  })();
   document.getElementById("btnImportJson").onclick = function () {
     document.getElementById("importJsonFile").click();
   };

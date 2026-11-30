@@ -272,6 +272,103 @@
       .control-warning-content { padding: 27px 22px 22px; }
       .control-warning-actions { padding: 0 22px 22px; }
     }
+
+    /* Local Server modal */
+    .local-server-backdrop {
+      position: fixed; inset: 0; z-index: 10000; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(3, 7, 18, .78); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .local-server-backdrop.open { display: flex; }
+    .local-server-modal {
+      position: relative; width: min(100%, 480px); overflow: hidden;
+      border: 1px solid rgba(0, 212, 255, .28); border-radius: 24px;
+      background: linear-gradient(155deg, #172033 0%, #0b1220 62%, #111827 100%);
+      color: #f8fafc;
+      box-shadow: 0 30px 100px rgba(0,0,0,.58), 0 0 50px rgba(0,212,255,.1);
+      animation: localServerIn .22s ease-out;
+    }
+    @keyframes localServerIn {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .local-server-top {
+      padding: 26px 28px 14px; text-align: center; position: relative;
+    }
+    .local-server-close {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+      padding: 0; border-radius: 11px; color: #a8b4c7;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09);
+      font-size: 20px; cursor: pointer; line-height: 1;
+    }
+    .local-server-close:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .local-server-icon {
+      width: 60px; height: 60px; display: grid; place-items: center;
+      margin: 0 auto 14px; border-radius: 18px; font-size: 26px;
+      background: linear-gradient(140deg, rgba(0,212,255,.2), rgba(124,58,237,.2));
+      border: 1px solid rgba(0,212,255,.3); color: #00d4ff;
+    }
+    .local-server-modal h2 {
+      margin: 0 0 8px; font-size: 21px; letter-spacing: -.03em;
+    }
+    .local-server-subtitle {
+      color: #9aa9bd; font-size: 13px; line-height: 1.55; margin: 0;
+    }
+    .local-server-body { padding: 8px 28px 26px; }
+    .local-server-step {
+      display: flex; gap: 12px; align-items: flex-start;
+      margin-bottom: 16px; text-align: left;
+    }
+    .local-server-step-num {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+      display: grid; place-items: center; font-size: 12px; font-weight: 800;
+      background: rgba(0,212,255,.12); color: #00d4ff;
+      border: 1px solid rgba(0,212,255,.25);
+    }
+    .local-server-step-text {
+      flex: 1; font-size: 13px; color: #c8d6e8; line-height: 1.5;
+    }
+    .local-server-step-text strong { color: #f1f5f9; }
+    .local-server-cmd {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 8px; background: rgba(2,6,23,.7);
+      border: 1px solid rgba(148,163,184,.2); border-radius: 10px;
+      padding: 8px 10px 8px 12px;
+    }
+    .local-server-cmd code {
+      flex: 1; font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px; color: #67e8f9; word-break: break-all;
+    }
+    .local-server-cmd button {
+      flex-shrink: 0; padding: 5px 10px; font-size: 11px;
+      border-radius: 7px; white-space: nowrap;
+    }
+    .local-server-tip {
+      margin-top: 4px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(0,212,255,.06); border: 1px solid rgba(0,212,255,.15);
+      font-size: 12px; color: #9aa9bd; line-height: 1.55; text-align: left;
+    }
+    .local-server-tip strong { color: #67e8f9; }
+    .local-server-actions {
+      display: flex; gap: 10px; margin-top: 18px;
+    }
+    .local-server-actions button {
+      flex: 1; min-height: 44px; border-radius: 12px; font-size: 13px;
+    }
+    .local-server-download {
+      border: 0; color: #0f1419; font-weight: 800;
+      background: linear-gradient(105deg, #00d4ff, #7c3aed);
+    }
+    .local-server-download:hover { filter: brightness(1.08); }
+    .local-server-open-tab {
+      background: rgba(0,212,255,.1); border: 1px solid rgba(0,212,255,.3); color: #00d4ff;
+    }
+    @media (max-width: 520px) {
+      .local-server-top { padding: 24px 20px 12px; }
+      .local-server-body { padding: 6px 20px 22px; }
+      .local-server-actions { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
@@ -288,6 +385,8 @@
     <button type="button" id="btnRefresh">Refresh</button>
     <button type="button" id="btnCopy">Copy HTML</button>
     <button type="button" id="btnDownload">Download</button>
+    <button type="button" id="btnOpenTab">Open in new tab</button>
+    <button type="button" id="btnLocalServer">Local server</button>
     <button type="button" id="btnExportJson">Export JSON</button>
     <button type="button" id="btnImportJson">Import JSON</button>
     <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none">
@@ -385,6 +484,54 @@
       </div>
     </section>
   </div>
+  <!-- Local Server modal -->
+  <div class="local-server-backdrop" id="localServerModal" role="dialog" aria-modal="true" aria-labelledby="localServerTitle">
+    <section class="local-server-modal">
+      <div class="local-server-top">
+        <button type="button" class="local-server-close" id="localServerClose" aria-label="Close">×</button>
+        <div class="local-server-icon" aria-hidden="true">⌂</div>
+        <h2 id="localServerTitle">Run on Localhost</h2>
+        <p class="local-server-subtitle">Serve your current preview like VS Code Live Server so you can open it on any device.</p>
+      </div>
+      <div class="local-server-body">
+        <div class="local-server-step">
+          <div class="local-server-step-num">1</div>
+          <div class="local-server-step-text">
+            <strong>Download</strong> the current page as <code>preview.html</code>
+          </div>
+        </div>
+        <div class="local-server-step">
+          <div class="local-server-step-num">2</div>
+          <div class="local-server-step-text">
+            Put it in an empty folder, open a terminal there, then run one of these:
+            <div class="local-server-cmd">
+              <code id="cmdNpx">npx --yes serve -l 5500</code>
+              <button type="button" data-copy="cmdNpx">Copy</button>
+            </div>
+            <div class="local-server-cmd">
+              <code id="cmdPython">python -m http.server 5500</code>
+              <button type="button" data-copy="cmdPython">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="local-server-step">
+          <div class="local-server-step-num">3</div>
+          <div class="local-server-step-text">
+            Open <strong>http://localhost:5500/preview.html</strong> in your browser
+          </div>
+        </div>
+        <div class="local-server-tip">
+          <strong>Phone / other device:</strong> same Wi-Fi → use your computer’s IP<br>
+          e.g. <code>http://192.168.1.10:5500/preview.html</code>
+        </div>
+        <div class="local-server-actions">
+          <button type="button" class="local-server-download" id="localServerDownload">Download preview.html</button>
+          <button type="button" class="local-server-open-tab" id="localServerOpenTab">Open in new tab</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <script src="html-live.js"></script>
   <script>
     (() => {
