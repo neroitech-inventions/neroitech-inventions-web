@@ -1,0 +1,3024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM106YDX6N"></script>
+  
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QM106YDX6N');
+  </script>
+  <title>NeroiEdit - WordArt Studio</title>
+<link href="images/favicon.ico" rel="icon">  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Space+Grotesk:wght@300..700&family=Pacifico&family=Orbitron:wght@400..900&family=Playfair+Display:wght@400..900&family=Bebas+Neue&family=Press+Start+2P&family=Great+Vibes&family=Anton&family=Lobster&family=Righteous&family=Abril+Fatface&family=Monoton&family=Bangers&family=Comfortaa:wght@300..700&family=Oswald:wght@200..700&family=Cinzel:wght@400..900&family=Fredoka:wght@300..700&family=Russo+One&family=Teko:wght@300..700&family=Black+Ops+One&family=Audiowide&family=Permanent+Marker&family=Shadows+Into+Light&family=Dancing+Script:wght@400..700&family=Archivo+Black&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070c;
+      --panel: #0f0f16;
+      --border: rgba(255,255,255,0.09);
+      --text: #f2f2f7;
+      --muted: #8b8b9e;
+      --accent: #a78bfa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .app[data-view="preview"] { grid-template-columns: minmax(0, 1fr); }
+    .app[data-view="preview"] .sidebar { display: none; }
+    .app[data-view="edit"] { grid-template-columns: minmax(0, 1fr); }
+    .app[data-view="edit"] .preview-area { display: none; }
+    @media (max-width: 960px) {
+      .app { grid-template-columns: minmax(0, 1fr); }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        min-height: 0;
+        max-height: none;
+      }
+      .app[data-view="split"] .sidebar { display: flex; }
+      .app[data-view="split"] .preview-area { display: flex; }
+    }
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow-y: auto;
+      min-width: 0;
+      min-height: 0;
+      overscroll-behavior: contain;
+    }
+    .logo { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+    .view-switch { display: flex; gap: 5px; flex-shrink: 0; }
+    .view-switch .btn { width: auto; white-space: nowrap; }
+    .view-switch .btn.active { color: #fff; border-color: var(--accent); background: rgba(167,139,250,0.14); }
+    .logo-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #a78bfa, #f472b6);
+      display: grid; place-items: center; font-size: 14px;
+    }
+    .logo h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; }
+    .logo span { font-size: 0.6rem; color: var(--muted); }
+    label {
+      display: block; font-size: 0.63rem; font-weight: 600;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px;
+    }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; background: #16161f; border: 1px solid var(--border);
+      border-radius: 7px; color: var(--text); padding: 7px 9px;
+      font-family: inherit; font-size: 0.83rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 48px; }
+    .row { display: flex; gap: 6px; }
+    .row > * { flex: 1; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 11px; border-radius: 7px; font-size: 0.82rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; border: none; transition: all 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #a78bfa, #c084fc); color: white; width: 100%;
+      box-shadow: 0 4px 12px rgba(167,139,250,0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--muted); border: 1px solid var(--border); width: 100%;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .btn-sm { padding: 5px 8px; font-size: 0.73rem; }
+    .btn-row { display: flex; gap: 6px; }
+    .btn-row .btn { flex: 1; }
+    .pos-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+    .pos-btns .btn { flex: 1; min-width: 0; padding: 5px 4px; font-size: 0.7rem; }
+    .upload-zone {
+      border: 1.5px dashed var(--border); border-radius: 8px; padding: 10px;
+      text-align: center; cursor: pointer; transition: all 0.2s; background: #12121a;
+      font-size: 0.74rem; color: var(--muted);
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--accent); background: rgba(167,139,250,0.06); color: #c4b5fd;
+    }
+    .upload-zone input { display: none; }
+    .img-preview-thumb {
+      width: 100%; max-height: 56px; object-fit: contain; border-radius: 4px;
+      margin-top: 5px; display: none;
+    }
+    .hint { font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
+
+    .powered {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .powered a {
+      color: #c4b5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .powered a:hover { text-decoration: underline; color: #e9d5ff; }
+
+    .section-title {
+      font-size: 0.66rem; font-weight: 700; color: #a1a1b5; text-transform: uppercase;
+      letter-spacing: 0.05em; margin: 2px 0 1px; padding-top: 5px; border-top: 1px solid var(--border);
+    }
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      background: #08080e;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    .preview-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 14px; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap;
+    }
+    .preview-toolbar h2 { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+    .stage-wrap {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: auto;
+      position: relative;
+    }
+    #stage {
+      position: relative; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 20px 50px -12px rgba(0,0,0,0.7);
+      background: #0a0a12; width: 640px; height: 400px; max-width: 95%;
+      transition: background 0.25s;
+    }
+    #bgImage {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; pointer-events: none; display: none;
+    }
+    #userImage {
+      position: absolute; cursor: grab; max-width: none; user-select: none;
+      display: none; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,0.4); border-radius: 3px;
+    }
+    #userImage:active { cursor: grabbing; }
+    #userImage.selected { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    #wordArt {
+      position: absolute;
+      z-index: 10;
+      font-size: clamp(1.4rem, 5vw, 3.4rem);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      padding: 8px 12px;
+      max-width: 90%;
+      word-break: break-word;
+      user-select: none;
+      cursor: grab;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    #wordArt:active { cursor: grabbing; }
+    #wordArt[data-motion-cursor="1"]::after {
+      content: "|";
+      display: inline-block;
+      margin-left: 0.04em;
+      color: currentColor;
+      animation: motionCursorBlink 0.7s steps(2, start) infinite;
+    }
+    @keyframes motionCursorBlink { to { opacity: 0; } }
+    #wordArt.selected {
+      outline: 2px dashed rgba(167,139,250,0.7);
+      outline-offset: 6px;
+    }
+
+    /* Used while exporting so text can be measured without animation offsets */
+    #wordArt.exporting, #wordArt.exporting * { animation: none !important; }
+
+    /* Fonts */
+    .font-space { font-family: 'Space Grotesk', sans-serif; }
+    .font-pacifico { font-family: 'Pacifico', cursive; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; letter-spacing: 0.04em; }
+    .font-playfair { font-family: 'Playfair Display', serif; }
+    .font-bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; }
+    .font-pixel { font-family: 'Press Start 2P', system-ui; font-size: clamp(0.75rem, 2.6vw, 1.5rem) !important; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-anton { font-family: 'Anton', sans-serif; letter-spacing: 0.02em; }
+    .font-lobster { font-family: 'Lobster', cursive; }
+    .font-righteous { font-family: 'Righteous', sans-serif; }
+    .font-abril { font-family: 'Abril Fatface', serif; }
+    .font-monoton { font-family: 'Monoton', cursive; }
+    .font-bangers { font-family: 'Bangers', cursive; letter-spacing: 0.03em; }
+    .font-comfortaa { font-family: 'Comfortaa', sans-serif; }
+    .font-oswald { font-family: 'Oswald', sans-serif; letter-spacing: 0.03em; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-fredoka { font-family: 'Fredoka', sans-serif; }
+    .font-russo { font-family: 'Russo One', sans-serif; }
+    .font-teko { font-family: 'Teko', sans-serif; letter-spacing: 0.03em; }
+    .font-blackops { font-family: 'Black Ops One', cursive; }
+    .font-audiowide { font-family: 'Audiowide', cursive; }
+    .font-marker { font-family: 'Permanent Marker', cursive; }
+    .font-shadows { font-family: 'Shadows Into Light', cursive; }
+    .font-dancing { font-family: 'Dancing Script', cursive; }
+    .font-archivo { font-family: 'Archivo Black', sans-serif; }
+    .font-alfa { font-family: 'Alfa Slab One', serif; }
+
+    /* Styles */
+    .style-custom-solid { color: var(--custom-text, #a78bfa); }
+    .style-custom-gradient {
+      background: linear-gradient(90deg, var(--custom-g1, #a78bfa), var(--custom-g2, #f472b6));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .style-gradient {
+      background: linear-gradient(90deg, #a78bfa, #f472b6, #38bdf8, #a78bfa);
+      background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .style-neon {
+      color: #e0e7ff;
+      text-shadow: 0 0 7px #fff, 0 0 14px #a78bfa, 0 0 28px #a78bfa, 0 0 48px #7c3aed;
+    }
+    .style-fire {
+      background: linear-gradient(180deg, #fef08a, #f97316, #dc2626);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(249,115,22,0.5));
+    }
+    .style-ice {
+      background: linear-gradient(180deg, #e0f2fe, #38bdf8, #0284c7);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 12px rgba(56,189,248,0.45));
+    }
+    .style-chrome {
+      background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 45%, #e2e8f0 55%, #64748b 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .style-retro { color: #f472b6; text-shadow: 3px 3px 0 #7c3aed, 6px 6px 0 #1e1b4b; }
+    .style-outline { color: transparent; -webkit-text-stroke: 2px #a78bfa; }
+    .style-soft { color: #fce7f3; text-shadow: 0 0 26px rgba(244,114,182,0.65); }
+    .style-white { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+    .style-black { color: #111; text-shadow: 0 1px 0 rgba(255,255,255,0.2); }
+    .style-gold {
+      background: linear-gradient(180deg, #fef9c3, #fbbf24, #b45309);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(251,191,36,0.4));
+    }
+    .style-matrix { color: #4ade80; text-shadow: 0 0 10px #22c55e, 0 0 20px #16a34a; }
+    .style-sunset {
+      background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .style-cyber {
+      color: #22d3ee;
+      text-shadow: 0 0 8px #06b6d4, 0 0 20px #0891b2, 2px 2px 0 #0e7490;
+    }
+    .style-blood { color: #fecaca; text-shadow: 0 0 12px #ef4444, 0 0 24px #b91c1c; }
+
+    /* Animations */
+    .anim-none { animation: none; }
+    .anim-gradient-shift { animation: gradientShift 4s linear infinite; }
+    @keyframes gradientShift { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    .anim-pulse { animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.05); } }
+    .anim-glow { animation: glowPulse 2.5s ease-in-out infinite; }
+    @keyframes glowPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
+    .anim-float { animation: floatY 3.5s ease-in-out infinite; }
+    @keyframes floatY { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 12px)); } }
+    .anim-wave span { display: inline-block; animation: wave 1.4s ease-in-out infinite; }
+    @keyframes wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .anim-glitch { animation: glitch 2.8s infinite; }
+    @keyframes glitch {
+      0%, 90%, 100% { transform: translate(-50%, -50%); }
+      92% { transform: translate(calc(-50% - 2px), calc(-50% + 1px)); text-shadow: 2px 0 #f472b6, -2px 0 #38bdf8; }
+      96% { transform: translate(calc(-50% - 1px), calc(-50% + 2px)); }
+    }
+    .anim-bounce { animation: bounce 1.8s ease infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, -50%); }
+      30% { transform: translate(-50%, calc(-50% - 16px)); }
+      50% { transform: translate(-50%, -50%); }
+      70% { transform: translate(-50%, calc(-50% - 7px)); }
+    }
+    .anim-spin { animation: spinSlow 8s linear infinite; }
+    @keyframes spinSlow { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+    .anim-shake { animation: shake 0.55s ease-in-out infinite; }
+    @keyframes shake {
+      0%, 100% { transform: translate(-50%, -50%); }
+      25% { transform: translate(calc(-50% - 4px), -50%); }
+      75% { transform: translate(calc(-50% + 4px), -50%); }
+    }
+    .anim-hue { animation: hueRotate 6s linear infinite; }
+    @keyframes hueRotate { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+    .anim-zoom { animation: zoomInOut 3s ease-in-out infinite; }
+    @keyframes zoomInOut {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+    .anim-flip { animation: flipY 4s ease-in-out infinite; }
+    @keyframes flipY {
+      0%, 100% { transform: translate(-50%, -50%) rotateY(0deg); }
+      50% { transform: translate(-50%, -50%) rotateY(180deg); }
+    }
+    .anim-swing { animation: swing 2.5s ease-in-out infinite; }
+    @keyframes swing {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-4deg); }
+      50% { transform: translate(-50%, -50%) rotate(4deg); }
+    }
+    .anim-heartbeat { animation: heartbeat 1.4s ease-in-out infinite; }
+    @keyframes heartbeat {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      15% { transform: translate(-50%, -50%) scale(1.12); }
+      30% { transform: translate(-50%, -50%) scale(1); }
+      45% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+    .anim-blur { animation: blurPulse 3s ease-in-out infinite; }
+    @keyframes blurPulse {
+      0%, 100% { filter: blur(0px); }
+      50% { filter: blur(2.5px); }
+    }
+    .anim-slide { animation: slideX 3s ease-in-out infinite; }
+    @keyframes slideX {
+      0%, 100% { transform: translate(-50%, -50%); }
+      50% { transform: translate(calc(-50% + 12px), -50%); }
+    }
+
+    /* When free-dragged (no centered transform) */
+    #wordArt.free-pos { transform: none !important; }
+    #wordArt.free-pos.anim-pulse { animation: pulseFree 2.2s ease-in-out infinite; }
+    @keyframes pulseFree { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    #wordArt.free-pos.anim-float { animation: floatFree 3.5s ease-in-out infinite; }
+    @keyframes floatFree { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    #wordArt.free-pos.anim-bounce { animation: bounceFree 1.8s ease infinite; }
+    @keyframes bounceFree {
+      0%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-16px); }
+      50% { transform: translateY(0); }
+      70% { transform: translateY(-7px); }
+    }
+    #wordArt.free-pos.anim-zoom { animation: zoomFree 3s ease-in-out infinite; }
+    @keyframes zoomFree { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    #wordArt.free-pos.anim-heartbeat { animation: heartFree 1.4s ease-in-out infinite; }
+    @keyframes heartFree {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.12); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+    }
+    #wordArt.free-pos.anim-spin { animation: spinFree 8s linear infinite; }
+    @keyframes spinFree { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    #wordArt.free-pos.anim-swing { animation: swingFree 2.5s ease-in-out infinite; }
+    @keyframes swingFree { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    #wordArt.free-pos.anim-shake { animation: shakeFree 0.55s ease-in-out infinite; }
+    @keyframes shakeFree {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    #wordArt.free-pos.anim-slide { animation: slideFree 3s ease-in-out infinite; }
+    @keyframes slideFree { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+    #wordArt.free-pos.anim-glitch { animation: glitchFree 2.8s infinite; }
+    @keyframes glitchFree {
+      0%, 90%, 100% { transform: none; }
+      92% { transform: translate(-2px, 1px); }
+      96% { transform: translate(-1px, 2px); }
+    }
+    #wordArt.free-pos.anim-flip { animation: flipFree 4s ease-in-out infinite; }
+
+    #designLayers { position:absolute; inset:0; z-index:12; pointer-events:none; }
+    .design-item { position:absolute; pointer-events:auto; cursor:move; user-select:none; touch-action:none;
+      display:grid; place-items:center; min-width:28px; min-height:28px; box-sizing:border-box; }
+    .design-item.selected { outline:2px dashed var(--accent); outline-offset:3px; }
+    .design-item .resize-knob { position:absolute; width:11px; height:11px; right:-6px; bottom:-6px;
+      border-radius:50%; background:#fff; border:2px solid #8b5cf6; cursor:nwse-resize; }
+    .editor-tools { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .editor-tools select { width:auto; flex:1; min-width:90px; }
+    .editor-tools button { flex:1; min-width:48px; }
+    .guide-line {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+    }
+    .guide-line.v {
+      top: 0; bottom: 0; width: 1px;
+      background: rgba(244, 114, 182, 0.85);
+      box-shadow: 0 0 6px rgba(244, 114, 182, 0.6);
+    }
+    .guide-line.h {
+      left: 0; right: 0; height: 1px;
+      background: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+    }
+    .guide-line.show { display: block; }
+    .guide-badge {
+      position: absolute;
+      z-index: 21;
+      pointer-events: none;
+      display: none;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: Inter, system-ui, sans-serif;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(15,15,22,0.9);
+      color: #f9a8d4;
+      border: 1px solid rgba(244,114,182,0.4);
+      white-space: nowrap;
+    }
+    .guide-badge.show { display: block; }
+
+    @keyframes flipFree {
+      0%, 100% { transform: rotateY(0deg); }
+      50% { transform: rotateY(180deg); }
+    }
+
+    @media (max-width: 960px) {
+      .app { height: 100vh; height: 100dvh; }
+      .sidebar { height: 100%; }
+      .preview-area { height: 100%; }
+      .preview-toolbar { padding: 8px 10px; }
+      .preview-toolbar h2 { max-width: 100%; }
+      .stage-wrap { padding: 10px; }
+      .view-switch .btn { padding: 5px 7px; font-size: 0.68rem; }
+    }
+    @media (max-width: 420px) {
+      .logo { align-items: flex-start; flex-direction: column; }
+      .logo .view-switch { width: 100%; }
+      .logo .view-switch .btn { flex: 1; }
+      .preview-toolbar { align-items: flex-start; flex-direction: column; }
+    }
+  
+/* ── Modern responsive editor refresh ───────────────────────────── */
+:root {
+  --bg:#101116; --panel:#17191f; --border:rgba(255,255,255,.085);
+  --text:#f4f5f8; --muted:#9297a5; --accent:#8b7cff;
+  --surface:#20232b; --surface-hover:#292d37;
+}
+html,body { width:100%; height:100%; overflow:hidden; }
+body { background:#101116; }
+.app {
+  grid-template-columns: minmax(270px,310px) minmax(0,1fr);
+  background:#101116; gap:0;
+}
+.sidebar {
+  padding:18px 16px 22px; gap:14px; background:#17191f;
+  border-right:1px solid rgba(255,255,255,.075);
+  scrollbar-width:thin; scrollbar-color:#3a3d48 transparent;
+}
+.logo { padding:2px 2px 12px; border-bottom:1px solid var(--border); }
+.logo h1 { font-size:1.05rem; letter-spacing:-.035em; }
+.logo-icon { width:36px;height:36px;border-radius:11px; }
+.section-title {
+  color:#c0c4d0; font-size:.68rem; letter-spacing:.09em;
+  padding-top:14px; margin-top:3px; border-top:1px solid rgba(255,255,255,.07);
+}
+label { font-size:.66rem; letter-spacing:.065em; color:#aeb3c0; margin-bottom:6px; }
+input[type="text"], input[type="number"], select, textarea {
+  background:#20232b; border:1px solid #303440; border-radius:9px;
+  min-height:36px; padding:8px 10px; color:#f4f5f8;
+  transition:border-color .16s, box-shadow .16s, background .16s;
+}
+textarea { min-height:76px; }
+input:focus,select:focus,textarea:focus {
+  border-color:#8b7cff; box-shadow:0 0 0 3px rgba(139,124,255,.13); outline:none;
+}
+.btn {
+  border-radius:9px; min-height:34px; padding:8px 11px;
+  transition:background .16s,border-color .16s,transform .16s;
+}
+.btn-ghost { background:#20232b; color:#c5c9d3; border:1px solid #343844; }
+.btn-ghost:hover { background:#2a2e38; color:#fff; border-color:#4b5060; }
+.btn-primary {
+  background:linear-gradient(135deg,#8274ff,#a18bff); border:0;
+  box-shadow:0 7px 22px rgba(130,116,255,.2);
+}
+.btn-primary:hover { transform:translateY(-1px); }
+.upload-zone { border:1px dashed #454958; background:#1d2027; border-radius:11px; padding:16px 10px; }
+.preview-area { background:#111318; }
+.preview-toolbar {
+  min-height:58px; padding:10px 18px; background:#17191f;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.preview-toolbar h2 { color:#c0c4cf; font-size:.8rem; }
+.stage-wrap {
+  padding:clamp(12px,2.4vw,30px);
+  background-color:#111318;
+  background-image:radial-gradient(rgba(255,255,255,.075) .7px,transparent .7px);
+  background-size:18px 18px;
+}
+#stage {
+  max-width:min(100%, 1120px); max-height:100%;
+  border-radius:5px; box-shadow:0 28px 80px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.1);
+}
+.sidebar .editor-tools {
+  display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:0 !important;
+  background:transparent; border:0 !important;
+}
+.sidebar .editor-tools select { width:100%; min-width:0; min-height:34px; }
+.sidebar .editor-tools .btn { white-space:nowrap; min-width:0; }
+#undoBtn,#redoBtn { min-width:78px; }
+.powered { padding-top:16px; }
+.mobile-panel-head,.mobile-tools-trigger { display:none; }
+
+/* Mid-size tablets: keep the canvas as the primary workspace. */
+@media (max-width:960px) {
+  .app,.app[data-view="edit"],.app[data-view="preview"],.app[data-view="split"] {
+    display:block; position:relative; width:100%; height:100dvh; overflow:hidden;
+  }
+  .app .preview-area { display:flex !important; position:absolute; inset:0; width:100%; height:100%; }
+  .app .sidebar {
+    display:flex !important; position:fixed; z-index:100; top:0; bottom:0; left:0;
+    width:min( min(88vw,370px), 100% ); height:100dvh; max-height:100dvh;
+    overflow-y:auto; overscroll-behavior:contain;
+    box-shadow:24px 0 70px rgba(0,0,0,.5);
+    transform:translateX(-110%); visibility:hidden;
+    transition:transform .24s ease,visibility .24s;
+    padding:14px 15px calc(22px + env(safe-area-inset-bottom));
+  }
+  .app.mobile-panel-open .sidebar { transform:translateX(0); visibility:visible; }
+  .app.mobile-panel-open::after {
+    content:""; position:fixed; z-index:90; inset:0;
+    background:rgba(4,5,9,.62); backdrop-filter:blur(3px);
+  }
+  .mobile-panel-head {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:2px 2px 10px; border-bottom:1px solid var(--border);
+  }
+  .mobile-panel-title { font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#c6c9d4; }
+  .mobile-close-btn {
+    width:34px;height:34px;border-radius:9px;border:1px solid #393d49;
+    background:#242731;color:#fff;font-size:23px;line-height:1;cursor:pointer;
+  }
+  .mobile-tools-trigger { display:inline-flex; }
+  .preview-toolbar { padding:9px 12px; min-height:54px; }
+  .preview-toolbar h2 { display:none; }
+  .preview-toolbar > div { width:100%; justify-content:flex-end; gap:6px !important; }
+  .preview-toolbar .view-switch { display:none; }
+  .stage-wrap { padding:12px; padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
+  #stage { max-width:100%; }
+  .sidebar .editor-tools { gap:6px; }
+  .sidebar .editor-tools select { min-width:0; font-size:.75rem; }
+  .sidebar .editor-tools button { min-width:0; font-size:.72rem; }
+}
+@media (max-width:540px) {
+  .preview-toolbar { padding:8px 9px; }
+  .preview-toolbar > div { justify-content:space-between; }
+  #undoBtn,#redoBtn { min-width:0; padding:7px 9px; }
+  #resLabel { font-size:.68rem !important; }
+  .sidebar .editor-tools { display:grid; grid-template-columns:1fr 1fr; }
+  .sidebar .editor-tools select { width:100%; min-width:0; }
+  .sidebar .editor-tools button { width:100%; }
+  .sidebar .editor-tools input[type="color"] { width:100% !important; height:34px !important; }
+  .stage-wrap { padding:8px; }
+  #stage { border-radius:3px; }
+  .sidebar { gap:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
+}
+
+
+/* Modern app-wide dialogs */
+.app-dialog-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,6,12,.68);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.app-dialog-backdrop.is-open{display:flex;animation:dialogFade .18s ease-out}
+.app-dialog{width:min(100%,440px);padding:26px;border:1px solid rgba(255,255,255,.11);border-radius:20px;background:linear-gradient(145deg,#20222c,#151720);box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 0 1px rgba(139,124,255,.08);color:#f5f6fb;animation:dialogPop .22s cubic-bezier(.2,.8,.2,1);font-family:Inter,system-ui,sans-serif}
+.app-dialog-icon{width:44px;height:44px;display:grid;place-items:center;margin-bottom:17px;border-radius:14px;background:rgba(139,124,255,.15);color:#b6aaff;font-size:21px}
+.app-dialog[data-kind="confirm"] .app-dialog-icon{background:rgba(251,191,36,.12);color:#fbbf24}
+.app-dialog h2{font-size:1.12rem;letter-spacing:-.03em;margin:0 0 8px;font-weight:700}
+.app-dialog p{font-size:.9rem;line-height:1.65;color:#aeb3c2;margin:0;overflow-wrap:anywhere}
+.app-dialog input{width:100%;margin-top:17px;padding:12px 13px;border:1px solid #3a3e4c;border-radius:11px;background:#11141c;color:#fff;font:inherit;outline:none}
+.app-dialog input:focus{border-color:#9284ff;box-shadow:0 0 0 3px rgba(139,124,255,.17)}
+.app-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px}
+.app-dialog-btn{min-width:94px;padding:10px 15px;border-radius:10px;border:1px solid #393d4b;background:#282c37;color:#e8eaf1;font:600 .84rem Inter,system-ui,sans-serif;cursor:pointer;transition:.16s}
+.app-dialog-btn:hover{background:#343947}
+.app-dialog-btn.primary{border-color:transparent;background:linear-gradient(135deg,#8274ff,#a18bff);color:#fff;box-shadow:0 5px 16px rgba(130,116,255,.22)}
+.app-dialog-btn.danger{background:#dc535f;color:#fff;border-color:transparent}
+.app-dialog-btn:focus-visible{outline:3px solid rgba(174,160,255,.65);outline-offset:2px}
+@keyframes dialogFade{from{opacity:0}to{opacity:1}}
+@keyframes dialogPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.app-dialog{padding:22px;border-radius:17px}.app-dialog-actions{flex-direction:column-reverse}.app-dialog-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.app-dialog-backdrop,.app-dialog{animation:none}}
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="mobile-panel-head">
+        <span class="mobile-panel-title">Editor tools</span>
+        <button class="mobile-close-btn" id="mobileToolsClose" type="button" aria-label="Close tools">×</button>
+      </div>
+      <div class="logo">
+<!---        <div class="logo-icon"></div>-->
+        <div>
+          <h1>WordArt Studio</h1>
+          <span></span>
+        </div>
+        <div class="view-switch" aria-label="Workspace view">
+          <button class="btn btn-ghost btn-sm active" type="button" data-view="edit">Edit</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-view="preview">Preview</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-view="split">Split</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label style="display:flex;align-items:center;justify-content:space-between">Your Text
+          <span style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0">
+            <input id="showTextToggle" type="checkbox" checked style="width:auto;accent-color:#a78bfa"> Hide
+            <button class="btn btn-ghost btn-sm" type="button" id="removeTextBtn">Remove text</button>
+          </span>
+        </label>
+        <textarea id="textInput" placeholder="Type something cool...">NEON DREAMS</textarea>
+      </div>
+
+      <div class="row">
+        <div class="control-group">
+          <label>Font <span style="float:right;font-weight:500;text-transform:none;letter-spacing:0;"><label for="fontFile" style="cursor:pointer;color:#c4b5fd;text-transform:none;font-size:0.65rem;">+ Import</label></span></label>
+          <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" style="display:none">
+          <select id="fontSelect">
+            <option value="font-space">Space Grotesk</option>
+            <option value="font-orbitron">Orbitron</option>
+            <option value="font-bebas">Bebas Neue</option>
+            <option value="font-anton">Anton</option>
+            <option value="font-oswald">Oswald</option>
+            <option value="font-archivo">Archivo Black</option>
+            <option value="font-russo">Russo One</option>
+            <option value="font-teko">Teko</option>
+            <option value="font-blackops">Black Ops One</option>
+            <option value="font-audiowide">Audiowide</option>
+            <option value="font-alfa">Alfa Slab</option>
+            <option value="font-playfair">Playfair</option>
+            <option value="font-abril">Abril Fatface</option>
+            <option value="font-cinzel">Cinzel</option>
+            <option value="font-pacifico">Pacifico</option>
+            <option value="font-script">Great Vibes</option>
+            <option value="font-lobster">Lobster</option>
+            <option value="font-dancing">Dancing Script</option>
+            <option value="font-righteous">Righteous</option>
+            <option value="font-monoton">Monoton</option>
+            <option value="font-bangers">Bangers</option>
+            <option value="font-marker">Permanent Marker</option>
+            <option value="font-shadows">Shadows Into Light</option>
+            <option value="font-fredoka">Fredoka</option>
+            <option value="font-comfortaa">Comfortaa</option>
+            <option value="font-pixel">Pixel</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Style</label>
+          <select id="styleSelect">
+            <option value="style-gradient">Rainbow</option>
+            <option value="style-neon">Neon</option>
+            <option value="style-fire">Fire</option>
+            <option value="style-ice">Ice</option>
+            <option value="style-chrome">Chrome</option>
+            <option value="style-gold">Gold</option>
+            <option value="style-sunset">Sunset</option>
+            <option value="style-matrix">Matrix</option>
+            <option value="style-cyber">Cyber</option>
+            <option value="style-blood">Blood</option>
+            <option value="style-retro">Retro</option>
+            <option value="style-outline">Outline</option>
+            <option value="style-soft">Soft Glow</option>
+            <option value="style-white">White</option>
+            <option value="style-black">Black</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="control-group">
+          <label>Animation</label>
+          <select id="animSelect">
+            <option value="anim-none">None</option>
+            <option value="anim-gradient-shift">Gradient Shift</option>
+            <option value="anim-pulse">Pulse</option>
+            <option value="anim-glow">Glow</option>
+            <option value="anim-float">Float</option>
+            <option value="anim-wave">Wave Letters</option>
+            <option value="anim-bounce">Bounce</option>
+            <option value="anim-zoom">Zoom</option>
+            <option value="anim-heartbeat">Heartbeat</option>
+            <option value="anim-swing">Swing</option>
+            <option value="anim-glitch">Glitch</option>
+            <option value="anim-shake">Shake</option>
+            <option value="anim-hue">Hue Rotate</option>
+            <option value="anim-spin">Spin</option>
+            <option value="anim-flip">Flip</option>
+            <option value="anim-slide">Slide</option>
+            <option value="anim-blur">Blur Pulse</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Text Size</label>
+          <input type="range" id="sizeRange" min="30" max="160" value="90" style="width:100%;accent-color:#a78bfa;margin-top:5px;">
+        </div>
+      </div>
+
+
+      <div class="section-title">Text Motion · Enter / Exit</div>
+      <div class="row">
+        <div class="control-group">
+          <label>Playback</label>
+          <select id="motionMode">
+            <option value="enter">Enter only</option>
+            <option value="exit">Exit only</option>
+            <option value="both" selected>Enter + Exit</option>
+            <option value="loop">Loop (enter + exit)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Enter Effect</label>
+          <select id="enterEffect">
+            <option value="none">None (no enter effect)</option>
+            <option value="fade">Fade In</option>
+            <option value="slide-up" selected>Slide Up</option>
+            <option value="slide-down">Slide Down</option>
+            <option value="slide-left">Slide From Left</option>
+            <option value="slide-right">Slide From Right</option>
+            <option value="zoom">Zoom In</option>
+            <option value="pop">Pop / Spring</option>
+            <option value="blur">Blur Reveal</option>
+            <option value="typewriter">Typewriter</option>
+            <option value="typewriter-cursor">Typewriter + Cursor</option>
+            <option value="wipe">Wipe Reveal</option>
+            <option value="rotate">Rotate In</option>
+            <option value="flip">Flip In</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="control-group">
+          <label>Exit Effect</label>
+          <select id="exitEffect">
+            <option value="none">None (no exit effect)</option>
+            <option value="fade">Fade Out</option>
+            <option value="slide-down" selected>Slide Down</option>
+            <option value="slide-up">Slide Up</option>
+            <option value="slide-left">Slide To Left</option>
+            <option value="slide-right">Slide To Right</option>
+            <option value="zoom">Zoom Out</option>
+            <option value="shrink">Shrink</option>
+            <option value="blur">Blur Away</option>
+            <option value="typewriter">Reverse Typewriter</option>
+            <option value="wipe">Wipe Out</option>
+            <option value="rotate">Rotate Out</option>
+            <option value="flip">Flip Out</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Duration (secs)</label>
+          <input type="number" id="motionDuration" min="0.2" max="10" step="0.1" value="1.2">
+        </div>
+      </div>
+      <div class="row">
+        <div class="control-group">
+          <label>Hold (secs)</label>
+          <input type="number" id="motionHold" min="0" max="30" step="0.5" value="1">
+        </div>
+        <div class="control-group">
+          <label>Start Delay (secs)</label>
+          <input type="number" id="motionDelay" min="0" max="10" step="0.1" value="0">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm" type="button" id="replayMotionBtn">↻ Replay text motion</button>
+      </div>
+      <div class="hint">Enter and exit motion also render in MP4. Loop repeats continuously.</div>
+
+      <div class="row">
+        <div class="control-group">
+          <label>Font Weight <span id="weightVal" style="float:right;font-weight:500;text-transform:none;letter-spacing:0;color:#c4b5fd;">700</span></label>
+          <input type="range" id="weightRange" min="100" max="900" step="100" value="700" style="width:100%;accent-color:#a78bfa;margin-top:5px;">
+          <div class="hint" id="weightHint"></div>
+        </div>
+      </div>
+
+      <div class="section-title">Custom Colors</div>
+      <div class="row">
+        <div class="control-group">
+          <label>Text Color</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="color" id="textColor" value="#a78bfa" style="width:36px;height:30px;padding:0;border:none;background:transparent;cursor:pointer;">
+            <input type="text" id="textColorHex" value="#a78bfa" placeholder="#hex" style="flex:1;">
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Use custom text</label>
+          <select id="textColorMode">
+            <option value="style">Use Style above</option>
+            <option value="solid">Solid color</option>
+            <option value="gradient">Custom gradient</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" id="textGradRow" style="display:none;">
+        <div class="control-group">
+          <label>Grad From</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="color" id="textGrad1" value="#a78bfa" style="width:36px;height:30px;padding:0;border:none;background:transparent;cursor:pointer;">
+            <input type="text" id="textGrad1Hex" value="#a78bfa" style="flex:1;">
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Grad To</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="color" id="textGrad2" value="#f472b6" style="width:36px;height:30px;padding:0;border:none;background:transparent;cursor:pointer;">
+            <input type="text" id="textGrad2Hex" value="#f472b6" style="flex:1;">
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="control-group">
+          <label>BG Color</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="color" id="bgColor" value="#0a0a10" style="width:36px;height:30px;padding:0;border:none;background:transparent;cursor:pointer;">
+            <input type="text" id="bgColorHex" value="#0a0a10" placeholder="#hex" style="flex:1;">
+          </div>
+        </div>
+        <div class="control-group">
+          <label>BG Mode</label>
+          <select id="bgColorMode">
+            <option value="preset">Use preset above</option>
+            <option value="solid">Solid color</option>
+            <option value="gradient">Custom gradient</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" id="bgGradRow" style="display:none;">
+        <div class="control-group">
+          <label>BG Grad From</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="color" id="bgGrad1" value="#1a0533" style="width:36px;height:30px;padding:0;border:none;background:transparent;cursor:pointer;">
+            <input type="text" id="bgGrad1Hex" value="#1a0533" style="flex:1;">
+          </div>
+        </div>
+        <div class="control-group">
+          <label>BG Grad To</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="color" id="bgGrad2" value="#0f172a" style="width:36px;height:30px;padding:0;border:none;background:transparent;cursor:pointer;">
+            <input type="text" id="bgGrad2Hex" value="#0f172a" style="flex:1;">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Text Position</div>
+      <div class="pos-btns">
+        <button class="btn btn-ghost btn-sm" data-pos="center">Center</button>
+        <button class="btn btn-ghost btn-sm" data-pos="left">Left</button>
+        <button class="btn btn-ghost btn-sm" data-pos="right">Right</button>
+        <button class="btn btn-ghost btn-sm" data-pos="top">Top</button>
+        <button class="btn btn-ghost btn-sm" data-pos="bottom">Bottom</button>
+      </div>
+      <div class="hint">Or drag the text freely on the canvas</div>
+
+      <div class="section-title">Image</div>
+
+      <div class="control-group">
+        <label>Upload Image</label>
+        <div class="upload-zone" id="uploadZone">
+          <div>Drop image here or click</div>
+          <input type="file" id="imageInput" accept="image/*">
+          <img id="thumb" class="img-preview-thumb" alt="">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="control-group">
+          <label>Image Scale %</label>
+          <input type="number" id="imgScale" value="40" min="5" max="300">
+        </div>
+        <div class="control-group">
+          <label>Opacity %</label>
+          <input type="number" id="imgOpacity" value="100" min="5" max="100">
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" id="centerImgBtn">Center Img</button>
+        <button class="btn btn-ghost btn-sm" id="removeImgBtn">Remove</button>
+      </div>
+      <div class="hint">Drag the image on the canvas to position it</div>
+
+      <div class="section-title">Design Elements</div>
+      <div class="editor-tools" aria-label="Design element tools">
+        <select id="iconChoice" aria-label="Choose icon"><option>★</option><option>♥</option><option>✦</option><option>⚡</option><option>☀</option><option>☾</option><option>✿</option><option>🔥</option><option>☁</option><option>➜</option><option>✓</option><option>✚</option><option>❖</option><option>🎨</option><option>🎯</option><option>💎</option></select>
+        <button class="btn btn-ghost btn-sm" id="addIconBtn" type="button">＋ Icon</button>
+        <select id="shapeChoice" aria-label="Choose shape"><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="triangle">Triangle</option><option value="line">Line</option></select>
+        <button class="btn btn-ghost btn-sm" id="addShapeBtn" type="button">＋ Shape</button>
+        <input id="layerColor" type="color" value="#a78bfa" title="Selected layer color" style="width:34px;height:30px;background:transparent;border:0">
+        <button class="btn btn-ghost btn-sm" id="deleteLayerBtn" type="button">Delete layer</button>
+      </div>
+      <div class="hint">Add and manage icons or shapes on the canvas</div>
+
+      <div class="section-title">Canvas & Export</div>
+
+      <div class="control-group">
+        <label>Background</label>
+        <select id="bgSelect">
+          <optgroup label="Solid Colors">
+            <option value="bg-black">Black</option>
+            <option value="bg-white">White</option>
+            <option value="bg-dark">Dark Gray</option>
+            <option value="bg-gray">Gray</option>
+            <option value="bg-red">Red</option>
+            <option value="bg-blue">Blue</option>
+            <option value="bg-green">Green</option>
+            <option value="bg-purple">Purple</option>
+            <option value="bg-pink">Pink</option>
+            <option value="bg-orange">Orange</option>
+            <option value="bg-teal">Teal</option>
+            <option value="bg-yellow">Yellow</option>
+            <option value="bg-navy">Navy</option>
+            <option value="bg-maroon">Maroon</option>
+          </optgroup>
+          <optgroup label="Atmosphere">
+            <option value="bg-neon" selected>Neon Atmosphere</option>
+            <option value="bg-grid">Grid</option>
+          </optgroup>
+          <optgroup label="Gradients">
+            <option value="bg-gradient1">Purple Dream</option>
+            <option value="bg-gradient2">Steel</option>
+            <option value="bg-gradient3">Ember</option>
+            <option value="bg-gradient4">Teal Depth</option>
+            <option value="bg-gradient5">Soft Pink</option>
+            <option value="bg-gradient6">Ocean Violet</option>
+            <option value="bg-gradient7">Midnight Blue</option>
+            <option value="bg-gradient8">Sunset Fire</option>
+            <option value="bg-gradient9">Forest</option>
+            <option value="bg-gradient10">Candy</option>
+          </optgroup>
+          <optgroup label="Image">
+            <option value="bg-image">Uploaded Image as BG</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="control-group">
+          <label>Width (px)</label>
+          <input type="number" id="resW" value="1280" min="200" max="8000" step="10">
+        </div>
+        <div class="control-group">
+          <label>Height (px)</label>
+          <input type="number" id="resH" value="720" min="200" max="8000" step="10">
+        </div>
+      </div>
+      <div class="hint">The PNG is exported at exactly this size (up to 8000 px per side)</div>
+      <button class="btn btn-ghost btn-sm" id="matchImgSizeBtn" style="margin-top:5px;" title="Set Width/Height to your uploaded image's full resolution">Use uploaded image's full size</button>
+
+      <div class="btn-row" style="margin-top:5px;">
+        <button class="btn btn-ghost" id="newWorkBtn" title="Reset everything">New Work</button>
+        <button class="btn btn-ghost" id="randomBtn">Random</button>
+      </div>
+      <button class="btn btn-primary" id="downloadBtn" style="margin-top:6px;">Download PNG</button>
+
+      <div class="section-title">Video (MP4)</div>
+      <div class="row">
+        <div class="control-group">
+          <label>Length (s)</label>
+          <input type="number" id="vidDur" value="5" min="1" max="60" step="0.5">
+        </div>
+        <div class="control-group">
+          <label>Frame rate</label>
+          <select id="vidFps">
+            <option value="24">24 fps</option>
+            <option value="30" selected>30 fps</option>
+            <option value="60">60 fps</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Quality</label>
+          <select id="vidQuality">
+            <option value="normal">Normal</option>
+            <option value="high" selected>High</option>
+            <option value="max">Max</option>
+          </select>
+        </div>
+      </div>
+      <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:0.72rem;cursor:pointer;margin-top:2px;">
+        <input type="checkbox" id="vidSnap" checked style="width:auto;accent-color:#a78bfa;"> Snap length to whole loops (seamless loop)
+      </label>
+      <div class="hint" id="vidHint"></div>
+      <div class="hint">Every frame is drawn at full Width × Height (not screen-recorded), so text stays razor sharp.</div>
+      <button class="btn btn-primary" id="downloadMp4Btn" style="margin-top:6px;">Download MP4</button>
+      <div class="hint" id="saveHint" style="margin-top:4px;">Autosaved locally</div>
+      <div class="powered">
+        Powered by <a href="https://niti.com.ng/" target="_blank" rel="noopener noreferrer">Neroitech Inventions</a>
+      </div>
+    </aside>
+
+    <main class="preview-area">
+      <div class="preview-toolbar">
+        <h2>Live Preview · Drag text or image freely</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" id="undoBtn" type="button" title="Undo (Ctrl+Z)">↶ Undo</button>
+          <button class="btn btn-ghost btn-sm" id="redoBtn" type="button" title="Redo (Ctrl+Y)">↷ Redo</button>
+          <div class="view-switch" aria-label="Workspace view">
+            <button class="btn btn-ghost btn-sm" type="button" data-view="edit">Edit</button>
+            <button class="btn btn-ghost btn-sm active" type="button" data-view="preview">Preview</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-view="split">Split</button>
+          </div>
+          <div style="font-size:0.73rem;color:var(--muted);" id="resLabel">1280 × 720</div>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <div id="stage">
+          <img id="bgImage" alt="">
+          <img id="userImage" alt="">
+          <div id="designLayers" aria-label="Design elements"></div>
+          <div id="wordArt" class="font-space style-gradient anim-gradient-shift">NEON DREAMS</div>
+          <div class="guide-line v" id="guideV"></div>
+          <div class="guide-line h" id="guideH"></div>
+          <div class="guide-line v" id="guideObjV"></div>
+          <div class="guide-line h" id="guideObjH"></div>
+          <div class="guide-badge" id="guideBadge"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- mp4-muxer (MIT, (c) 2023 Vanilagy) - inlined so MP4 export works offline -->
+  <script>
+"use strict";var Mp4Muxer=(()=>{var we=Object.defineProperty,nt=Object.getOwnPropertyDescriptor,ot=Object.getOwnPropertyNames,ht=Object.prototype.hasOwnProperty,lt=(e,t)=>{for(var s in t)we(e,s,{get:t[s],enumerable:!0})},ft=(e,t,s,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let a of ot(t))!ht.call(e,a)&&a!==s&&we(e,a,{get:()=>t[a],enumerable:!(r=nt(t,a))||r.enumerable});return e},ut=e=>ft(we({},"__esModule",{value:!0}),e),ve=(e,t,s)=>{if(!t.has(e))throw TypeError("Cannot "+s)},i=(e,t,s)=>(ve(e,t,"read from private field"),s?s.call(e):t.get(e)),d=(e,t,s)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,s)},y=(e,t,s,r)=>(ve(e,t,"write to private field"),r?r.call(e,s):t.set(e,s),s),dt=(e,t,s,r)=>({set _(a){y(e,t,a,s)},get _(){return i(e,t,r)}}),m=(e,t,s)=>(ve(e,t,"access private method"),s),Re={};lt(Re,{ArrayBufferTarget:()=>qe,FileSystemWritableFileStreamTarget:()=>Xe,Muxer:()=>pi,StreamTarget:()=>Se});var p=new Uint8Array(8),O=new DataView(p.buffer),C=e=>[(e%256+256)%256],c=e=>(O.setUint16(0,e,!1),[p[0],p[1]]),mt=e=>(O.setInt16(0,e,!1),[p[0],p[1]]),Pe=e=>(O.setUint32(0,e,!1),[p[1],p[2],p[3]]),n=e=>(O.setUint32(0,e,!1),[p[0],p[1],p[2],p[3]]),pt=e=>(O.setInt32(0,e,!1),[p[0],p[1],p[2],p[3]]),x=e=>(O.setUint32(0,Math.floor(e/2**32),!1),O.setUint32(4,e,!1),[p[0],p[1],p[2],p[3],p[4],p[5],p[6],p[7]]),ge=e=>(O.setInt16(0,2**8*e,!1),[p[0],p[1]]),A=e=>(O.setInt32(0,2**16*e,!1),[p[0],p[1],p[2],p[3]]),ye=e=>(O.setInt32(0,2**30*e,!1),[p[0],p[1],p[2],p[3]]),z=(e,t=!1)=>{let s=Array(e.length).fill(null).map((r,a)=>e.charCodeAt(a));return t&&s.push(0),s},te=e=>e&&e[e.length-1],Ce=e=>{let t;for(let s of e)(!t||s.presentationTimestamp>t.presentationTimestamp)&&(t=s);return t},B=(e,t,s=!0)=>{let r=e*t;return s?Math.round(r):r},Le=e=>{let t=e*(Math.PI/180),s=Math.cos(t),r=Math.sin(t);return[s,r,0,-r,s,0,0,0,1]},Ve=Le(0),je=e=>[A(e[0]),A(e[1]),ye(e[2]),A(e[3]),A(e[4]),ye(e[5]),A(e[6]),A(e[7]),ye(e[8])],X=e=>!e||typeof e!="object"?e:Array.isArray(e)?e.map(X):Object.fromEntries(Object.entries(e).map(([t,s])=>[t,X(s)])),V=e=>e>=0&&e<2**32,g=(e,t,s)=>({type:e,contents:t&&new Uint8Array(t.flat(10)),children:s}),w=(e,t,s,r,a)=>g(e,[C(t),Pe(s),r??[]],a),ct=e=>{let t=512;return e.fragmented?g("ftyp",[z("iso5"),n(t),z("iso5"),z("iso6"),z("mp41")]):g("ftyp",[z("isom"),n(t),z("isom"),e.holdsAvc?z("avc1"):[],z("mp41")])},Te=e=>({type:"mdat",largeSize:e}),wt=e=>({type:"free",size:e}),ie=(e,t,s=!1)=>g("moov",null,[vt(t,e),...e.map(r=>gt(r,t)),s?Ht(e):null]),vt=(e,t)=>{let s=B(Math.max(0,...t.filter(l=>l.samples.length>0).map(l=>{const u=Ce(l.samples);return u.presentationTimestamp+u.duration})),Oe),r=Math.max(...t.map(l=>l.id))+1,a=!V(e)||!V(s),o=a?x:n;return w("mvhd",+a,0,[o(e),o(e),n(Oe),o(s),A(1),ge(1),Array(10).fill(0),je(Ve),Array(24).fill(0),n(r)])},gt=(e,t)=>g("trak",null,[yt(e,t),Ct(e,t)]),yt=(e,t)=>{let s=Ce(e.samples),r=B(s?s.presentationTimestamp+s.duration:0,Oe),a=!V(t)||!V(r),o=a?x:n,l;return e.info.type==="video"?l=typeof e.info.rotation=="number"?Le(e.info.rotation):e.info.rotation:l=Ve,w("tkhd",+a,3,[o(t),o(t),n(e.id),n(0),o(r),Array(8).fill(0),c(0),c(0),ge(e.info.type==="audio"?1:0),c(0),je(l),A(e.info.type==="video"?e.info.width:0),A(e.info.type==="video"?e.info.height:0)])},Ct=(e,t)=>g("mdia",null,[Tt(e,t),St(e.info.type==="video"?"vide":"soun"),bt(e)]),Tt=(e,t)=>{let s=Ce(e.samples),r=B(s?s.presentationTimestamp+s.duration:0,e.timescale),a=!V(t)||!V(r),o=a?x:n;return w("mdhd",+a,0,[o(t),o(t),n(e.timescale),o(r),c(21956),c(0)])},St=e=>w("hdlr",0,0,[z("mhlr"),z(e),n(0),n(0),n(0),z("mp4-muxer-hdlr",!0)]),bt=e=>g("minf",null,[e.info.type==="video"?_t():kt(),zt(),At(e)]),_t=()=>w("vmhd",0,1,[c(0),c(0),c(0),c(0)]),kt=()=>w("smhd",0,0,[c(0),c(0)]),zt=()=>g("dinf",null,[Et()]),Et=()=>w("dref",0,0,[n(1)],[Ot()]),Ot=()=>w("url ",0,1),At=e=>{const t=e.compositionTimeOffsetTable.length>1||e.compositionTimeOffsetTable.some(s=>s.sampleCompositionTimeOffset!==0);return g("stbl",null,[Bt(e),Rt(e),Pt(e),Lt(e),Vt(e),jt(e),t?$t(e):null])},Bt=e=>w("stsd",0,0,[n(1)],[e.info.type==="video"?Mt(ti[e.info.codec],e):Wt(si[e.info.codec],e)]),Mt=(e,t)=>g(e,[Array(6).fill(0),c(1),c(0),c(0),Array(12).fill(0),c(t.info.width),c(t.info.height),n(4718592),n(4718592),n(0),c(1),Array(32).fill(0),c(24),mt(65535)],[ii[t.info.codec](t)]),It=e=>e.info.decoderConfig&&g("avcC",[...new Uint8Array(e.info.decoderConfig.description)]),Dt=e=>e.info.decoderConfig&&g("hvcC",[...new Uint8Array(e.info.decoderConfig.description)]),Ut=e=>{if(!e.info.decoderConfig)return null;let t=e.info.decoderConfig;if(!t.colorSpace)throw new Error("'colorSpace' is required in the decoder config for VP9.");let s=t.codec.split("."),r=Number(s[1]),a=Number(s[2]),u=(Number(s[3])<<4)+(0<<1)+Number(t.colorSpace.fullRange);return w("vpcC",1,0,[C(r),C(a),C(u),C(2),C(2),C(2),c(0)])},xt=()=>{let s=(1<<7)+1;return g("av1C",[s,0,0,0])},Wt=(e,t)=>g(e,[Array(6).fill(0),c(1),c(0),c(0),n(0),c(t.info.numberOfChannels),c(16),c(0),c(0),A(t.info.sampleRate)],[ri[t.info.codec](t)]),Nt=e=>{let t=new Uint8Array(e.info.decoderConfig.description);return w("esds",0,0,[n(58753152),C(32+t.byteLength),c(1),C(0),n(75530368),C(18+t.byteLength),C(64),C(21),Pe(0),n(130071),n(130071),n(92307584),C(t.byteLength),...t,n(109084800),C(1),C(2)])},Ft=e=>{let t=3840,s=0;const r=e.info.decoderConfig?.description;if(r){if(r.byteLength<18)throw new TypeError("Invalid decoder description provided for Opus; must be at least 18 bytes long.");const a=ArrayBuffer.isView(r)?new DataView(r.buffer,r.byteOffset,r.byteLength):new DataView(r);t=a.getUint16(10,!0),s=a.getInt16(14,!0)}return g("dOps",[C(0),C(e.info.numberOfChannels),c(t),n(e.info.sampleRate),ge(s),C(0)])},Rt=e=>w("stts",0,0,[n(e.timeToSampleTable.length),e.timeToSampleTable.map(t=>[n(t.sampleCount),n(t.sampleDelta)])]),Pt=e=>{if(e.samples.every(s=>s.type==="key"))return null;let t=[...e.samples.entries()].filter(([,s])=>s.type==="key");return w("stss",0,0,[n(t.length),t.map(([s])=>n(s+1))])},Lt=e=>w("stsc",0,0,[n(e.compactlyCodedChunkTable.length),e.compactlyCodedChunkTable.map(t=>[n(t.firstChunk),n(t.samplesPerChunk),n(1)])]),Vt=e=>w("stsz",0,0,[n(0),n(e.samples.length),e.samples.map(t=>n(t.size))]),jt=e=>e.finalizedChunks.length>0&&te(e.finalizedChunks).offset>=2**32?w("co64",0,0,[n(e.finalizedChunks.length),e.finalizedChunks.map(t=>x(t.offset))]):w("stco",0,0,[n(e.finalizedChunks.length),e.finalizedChunks.map(t=>n(t.offset))]),$t=e=>w("ctts",0,0,[n(e.compositionTimeOffsetTable.length),e.compositionTimeOffsetTable.map(t=>[n(t.sampleCount),n(t.sampleCompositionTimeOffset)])]),Ht=e=>g("mvex",null,e.map(qt)),qt=e=>w("trex",0,0,[n(e.id),n(1),n(0),n(0),n(0)]),$e=(e,t)=>g("moof",null,[Xt(e),...t.map(Gt)]),Xt=e=>w("mfhd",0,0,[n(e)]),He=e=>{let t=0,s=0,r=0,a=0,o=e.type==="delta";return s|=+o,o?t|=1:t|=2,t<<24|s<<16|r<<8|a},Gt=e=>g("traf",null,[Zt(e),Kt(e),Qt(e)]),Zt=e=>{let t=0;t|=8,t|=16,t|=32,t|=131072;let s=e.currentChunk.samples[1]??e.currentChunk.samples[0],r={duration:s.timescaleUnitsToNextSample,size:s.size,flags:He(s)};return w("tfhd",0,t,[n(e.id),n(r.duration),n(r.size),n(r.flags)])},Kt=e=>w("tfdt",1,0,[x(B(e.currentChunk.startTimestamp,e.timescale))]),Qt=e=>{let t=e.currentChunk.samples.map(D=>D.timescaleUnitsToNextSample),s=e.currentChunk.samples.map(D=>D.size),r=e.currentChunk.samples.map(He),a=e.currentChunk.samples.map(D=>B(D.presentationTimestamp-D.decodeTimestamp,e.timescale)),o=new Set(t),l=new Set(s),u=new Set(r),v=new Set(a),b=u.size===2&&r[0]!==r[1],U=o.size>1,ee=l.size>1,rt=!b&&u.size>1,at=v.size>1||[...v].some(D=>D!==0),L=0;return L|=1,L|=4*+b,L|=256*+U,L|=512*+ee,L|=1024*+rt,L|=2048*+at,w("trun",1,L,[n(e.currentChunk.samples.length),n(e.currentChunk.offset-e.currentChunk.moofOffset||0),b?n(r[0]):[],e.currentChunk.samples.map((D,ce)=>[U?n(t[ce]):[],ee?n(s[ce]):[],rt?n(r[ce]):[],at?pt(a[ce]):[]])])},Jt=e=>g("mfra",null,[...e.map(Yt),ei()]),Yt=(e,t)=>w("tfra",1,0,[n(e.id),n(63),n(e.finalizedChunks.length),e.finalizedChunks.map(r=>[x(B(r.startTimestamp,e.timescale)),x(r.moofOffset),n(t+1),n(1),n(1)])]),ei=()=>w("mfro",0,0,[n(0)]),ti={avc:"avc1",hevc:"hvc1",vp9:"vp09",av1:"av01"},ii={avc:It,hevc:Dt,vp9:Ut,av1:xt},si={aac:"mp4a",opus:"Opus"},ri={aac:Nt,opus:Ft},ai=Symbol("isTarget"),se=class{},qe=class extends se{constructor(){super(...arguments),this.buffer=null}},Se=class extends se{constructor(e){if(super(),this.options=e,typeof e!="object")throw new TypeError("StreamTarget requires an options object to be passed to its constructor.");if(e.onData){if(typeof e.onData!="function")throw new TypeError("options.onData, when provided, must be a function.");if(e.onData.length<2)throw new TypeError("options.onData, when provided, must be a function that takes in at least two arguments (data and position). Ignoring the position argument, which specifies the byte offset at which the data is to be written, can lead to broken outputs.")}if(e.chunked!==void 0&&typeof e.chunked!="boolean")throw new TypeError("options.chunked, when provided, must be a boolean.");if(e.chunkSize!==void 0&&(!Number.isInteger(e.chunkSize)||e.chunkSize<=0))throw new TypeError("options.chunkSize, when provided, must be a positive integer.")}},Xe=class extends se{constructor(e,t){if(super(),this.stream=e,this.options=t,!(e instanceof FileSystemWritableFileStream))throw new TypeError("FileSystemWritableFileStreamTarget requires a FileSystemWritableFileStream instance.");if(t!==void 0&&typeof t!="object")throw new TypeError("FileSystemWritableFileStreamTarget's options, when provided, must be an object.");if(t&&t.chunkSize!==void 0&&(!Number.isInteger(t.chunkSize)||t.chunkSize<=0))throw new TypeError("options.chunkSize, when provided, must be a positive integer")}},W,j,be=class{constructor(){this.pos=0,d(this,W,new Uint8Array(8)),d(this,j,new DataView(i(this,W).buffer)),this.offsets=new WeakMap}seek(e){this.pos=e}writeU32(e){i(this,j).setUint32(0,e,!1),this.write(i(this,W).subarray(0,4))}writeU64(e){i(this,j).setUint32(0,Math.floor(e/2**32),!1),i(this,j).setUint32(4,e,!1),this.write(i(this,W).subarray(0,8))}writeAscii(e){for(let t=0;t<e.length;t++)i(this,j).setUint8(t%8,e.charCodeAt(t)),t%8===7&&this.write(i(this,W));e.length%8!==0&&this.write(i(this,W).subarray(0,e.length%8))}writeBox(e){if(this.offsets.set(e,this.pos),e.contents&&!e.children)this.writeBoxHeader(e,e.size??e.contents.byteLength+8),this.write(e.contents);else{let t=this.pos;if(this.writeBoxHeader(e,0),e.contents&&this.write(e.contents),e.children)for(let a of e.children)a&&this.writeBox(a);let s=this.pos,r=e.size??s-t;this.seek(t),this.writeBoxHeader(e,r),this.seek(s)}}writeBoxHeader(e,t){this.writeU32(e.largeSize?1:t),this.writeAscii(e.type),e.largeSize&&this.writeU64(t)}measureBoxHeader(e){return 8+(e.largeSize?8:0)}patchBox(e){let t=this.pos;this.seek(this.offsets.get(e)),this.writeBox(e),this.seek(t)}measureBox(e){if(e.contents&&!e.children)return this.measureBoxHeader(e)+e.contents.byteLength;{let t=this.measureBoxHeader(e);if(e.contents&&(t+=e.contents.byteLength),e.children)for(let s of e.children)s&&(t+=this.measureBox(s));return t}}};W=new WeakMap,j=new WeakMap;var re,N,G,Z,ae,_e,ni=class extends be{constructor(e){super(),d(this,ae),d(this,re,void 0),d(this,N,new ArrayBuffer(2**16)),d(this,G,new Uint8Array(i(this,N))),d(this,Z,0),y(this,re,e)}write(e){m(this,ae,_e).call(this,this.pos+e.byteLength),i(this,G).set(e,this.pos),this.pos+=e.byteLength,y(this,Z,Math.max(i(this,Z),this.pos))}finalize(){m(this,ae,_e).call(this,this.pos),i(this,re).buffer=i(this,N).slice(0,Math.max(i(this,Z),this.pos))}};re=new WeakMap,N=new WeakMap,G=new WeakMap,Z=new WeakMap,ae=new WeakSet,_e=function(e){let t=i(this,N).byteLength;for(;t<e;)t*=2;if(t===i(this,N).byteLength)return;let s=new ArrayBuffer(t),r=new Uint8Array(s);r.set(i(this,G),0),y(this,N,s),y(this,G,r)};var ne,F,Ge=class extends be{constructor(e){super(),d(this,ne,void 0),d(this,F,[]),y(this,ne,e)}write(e){i(this,F).push({data:e.slice(),start:this.pos}),this.pos+=e.byteLength}flush(){if(i(this,F).length===0)return;let e=[],t=[...i(this,F)].sort((s,r)=>s.start-r.start);e.push({start:t[0].start,size:t[0].data.byteLength});for(let s=1;s<t.length;s++){let r=e[e.length-1],a=t[s];a.start<=r.start+r.size?r.size=Math.max(r.size,a.start+a.data.byteLength-r.start):e.push({start:a.start,size:a.data.byteLength})}for(let s of e){s.data=new Uint8Array(s.size);for(let r of i(this,F))s.start<=r.start&&r.start<s.start+s.size&&s.data.set(r.data,r.start-s.start);i(this,ne).options.onData?.(s.data,s.start)}i(this,F).length=0}finalize(){}};ne=new WeakMap,F=new WeakMap;var oi=2**24,hi=2,oe,E,_,he,ke,ze,Ze,Ee,Ke,K,le,Qe=class extends be{constructor(e){if(super(),d(this,he),d(this,ze),d(this,Ee),d(this,K),d(this,oe,void 0),d(this,E,void 0),d(this,_,[]),y(this,oe,e),y(this,E,e.options?.chunkSize??oi),!Number.isInteger(i(this,E))||i(this,E)<2**10)throw new Error("Invalid StreamTarget options: chunkSize must be an integer not smaller than 1024.")}write(e){m(this,he,ke).call(this,e,this.pos),m(this,K,le).call(this),this.pos+=e.byteLength}finalize(){m(this,K,le).call(this,!0)}};oe=new WeakMap,E=new WeakMap,_=new WeakMap,he=new WeakSet,ke=function(e,t){let s=i(this,_).findIndex(u=>u.start<=t&&t<u.start+i(this,E));s===-1&&(s=m(this,Ee,Ke).call(this,t));let r=i(this,_)[s],a=t-r.start,o=e.subarray(0,Math.min(i(this,E)-a,e.byteLength));r.data.set(o,a);let l={start:a,end:a+o.byteLength};if(m(this,ze,Ze).call(this,r,l),r.written[0].start===0&&r.written[0].end===i(this,E)&&(r.shouldFlush=!0),i(this,_).length>hi){for(let u=0;u<i(this,_).length-1;u++)i(this,_)[u].shouldFlush=!0;m(this,K,le).call(this)}o.byteLength<e.byteLength&&m(this,he,ke).call(this,e.subarray(o.byteLength),t+o.byteLength)},ze=new WeakSet,Ze=function(e,t){let s=0,r=e.written.length-1,a=-1;for(;s<=r;){let o=Math.floor(s+(r-s+1)/2);e.written[o].start<=t.start?(s=o+1,a=o):r=o-1}for(e.written.splice(a+1,0,t),(a===-1||e.written[a].end<t.start)&&a++;a<e.written.length-1&&e.written[a].end>=e.written[a+1].start;)e.written[a].end=Math.max(e.written[a].end,e.written[a+1].end),e.written.splice(a+1,1)},Ee=new WeakSet,Ke=function(e){let s={start:Math.floor(e/i(this,E))*i(this,E),data:new Uint8Array(i(this,E)),written:[],shouldFlush:!1};return i(this,_).push(s),i(this,_).sort((r,a)=>r.start-a.start),i(this,_).indexOf(s)},K=new WeakSet,le=function(e=!1){for(let t=0;t<i(this,_).length;t++){let s=i(this,_)[t];if(!(!s.shouldFlush&&!e)){for(let r of s.written)i(this,oe).options.onData?.(s.data.subarray(r.start,r.end),s.start+r.start);i(this,_).splice(t--,1)}}};var li=class extends Qe{constructor(e){super(new Se({onData:(t,s)=>e.stream.write({type:"write",data:t,position:s}),chunkSize:e.options?.chunkSize}))}},Oe=1e3,fi=["avc","hevc","vp9","av1"],ui=["aac","opus"],di=2082844800,mi=["strict","offset","cross-track-offset"],h,f,fe,k,S,T,$,H,Ae,R,P,Q,Be,Je,Me,Ye,Ie,et,De,tt,Ue,it,ue,xe,M,I,We,st,J,de,me,Ne,q,Y,pe,Fe,pi=class{constructor(e){if(d(this,Be),d(this,Me),d(this,Ie),d(this,De),d(this,Ue),d(this,ue),d(this,M),d(this,We),d(this,J),d(this,me),d(this,q),d(this,pe),d(this,h,void 0),d(this,f,void 0),d(this,fe,void 0),d(this,k,void 0),d(this,S,null),d(this,T,null),d(this,$,Math.floor(Date.now()/1e3)+di),d(this,H,[]),d(this,Ae,1),d(this,R,[]),d(this,P,[]),d(this,Q,!1),m(this,Be,Je).call(this,e),e.video=X(e.video),e.audio=X(e.audio),e.fastStart=X(e.fastStart),this.target=e.target,y(this,h,{firstTimestampBehavior:"strict",...e}),e.target instanceof qe)y(this,f,new ni(e.target));else if(e.target instanceof Se)y(this,f,e.target.options?.chunked?new Qe(e.target):new Ge(e.target));else if(e.target instanceof Xe)y(this,f,new li(e.target));else throw new Error(`Invalid target: ${e.target}`);m(this,De,tt).call(this),m(this,Me,Ye).call(this)}addVideoChunk(e,t,s,r){if(!(e instanceof EncodedVideoChunk))throw new TypeError("addVideoChunk's first argument (sample) must be of type EncodedVideoChunk.");if(t&&typeof t!="object")throw new TypeError("addVideoChunk's second argument (meta), when provided, must be an object.");if(s!==void 0&&(!Number.isFinite(s)||s<0))throw new TypeError("addVideoChunk's third argument (timestamp), when provided, must be a non-negative real number.");if(r!==void 0&&!Number.isFinite(r))throw new TypeError("addVideoChunk's fourth argument (compositionTimeOffset), when provided, must be a real number.");let a=new Uint8Array(e.byteLength);e.copyTo(a),this.addVideoChunkRaw(a,e.type,s??e.timestamp,e.duration,t,r)}addVideoChunkRaw(e,t,s,r,a,o){if(!(e instanceof Uint8Array))throw new TypeError("addVideoChunkRaw's first argument (data) must be an instance of Uint8Array.");if(t!=="key"&&t!=="delta")throw new TypeError("addVideoChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(s)||s<0)throw new TypeError("addVideoChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(r)||r<0)throw new TypeError("addVideoChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&typeof a!="object")throw new TypeError("addVideoChunkRaw's fifth argument (meta), when provided, must be an object.");if(o!==void 0&&!Number.isFinite(o))throw new TypeError("addVideoChunkRaw's sixth argument (compositionTimeOffset), when provided, must be a real number.");if(m(this,pe,Fe).call(this),!i(this,h).video)throw new Error("No video track declared.");if(typeof i(this,h).fastStart=="object"&&i(this,S).samples.length===i(this,h).fastStart.expectedVideoChunks)throw new Error(`Cannot add more video chunks than specified in 'fastStart' (${i(this,h).fastStart.expectedVideoChunks}).`);let l=m(this,ue,xe).call(this,i(this,S),e,t,s,r,a,o);if(i(this,h).fastStart==="fragmented"&&i(this,T)){for(;i(this,P).length>0&&i(this,P)[0].decodeTimestamp<=l.decodeTimestamp;){let u=i(this,P).shift();m(this,M,I).call(this,i(this,T),u)}l.decodeTimestamp<=i(this,T).lastDecodeTimestamp?m(this,M,I).call(this,i(this,S),l):i(this,R).push(l)}else m(this,M,I).call(this,i(this,S),l)}addAudioChunk(e,t,s){if(!(e instanceof EncodedAudioChunk))throw new TypeError("addAudioChunk's first argument (sample) must be of type EncodedAudioChunk.");if(t&&typeof t!="object")throw new TypeError("addAudioChunk's second argument (meta), when provided, must be an object.");if(s!==void 0&&(!Number.isFinite(s)||s<0))throw new TypeError("addAudioChunk's third argument (timestamp), when provided, must be a non-negative real number.");let r=new Uint8Array(e.byteLength);e.copyTo(r),this.addAudioChunkRaw(r,e.type,s??e.timestamp,e.duration,t)}addAudioChunkRaw(e,t,s,r,a){if(!(e instanceof Uint8Array))throw new TypeError("addAudioChunkRaw's first argument (data) must be an instance of Uint8Array.");if(t!=="key"&&t!=="delta")throw new TypeError("addAudioChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(s)||s<0)throw new TypeError("addAudioChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(r)||r<0)throw new TypeError("addAudioChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&typeof a!="object")throw new TypeError("addAudioChunkRaw's fifth argument (meta), when provided, must be an object.");if(m(this,pe,Fe).call(this),!i(this,h).audio)throw new Error("No audio track declared.");if(typeof i(this,h).fastStart=="object"&&i(this,T).samples.length===i(this,h).fastStart.expectedAudioChunks)throw new Error(`Cannot add more audio chunks than specified in 'fastStart' (${i(this,h).fastStart.expectedAudioChunks}).`);let o=m(this,ue,xe).call(this,i(this,T),e,t,s,r,a);if(i(this,h).fastStart==="fragmented"&&i(this,S)){for(;i(this,R).length>0&&i(this,R)[0].decodeTimestamp<=o.decodeTimestamp;){let l=i(this,R).shift();m(this,M,I).call(this,i(this,S),l)}o.decodeTimestamp<=i(this,S).lastDecodeTimestamp?m(this,M,I).call(this,i(this,T),o):i(this,P).push(o)}else m(this,M,I).call(this,i(this,T),o)}finalize(){if(i(this,Q))throw new Error("Cannot finalize a muxer more than once.");if(i(this,h).fastStart==="fragmented"){for(let t of i(this,R))m(this,M,I).call(this,i(this,S),t);for(let t of i(this,P))m(this,M,I).call(this,i(this,T),t);m(this,me,Ne).call(this,!1)}else i(this,S)&&m(this,J,de).call(this,i(this,S)),i(this,T)&&m(this,J,de).call(this,i(this,T));let e=[i(this,S),i(this,T)].filter(Boolean);if(i(this,h).fastStart==="in-memory"){let t;for(let r=0;r<2;r++){let a=ie(e,i(this,$)),o=i(this,f).measureBox(a);t=i(this,f).measureBox(i(this,k));let l=i(this,f).pos+o+t;for(let u of i(this,H)){u.offset=l;for(let{data:v}of u.samples)l+=v.byteLength,t+=v.byteLength}if(l<2**32)break;t>=2**32&&(i(this,k).largeSize=!0)}let s=ie(e,i(this,$));i(this,f).writeBox(s),i(this,k).size=t,i(this,f).writeBox(i(this,k));for(let r of i(this,H))for(let a of r.samples)i(this,f).write(a.data),a.data=null}else if(i(this,h).fastStart==="fragmented"){let t=i(this,f).pos,s=Jt(e);i(this,f).writeBox(s);let r=i(this,f).pos-t;i(this,f).seek(i(this,f).pos-4),i(this,f).writeU32(r)}else{let t=i(this,f).offsets.get(i(this,k)),s=i(this,f).pos-t;i(this,k).size=s,i(this,k).largeSize=s>=2**32,i(this,f).patchBox(i(this,k));let r=ie(e,i(this,$));if(typeof i(this,h).fastStart=="object"){i(this,f).seek(i(this,fe)),i(this,f).writeBox(r);let a=t-i(this,f).pos;i(this,f).writeBox(wt(a))}else i(this,f).writeBox(r)}m(this,q,Y).call(this),i(this,f).finalize(),y(this,Q,!0)}};return h=new WeakMap,f=new WeakMap,fe=new WeakMap,k=new WeakMap,S=new WeakMap,T=new WeakMap,$=new WeakMap,H=new WeakMap,Ae=new WeakMap,R=new WeakMap,P=new WeakMap,Q=new WeakMap,Be=new WeakSet,Je=function(e){if(typeof e!="object")throw new TypeError("The muxer requires an options object to be passed to its constructor.");if(!(e.target instanceof se))throw new TypeError("The target must be provided and an instance of Target.");if(e.video){if(!fi.includes(e.video.codec))throw new TypeError(`Unsupported video codec: ${e.video.codec}`);if(!Number.isInteger(e.video.width)||e.video.width<=0)throw new TypeError(`Invalid video width: ${e.video.width}. Must be a positive integer.`);if(!Number.isInteger(e.video.height)||e.video.height<=0)throw new TypeError(`Invalid video height: ${e.video.height}. Must be a positive integer.`);const t=e.video.rotation;if(typeof t=="number"&&![0,90,180,270].includes(t))throw new TypeError(`Invalid video rotation: ${t}. Has to be 0, 90, 180 or 270.`);if(Array.isArray(t)&&(t.length!==9||t.some(s=>typeof s!="number")))throw new TypeError(`Invalid video transformation matrix: ${t.join()}`);if(e.video.frameRate!==void 0&&(!Number.isInteger(e.video.frameRate)||e.video.frameRate<=0))throw new TypeError(`Invalid video frame rate: ${e.video.frameRate}. Must be a positive integer.`)}if(e.audio){if(!ui.includes(e.audio.codec))throw new TypeError(`Unsupported audio codec: ${e.audio.codec}`);if(!Number.isInteger(e.audio.numberOfChannels)||e.audio.numberOfChannels<=0)throw new TypeError(`Invalid number of audio channels: ${e.audio.numberOfChannels}. Must be a positive integer.`);if(!Number.isInteger(e.audio.sampleRate)||e.audio.sampleRate<=0)throw new TypeError(`Invalid audio sample rate: ${e.audio.sampleRate}. Must be a positive integer.`)}if(e.firstTimestampBehavior&&!mi.includes(e.firstTimestampBehavior))throw new TypeError(`Invalid first timestamp behavior: ${e.firstTimestampBehavior}`);if(typeof e.fastStart=="object"){if(e.video){if(e.fastStart.expectedVideoChunks===void 0)throw new TypeError("'fastStart' is an object but is missing property 'expectedVideoChunks'.");if(!Number.isInteger(e.fastStart.expectedVideoChunks)||e.fastStart.expectedVideoChunks<0)throw new TypeError("'expectedVideoChunks' must be a non-negative integer.")}if(e.audio){if(e.fastStart.expectedAudioChunks===void 0)throw new TypeError("'fastStart' is an object but is missing property 'expectedAudioChunks'.");if(!Number.isInteger(e.fastStart.expectedAudioChunks)||e.fastStart.expectedAudioChunks<0)throw new TypeError("'expectedAudioChunks' must be a non-negative integer.")}}else if(![!1,"in-memory","fragmented"].includes(e.fastStart))throw new TypeError("'fastStart' option must be false, 'in-memory', 'fragmented' or an object.")},Me=new WeakSet,Ye=function(){if(i(this,f).writeBox(ct({holdsAvc:i(this,h).video?.codec==="avc",fragmented:i(this,h).fastStart==="fragmented"})),y(this,fe,i(this,f).pos),i(this,h).fastStart==="in-memory")y(this,k,Te(!1));else if(i(this,h).fastStart!=="fragmented"){if(typeof i(this,h).fastStart=="object"){let e=m(this,Ie,et).call(this);i(this,f).seek(i(this,f).pos+e)}y(this,k,Te(!0)),i(this,f).writeBox(i(this,k))}m(this,q,Y).call(this)},Ie=new WeakSet,et=function(){if(typeof i(this,h).fastStart!="object")return;let e=0,t=[i(this,h).fastStart.expectedVideoChunks,i(this,h).fastStart.expectedAudioChunks];for(let s of t)s&&(e+=8*Math.ceil(.6666666666666666*s),e+=4*s,e+=12*Math.ceil(.6666666666666666*s),e+=4*s,e+=8*s);return e+=4096,e},De=new WeakSet,tt=function(){if(i(this,h).video&&y(this,S,{id:1,info:{type:"video",codec:i(this,h).video.codec,width:i(this,h).video.width,height:i(this,h).video.height,rotation:i(this,h).video.rotation??0,decoderConfig:null},timescale:i(this,h).video.frameRate??57600,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),i(this,h).audio&&(y(this,T,{id:i(this,h).video?2:1,info:{type:"audio",codec:i(this,h).audio.codec,numberOfChannels:i(this,h).audio.numberOfChannels,sampleRate:i(this,h).audio.sampleRate,decoderConfig:null},timescale:i(this,h).audio.sampleRate,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),i(this,h).audio.codec==="aac")){let e=m(this,Ue,it).call(this,2,i(this,h).audio.sampleRate,i(this,h).audio.numberOfChannels);i(this,T).info.decoderConfig={codec:i(this,h).audio.codec,description:e,numberOfChannels:i(this,h).audio.numberOfChannels,sampleRate:i(this,h).audio.sampleRate}}},Ue=new WeakSet,it=function(e,t,s){let a=[96e3,88200,64e3,48e3,44100,32e3,24e3,22050,16e3,12e3,11025,8e3,7350].indexOf(t),o=s,l="";l+=e.toString(2).padStart(5,"0"),l+=a.toString(2).padStart(4,"0"),a===15&&(l+=t.toString(2).padStart(24,"0")),l+=o.toString(2).padStart(4,"0");let u=Math.ceil(l.length/8)*8;l=l.padEnd(u,"0");let v=new Uint8Array(l.length/8);for(let b=0;b<l.length;b+=8)v[b/8]=parseInt(l.slice(b,b+8),2);return v},ue=new WeakSet,xe=function(e,t,s,r,a,o,l){let u=r/1e6,v=(r-(l??0))/1e6,b=a/1e6,U=m(this,We,st).call(this,u,v,e);return u=U.presentationTimestamp,v=U.decodeTimestamp,o?.decoderConfig&&(e.info.decoderConfig===null?e.info.decoderConfig=o.decoderConfig:Object.assign(e.info.decoderConfig,o.decoderConfig)),{presentationTimestamp:u,decodeTimestamp:v,duration:b,data:t,size:t.byteLength,type:s,timescaleUnitsToNextSample:B(b,e.timescale)}},M=new WeakSet,I=function(e,t){i(this,h).fastStart!=="fragmented"&&e.samples.push(t);const s=B(t.presentationTimestamp-t.decodeTimestamp,e.timescale);if(e.lastTimescaleUnits!==null){let a=B(t.decodeTimestamp,e.timescale,!1),o=Math.round(a-e.lastTimescaleUnits);if(e.lastTimescaleUnits+=o,e.lastSample.timescaleUnitsToNextSample=o,i(this,h).fastStart!=="fragmented"){let l=te(e.timeToSampleTable);l.sampleCount===1?(l.sampleDelta=o,l.sampleCount++):l.sampleDelta===o?l.sampleCount++:(l.sampleCount--,e.timeToSampleTable.push({sampleCount:2,sampleDelta:o}));const u=te(e.compositionTimeOffsetTable);u.sampleCompositionTimeOffset===s?u.sampleCount++:e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:s})}}else e.lastTimescaleUnits=0,i(this,h).fastStart!=="fragmented"&&(e.timeToSampleTable.push({sampleCount:1,sampleDelta:B(t.duration,e.timescale)}),e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:s}));e.lastSample=t;let r=!1;if(!e.currentChunk)r=!0;else{let a=t.presentationTimestamp-e.currentChunk.startTimestamp;if(i(this,h).fastStart==="fragmented"){let o=i(this,S)??i(this,T);e===o&&t.type==="key"&&a>=1&&(r=!0,m(this,me,Ne).call(this))}else r=a>=.5}r&&(e.currentChunk&&m(this,J,de).call(this,e),e.currentChunk={startTimestamp:t.presentationTimestamp,samples:[]}),e.currentChunk.samples.push(t)},We=new WeakSet,st=function(e,t,s){const r=i(this,h).firstTimestampBehavior==="strict",a=s.lastDecodeTimestamp===-1;if(r&&a&&t!==0)throw new Error(`The first chunk for your media track must have a timestamp of 0 (received DTS=${t}).Non-zero first timestamps are often caused by directly piping frames or audio data from a MediaStreamTrack into the encoder. Their timestamps are typically relative to the age of thedocument, which is probably what you want.
+
+If you want to offset all timestamps of a track such that the first one is zero, set firstTimestampBehavior: 'offset' in the options.
+`);if(i(this,h).firstTimestampBehavior==="offset"||i(this,h).firstTimestampBehavior==="cross-track-offset"){s.firstDecodeTimestamp===void 0&&(s.firstDecodeTimestamp=t);let l;i(this,h).firstTimestampBehavior==="offset"?l=s.firstDecodeTimestamp:l=Math.min(i(this,S)?.firstDecodeTimestamp??1/0,i(this,T)?.firstDecodeTimestamp??1/0),t-=l,e-=l}if(t<s.lastDecodeTimestamp)throw new Error(`Timestamps must be monotonically increasing (DTS went from ${s.lastDecodeTimestamp*1e6} to ${t*1e6}).`);return s.lastDecodeTimestamp=t,{presentationTimestamp:e,decodeTimestamp:t}},J=new WeakSet,de=function(e){if(i(this,h).fastStart==="fragmented")throw new Error("Can't finalize individual chunks if 'fastStart' is set to 'fragmented'.");if(e.currentChunk){if(e.finalizedChunks.push(e.currentChunk),i(this,H).push(e.currentChunk),(e.compactlyCodedChunkTable.length===0||te(e.compactlyCodedChunkTable).samplesPerChunk!==e.currentChunk.samples.length)&&e.compactlyCodedChunkTable.push({firstChunk:e.finalizedChunks.length,samplesPerChunk:e.currentChunk.samples.length}),i(this,h).fastStart==="in-memory"){e.currentChunk.offset=0;return}e.currentChunk.offset=i(this,f).pos;for(let t of e.currentChunk.samples)i(this,f).write(t.data),t.data=null;m(this,q,Y).call(this)}},me=new WeakSet,Ne=function(e=!0){if(i(this,h).fastStart!=="fragmented")throw new Error("Can't finalize a fragment unless 'fastStart' is set to 'fragmented'.");let t=[i(this,S),i(this,T)].filter(u=>u&&u.currentChunk);if(t.length===0)return;let s=dt(this,Ae)._++;if(s===1){let u=ie(t,i(this,$),!0);i(this,f).writeBox(u)}let r=i(this,f).pos,a=$e(s,t);i(this,f).writeBox(a);{let u=Te(!1),v=0;for(let U of t)for(let ee of U.currentChunk.samples)v+=ee.size;let b=i(this,f).measureBox(u)+v;b>=4294967296&&(u.largeSize=!0,b=i(this,f).measureBox(u)+v),u.size=b,i(this,f).writeBox(u)}for(let u of t){u.currentChunk.offset=i(this,f).pos,u.currentChunk.moofOffset=r;for(let v of u.currentChunk.samples)i(this,f).write(v.data),v.data=null}let o=i(this,f).pos;i(this,f).seek(i(this,f).offsets.get(a));let l=$e(s,t);i(this,f).writeBox(l),i(this,f).seek(o);for(let u of t)u.finalizedChunks.push(u.currentChunk),i(this,H).push(u.currentChunk),u.currentChunk=null;e&&m(this,q,Y).call(this)},q=new WeakSet,Y=function(){i(this,f)instanceof Ge&&i(this,f).flush()},pe=new WeakSet,Fe=function(){if(i(this,Q))throw new Error("Cannot add new video or audio chunks after the file has been finalized.")},ut(Re)})();typeof module=="object"&&typeof module.exports=="object"&&Object.assign(module.exports,Mp4Muxer);
+  </script>
+
+
+  <div class="app-dialog-backdrop" id="appDialogBackdrop" aria-hidden="true">
+    <section class="app-dialog" id="appDialog" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogMessage" data-kind="alert">
+      <div class="app-dialog-icon" id="appDialogIcon" aria-hidden="true">✦</div>
+      <h2 id="appDialogTitle">Notice</h2>
+      <p id="appDialogMessage"></p>
+      <input id="appDialogInput" type="text" hidden>
+      <div class="app-dialog-actions" id="appDialogActions"></div>
+    </section>
+  </div>
+
+  <script>
+
+    // Consistent, accessible dialogs used instead of browser alert/confirm/prompt.
+    const appDialogBackdrop = document.getElementById('appDialogBackdrop');
+    const appDialog = document.getElementById('appDialog');
+    const appDialogTitle = document.getElementById('appDialogTitle');
+    const appDialogMessage = document.getElementById('appDialogMessage');
+    const appDialogIcon = document.getElementById('appDialogIcon');
+    const appDialogInput = document.getElementById('appDialogInput');
+    const appDialogActions = document.getElementById('appDialogActions');
+    let appDialogResolve = null;
+    let appDialogPreviousFocus = null;
+
+    function showAppDialog(kind, message, options = {}) {
+      return new Promise(resolve => {
+        appDialogResolve = resolve;
+        appDialogPreviousFocus = document.activeElement;
+        appDialog.dataset.kind = kind;
+        appDialogTitle.textContent = options.title || (kind === 'confirm' ? 'Are you sure?' : kind === 'prompt' ? 'Enter a value' : 'A quick note');
+        appDialogMessage.textContent = String(message ?? '');
+        appDialogIcon.textContent = kind === 'confirm' ? '!' : kind === 'prompt' ? '✎' : '✦';
+        appDialogInput.hidden = kind !== 'prompt';
+        appDialogInput.value = options.value || '';
+        appDialogInput.placeholder = options.placeholder || '';
+        appDialogActions.replaceChildren();
+
+        const addButton = (label, value, className) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'app-dialog-btn ' + className;
+          button.textContent = label;
+          button.addEventListener('click', () => closeAppDialog(value), { once: true });
+          appDialogActions.appendChild(button);
+          return button;
+        };
+
+        if (kind !== 'alert') addButton('Cancel', kind === 'prompt' ? null : false, '');
+        const primary = addButton(options.confirmLabel || (kind === 'confirm' ? 'Continue' : kind === 'prompt' ? 'Save' : 'Got it'),
+          kind === 'prompt' ? 'PROMPT_VALUE' : true,
+          kind === 'confirm' && options.danger ? 'danger' : 'primary');
+        primary.addEventListener('click', () => {
+          if (kind === 'prompt') closeAppDialog(appDialogInput.value);
+        });
+        // Prompt's primary action reads the current field value.
+        if (kind === 'prompt') {
+          primary.replaceWith(primary.cloneNode(true));
+          appDialogActions.lastElementChild.addEventListener('click', () => closeAppDialog(appDialogInput.value), { once: true });
+        }
+        appDialogBackdrop.classList.add('is-open');
+        appDialogBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        (kind === 'prompt' ? appDialogInput : primary).focus();
+      });
+    }
+    function closeAppDialog(value) {
+      if (!appDialogResolve) return;
+      const resolve = appDialogResolve;
+      appDialogResolve = null;
+      appDialogBackdrop.classList.remove('is-open');
+      appDialogBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      resolve(value);
+      if (appDialogPreviousFocus?.focus) appDialogPreviousFocus.focus();
+    }
+    function showAppAlert(message, options = {}) { return showAppDialog('alert', message, options); }
+    function showAppConfirm(message, options = {}) { return showAppDialog('confirm', message, options); }
+    function showAppPrompt(message, options = {}) { return showAppDialog('prompt', message, options); }
+    appDialogBackdrop.addEventListener('click', event => {
+      if (event.target === appDialogBackdrop && appDialog.dataset.kind !== 'confirm') closeAppDialog(null);
+    });
+    document.addEventListener('keydown', event => {
+      if (!appDialogResolve) return;
+      if (event.key === 'Escape') { event.preventDefault(); closeAppDialog(null); }
+      if (event.key === 'Enter' && appDialog.dataset.kind === 'prompt' && document.activeElement === appDialogInput) {
+        event.preventDefault(); closeAppDialog(appDialogInput.value);
+      }
+    });
+
+    const textInput = document.getElementById('textInput');
+    const fontSelect = document.getElementById('fontSelect');
+    const styleSelect = document.getElementById('styleSelect');
+    const animSelect = document.getElementById('animSelect');
+    const motionMode = document.getElementById('motionMode');
+    const enterEffect = document.getElementById('enterEffect');
+    const exitEffect = document.getElementById('exitEffect');
+    const motionDuration = document.getElementById('motionDuration');
+    const motionHold = document.getElementById('motionHold');
+    const motionDelay = document.getElementById('motionDelay');
+    const replayMotionBtn = document.getElementById('replayMotionBtn');
+    const bgSelect = document.getElementById('bgSelect');
+    const sizeRange = document.getElementById('sizeRange');
+    const wordArt = document.getElementById('wordArt');
+    const stage = document.getElementById('stage');
+    const userImage = document.getElementById('userImage');
+    const bgImage = document.getElementById('bgImage');
+    const imageInput = document.getElementById('imageInput');
+    const uploadZone = document.getElementById('uploadZone');
+    const thumb = document.getElementById('thumb');
+    const imgScale = document.getElementById('imgScale');
+    const imgOpacity = document.getElementById('imgOpacity');
+    const resW = document.getElementById('resW');
+    const resH = document.getElementById('resH');
+    const resLabel = document.getElementById('resLabel');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const randomBtn = document.getElementById('randomBtn');
+    const centerImgBtn = document.getElementById('centerImgBtn');
+    const removeImgBtn = document.getElementById('removeImgBtn');
+    const textColor = document.getElementById('textColor');
+    const textColorHex = document.getElementById('textColorHex');
+    const textColorMode = document.getElementById('textColorMode');
+    const textGrad1 = document.getElementById('textGrad1');
+    const textGrad1Hex = document.getElementById('textGrad1Hex');
+    const textGrad2 = document.getElementById('textGrad2');
+    const textGrad2Hex = document.getElementById('textGrad2Hex');
+    const textGradRow = document.getElementById('textGradRow');
+    const bgColor = document.getElementById('bgColor');
+    const bgColorHex = document.getElementById('bgColorHex');
+    const bgColorMode = document.getElementById('bgColorMode');
+    const bgGrad1 = document.getElementById('bgGrad1');
+    const bgGrad1Hex = document.getElementById('bgGrad1Hex');
+    const bgGrad2 = document.getElementById('bgGrad2');
+    const bgGrad2Hex = document.getElementById('bgGrad2Hex');
+    const bgGradRow = document.getElementById('bgGradRow');
+
+    const fontFile = document.getElementById('fontFile');
+    const weightRange = document.getElementById('weightRange');
+    const weightVal = document.getElementById('weightVal');
+    const weightHint = document.getElementById('weightHint');
+    const matchImgSizeBtn = document.getElementById('matchImgSizeBtn');
+    let customFontName = null;
+
+    fontFile.addEventListener('change', async () => {
+      const file = fontFile.files && fontFile.files[0];
+      if (!file) return;
+      try {
+        const buffer = await file.arrayBuffer();
+        // Derive a safe family name
+        const base = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '') || 'CustomFont';
+        const family = 'UserFont_' + base + '_' + Date.now().toString(36);
+
+        const font = new FontFace(family, buffer);
+        await font.load();
+        document.fonts.add(font);
+
+        customFontName = family;
+        // Keep base64 for localStorage (may be skipped if huge)
+        try {
+          const bytes = new Uint8Array(buffer);
+          let binary = '';
+          const chunk = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunk) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+          }
+          window.__customFontData = 'data:font/ttf;base64,' + btoa(binary);
+        } catch (e) { window.__customFontData = null; }
+
+        // Add / update option in select
+        let opt = fontSelect.querySelector('option[data-custom="1"]');
+        if (!opt) {
+          opt = document.createElement('option');
+          opt.dataset.custom = '1';
+          fontSelect.insertBefore(opt, fontSelect.firstChild);
+        }
+        opt.value = 'font-custom';
+        opt.textContent = 'Custom: ' + (file.name.length > 22 ? file.name.slice(0, 20) + '…' : file.name);
+        fontSelect.value = 'font-custom';
+
+        // Apply via CSS variable / direct style
+        applyCustomFont();
+        updateText();
+        scheduleSave();
+      } catch (err) {
+        console.error(err);
+        showAppAlert('Could not load that font. Try TTF, OTF, WOFF, or WOFF2.');
+      }
+      fontFile.value = '';
+    });
+
+    function applyCustomFont() {
+      if (!customFontName) return;
+      // Inject or update style rule
+      let styleEl = document.getElementById('customFontStyle');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'customFontStyle';
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = `.font-custom { font-family: '${customFontName}', sans-serif !important; }`;
+    }
+
+
+    const guideV = document.getElementById('guideV');
+    const guideH = document.getElementById('guideH');
+    const guideObjV = document.getElementById('guideObjV');
+    const guideObjH = document.getElementById('guideObjH');
+    const guideBadge = document.getElementById('guideBadge');
+    const SNAP = 6; // px threshold in preview space
+
+    function hideGuides() {
+      [guideV, guideH, guideObjV, guideObjH].forEach(g => g.classList.remove('show'));
+      guideBadge.classList.remove('show');
+    }
+
+    function getBox(el) {
+      // position relative to stage
+      const left = parseFloat(el.style.left);
+      const top = parseFloat(el.style.top);
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      // if centered with % and transform, compute from getBoundingClientRect
+      if (isNaN(left) || isNaN(top)) {
+        const sr = stage.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return {
+          left: r.left - sr.left,
+          top: r.top - sr.top,
+          width: r.width,
+          height: r.height,
+          cx: r.left - sr.left + r.width / 2,
+          cy: r.top - sr.top + r.height / 2,
+          right: r.left - sr.left + r.width,
+          bottom: r.top - sr.top + r.height
+        };
+      }
+      return {
+        left, top, width: w, height: h,
+        cx: left + w / 2,
+        cy: top + h / 2,
+        right: left + w,
+        bottom: top + h
+      };
+    }
+
+    function showGuidesFor(movingEl, otherEl) {
+      const stageW = stage.offsetWidth;
+      const stageH = stage.offsetHeight;
+      const midX = stageW / 2;
+      const midY = stageH / 2;
+      const box = getBox(movingEl);
+
+      let showV = false, showH = false;
+      let showObjV = false, showObjH = false;
+      let labels = [];
+      let snapX = null, snapY = null;
+
+      // Canvas center
+      if (Math.abs(box.cx - midX) <= SNAP) {
+        showV = true;
+        snapX = midX - box.width / 2;
+        labels.push('Center X');
+      }
+      if (Math.abs(box.cy - midY) <= SNAP) {
+        showH = true;
+        snapY = midY - box.height / 2;
+        labels.push('Center Y');
+      }
+
+      // Align with other object
+      if (otherEl && otherEl.style.display !== 'none' && otherEl.offsetWidth > 0) {
+        const o = getBox(otherEl);
+        // center to center
+        if (Math.abs(box.cx - o.cx) <= SNAP) {
+          showObjV = true;
+          guideObjV.style.left = o.cx + 'px';
+          snapX = o.cx - box.width / 2;
+          labels.push('Align centers');
+        }
+        // left edges
+        else if (Math.abs(box.left - o.left) <= SNAP) {
+          showObjV = true;
+          guideObjV.style.left = o.left + 'px';
+          snapX = o.left;
+          labels.push('Align left');
+        }
+        // right edges
+        else if (Math.abs(box.right - o.right) <= SNAP) {
+          showObjV = true;
+          guideObjV.style.left = o.right + 'px';
+          snapX = o.right - box.width;
+          labels.push('Align right');
+        }
+        // left to right of other
+        else if (Math.abs(box.left - o.right) <= SNAP) {
+          showObjV = true;
+          guideObjV.style.left = o.right + 'px';
+          snapX = o.right;
+          labels.push('Edge');
+        }
+        else if (Math.abs(box.right - o.left) <= SNAP) {
+          showObjV = true;
+          guideObjV.style.left = o.left + 'px';
+          snapX = o.left - box.width;
+          labels.push('Edge');
+        }
+
+        // vertical centers
+        if (Math.abs(box.cy - o.cy) <= SNAP) {
+          showObjH = true;
+          guideObjH.style.top = o.cy + 'px';
+          snapY = o.cy - box.height / 2;
+          labels.push('Align middle');
+        }
+        else if (Math.abs(box.top - o.top) <= SNAP) {
+          showObjH = true;
+          guideObjH.style.top = o.top + 'px';
+          snapY = o.top;
+          labels.push('Align top');
+        }
+        else if (Math.abs(box.bottom - o.bottom) <= SNAP) {
+          showObjH = true;
+          guideObjH.style.top = o.bottom + 'px';
+          snapY = o.bottom - box.height;
+          labels.push('Align bottom');
+        }
+      }
+
+      // Apply snap
+      if (snapX !== null) movingEl.style.left = snapX + 'px';
+      if (snapY !== null) movingEl.style.top = snapY + 'px';
+
+      // Canvas center guides
+      guideV.style.left = midX + 'px';
+      guideH.style.top = midY + 'px';
+      guideV.classList.toggle('show', showV);
+      guideH.classList.toggle('show', showH);
+      guideObjV.classList.toggle('show', showObjV);
+      guideObjH.classList.toggle('show', showObjH);
+
+      if (labels.length) {
+        guideBadge.textContent = labels.join(' · ');
+        guideBadge.style.left = '8px';
+        guideBadge.style.top = '8px';
+        guideBadge.classList.add('show');
+      } else {
+        guideBadge.classList.remove('show');
+      }
+    }
+
+
+    let imgDataUrl = null;
+    let draggingImg = false, draggingText = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+    let textIsFree = false; // true after user drags or uses position buttons
+
+    // ---------- Image-editor layers, selection, undo / redo ----------
+    const showTextToggle = document.getElementById('showTextToggle');
+    const removeTextBtn = document.getElementById('removeTextBtn');
+    const designLayers = document.getElementById('designLayers');
+    const undoBtn = document.getElementById('undoBtn');
+    const redoBtn = document.getElementById('redoBtn');
+    let designItems = [], selectedDesignId = null, history = [], historyIndex = -1, nextDesignId = 1;
+    const iconChoices = ['★','♥','✦','⚡','☀','☾','✿','🔥','☁','➜','✓','✚','❖','🎨','🎯','💎'];
+    function editorSnapshot() {
+      return JSON.stringify({items:designItems, showText:showTextToggle.checked, text:textInput.value,
+        textDisplay:wordArt.style.display, next:nextDesignId});
+    }
+    function pushEditorHistory() {
+      const snap=editorSnapshot();
+      if(history[historyIndex]===snap) return;
+      history=history.slice(0,historyIndex+1); history.push(snap);
+      if(history.length>80) history.shift();
+      historyIndex=history.length-1; updateHistoryButtons();
+    }
+    function updateHistoryButtons(){ undoBtn.disabled=historyIndex<=0; redoBtn.disabled=historyIndex>=history.length-1;
+      undoBtn.style.opacity=undoBtn.disabled?'.45':'1'; redoBtn.style.opacity=redoBtn.disabled?'.45':'1'; }
+    function restoreEditorSnapshot(snap) {
+      const st=JSON.parse(snap); designItems=st.items||[]; nextDesignId=st.next||1;
+      showTextToggle.checked=st.showText; textInput.value=st.text; wordArt.style.display=st.textDisplay||'';
+      updateText(); renderDesignItems(); updateHistoryButtons();
+    }
+    function undoEditor(){ if(historyIndex>0){historyIndex--;restoreEditorSnapshot(history[historyIndex]);} }
+    function redoEditor(){ if(historyIndex<history.length-1){historyIndex++;restoreEditorSnapshot(history[historyIndex]);} }
+    function selectDesignItem(id){ selectedDesignId=id; renderDesignItems(); }
+    function renderDesignItems(){
+      designLayers.innerHTML='';
+      designItems.forEach(item=>{
+        const el=document.createElement('div'); el.className='design-item'+(item.id===selectedDesignId?' selected':'');
+        el.dataset.id=item.id; el.style.left=item.x+'%'; el.style.top=item.y+'%';
+        el.style.width=item.w+'px'; el.style.height=item.h+'px'; el.style.color=item.color;
+        el.style.fontSize=item.fontSize+'px'; el.style.opacity=item.opacity;
+        if(item.type==='rect') {el.style.background=item.color;el.style.borderRadius='4px';}
+        else if(item.type==='circle'){el.style.background=item.color;el.style.borderRadius='50%';}
+        else if(item.type==='triangle'){el.style.width='0';el.style.height='0';el.style.minWidth='0';el.style.minHeight='0';
+          el.style.borderLeft=(item.w/2)+'px solid transparent';el.style.borderRight=(item.w/2)+'px solid transparent';
+          el.style.borderBottom=item.h+'px solid '+item.color;}
+        else if(item.type==='line'){el.style.height='4px';el.style.minHeight='0';el.style.background=item.color;}
+        else {el.textContent=item.glyph;el.style.fontFamily='system-ui, sans-serif';el.style.lineHeight='1';}
+        if(item.id===selectedDesignId){const knob=document.createElement('span');knob.className='resize-knob';el.appendChild(knob);}
+        el.addEventListener('pointerdown',e=>{
+          // Do not call renderDesignItems() here: replacing the element during
+          // pointerdown detaches it and breaks pointer capture, so dragging stops.
+          e.stopPropagation();
+          e.preventDefault();
+          selectedDesignId=item.id;
+          designLayers.querySelectorAll('.design-item').forEach(node=>node.classList.toggle('selected',node===el));
+          let knob=el.querySelector('.resize-knob');
+          if(!knob){knob=document.createElement('span');knob.className='resize-knob';el.appendChild(knob);}
+          const box=designLayers.getBoundingClientRect();
+          const startX=e.clientX,startY=e.clientY;
+          const resizing=e.target.classList.contains('resize-knob');
+          const start={x:item.x,y:item.y,w:item.w,h:item.h};
+          try { el.setPointerCapture(e.pointerId); } catch (_) {}
+          const move=ev=>{
+            const dx=ev.clientX-startX,dy=ev.clientY-startY;
+            if(resizing){
+              item.w=Math.max(24,start.w+dx);
+              item.h=Math.max(24,start.h+dy);
+            } else {
+              item.x=Math.max(0,Math.min(100,start.x+dx/Math.max(1,box.width)*100));
+              item.y=Math.max(0,Math.min(100,start.y+dy/Math.max(1,box.height)*100));
+            }
+            el.style.left=item.x+'%';el.style.top=item.y+'%';
+            if(item.type==='triangle'){
+              el.style.borderLeft=(item.w/2)+'px solid transparent';
+              el.style.borderRight=(item.w/2)+'px solid transparent';
+              el.style.borderBottom=item.h+'px solid '+item.color;
+            } else {
+              el.style.width=item.w+'px';el.style.height=item.h+'px';
+            }
+          };
+          const finish=()=>{
+            el.removeEventListener('pointermove',move);
+            el.removeEventListener('pointerup',finish);
+            el.removeEventListener('pointercancel',finish);
+            pushEditorHistory();
+          };
+          el.addEventListener('pointermove',move);
+          el.addEventListener('pointerup',finish);
+          el.addEventListener('pointercancel',finish);
+        });
+        designLayers.appendChild(el);
+      });
+    }
+    function addDesignItem(type,glyph){
+      const item={id:nextDesignId++,type,glyph:glyph||'',x:42,y:40,w:type==='icon'?70:110,h:type==='icon'?70:80,
+        color:'#a78bfa',fontSize:58,opacity:1};
+      designItems.push(item); selectedDesignId=item.id; renderDesignItems(); pushEditorHistory();
+    }
+    document.getElementById('addIconBtn')?.addEventListener('click',()=>addDesignItem('icon',document.getElementById('iconChoice').value));
+    document.getElementById('addShapeBtn')?.addEventListener('click',()=>addDesignItem(document.getElementById('shapeChoice').value));
+    document.getElementById('deleteLayerBtn')?.addEventListener('click',()=>{designItems=designItems.filter(x=>x.id!==selectedDesignId);selectedDesignId=null;renderDesignItems();pushEditorHistory();});
+    document.getElementById('layerColor')?.addEventListener('input',e=>{const it=designItems.find(x=>x.id===selectedDesignId);if(it){it.color=e.target.value;renderDesignItems();}});
+    document.getElementById('layerColor')?.addEventListener('change',pushEditorHistory);
+    showTextToggle.addEventListener('change',()=>{wordArt.style.display=showTextToggle.checked?'':'none';pushEditorHistory();});
+    removeTextBtn.addEventListener('click',()=>{showTextToggle.checked=false;wordArt.style.display='none';pushEditorHistory();});
+    undoBtn.addEventListener('click',undoEditor); redoBtn.addEventListener('click',redoEditor);
+    document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redoEditor():undoEditor();}
+      else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redoEditor();}
+      else if((e.key==='Delete'||e.key==='Backspace')&&selectedDesignId&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
+        designItems=designItems.filter(x=>x.id!==selectedDesignId);selectedDesignId=null;renderDesignItems();pushEditorHistory();}});
+    stage.addEventListener('pointerdown',e=>{if(e.target===stage||e.target===designLayers){selectedDesignId=null;renderDesignItems();}});
+    function drawDesignItems(ctx,sr,kx,ky){
+      designItems.forEach(it=>{const x=it.x/100*sr.width*kx,y=it.y/100*sr.height*ky,w=it.w*kx,h=it.h*ky;
+        ctx.save();ctx.globalAlpha=it.opacity;ctx.fillStyle=it.color;
+        if(it.type==='rect')ctx.fillRect(x,y,w,h);
+        else if(it.type==='circle'){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill();}
+        else if(it.type==='triangle'){ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();}
+        else if(it.type==='line'){ctx.fillRect(x,y+h/2-2*kx,w,4*kx);}
+        else {ctx.font=`${it.fontSize*kx}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.glyph,x+w/2,y+h/2);}
+        ctx.restore();
+      });
+    }
+    pushEditorHistory();
+
+    function normHex(v) {
+      v = (v || '').trim();
+      if (!v) return null;
+      if (v[0] !== '#') v = '#' + v;
+      if (/^#[0-9a-fA-F]{3}$/.test(v)) {
+        v = '#' + v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+      }
+      if (!/^#[0-9a-fA-F]{6}$/.test(v)) return null;
+      return v.toLowerCase();
+    }
+    function syncColorPair(picker, hexInput, fromPicker) {
+      if (fromPicker) {
+        hexInput.value = picker.value;
+        return picker.value;
+      }
+      const h = normHex(hexInput.value);
+      if (h) { picker.value = h; hexInput.value = h; return h; }
+      return picker.value;
+    }
+    function updateColorModeUI() {
+      textGradRow.style.display = textColorMode.value === 'gradient' ? 'flex' : 'none';
+      bgGradRow.style.display = bgColorMode.value === 'gradient' ? 'flex' : 'none';
+    }
+
+
+    const BG_MAP = {
+      'bg-black':   { type: 'solid', color: '#000000' },
+      'bg-white':   { type: 'solid', color: '#ffffff' },
+      'bg-dark':    { type: 'solid', color: '#0a0a10' },
+      'bg-gray':    { type: 'solid', color: '#6b7280' },
+      'bg-red':     { type: 'solid', color: '#dc2626' },
+      'bg-blue':    { type: 'solid', color: '#2563eb' },
+      'bg-green':   { type: 'solid', color: '#16a34a' },
+      'bg-purple':  { type: 'solid', color: '#7c3aed' },
+      'bg-pink':    { type: 'solid', color: '#db2777' },
+      'bg-orange':  { type: 'solid', color: '#ea580c' },
+      'bg-teal':    { type: 'solid', color: '#0d9488' },
+      'bg-yellow':  { type: 'solid', color: '#eab308' },
+      'bg-navy':    { type: 'solid', color: '#1e3a5f' },
+      'bg-maroon':  { type: 'solid', color: '#7f1d1d' },
+      'bg-neon': {
+        type: 'css',
+        css: 'radial-gradient(ellipse at 20% 50%, rgba(167,139,250,0.22), transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(244,114,182,0.14), transparent 40%), #05050a'
+      },
+      'bg-grid': {
+        type: 'css',
+        css: 'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px), #0a0a12',
+        size: '36px 36px'
+      },
+      'bg-gradient1': { type: 'gradient', colors: ['#1a0533','#0f172a','#1e1b4b'] },
+      'bg-gradient2': { type: 'gradient', colors: ['#0f172a','#1e293b','#334155'] },
+      'bg-gradient3': { type: 'gradient', colors: ['#450a0a','#7f1d1d','#1c1917'] },
+      'bg-gradient4': { type: 'gradient', colors: ['#064e3b','#0f766e','#042f2e'] },
+      'bg-gradient5': { type: 'gradient', colors: ['#fce7f3','#fbcfe8','#f9a8d4'] },
+      'bg-gradient6': { type: 'gradient', colors: ['#0ea5e9','#6366f1','#a855f7'] },
+      'bg-gradient7': { type: 'gradient', colors: ['#0c1a3a','#1e3a5f','#0f172a'] },
+      'bg-gradient8': { type: 'gradient', colors: ['#7c2d12','#c2410c','#f97316'] },
+      'bg-gradient9': { type: 'gradient', colors: ['#14532d','#166534','#052e16'] },
+      'bg-gradient10':{ type: 'gradient', colors: ['#f472b6','#c084fc','#67e8f9'] },
+    };
+
+    function applyBackground(key) {
+      bgImage.style.display = 'none';
+      stage.style.background = '';
+      stage.style.backgroundImage = '';
+      stage.style.backgroundSize = '';
+      stage.style.backgroundColor = '';
+
+      // Custom BG modes override preset
+      const mode = bgColorMode ? bgColorMode.value : 'preset';
+      if (mode === 'solid') {
+        const c = syncColorPair(bgColor, bgColorHex, false);
+        stage.style.backgroundColor = c;
+        return;
+      }
+      if (mode === 'gradient') {
+        const c1 = syncColorPair(bgGrad1, bgGrad1Hex, false);
+        const c2 = syncColorPair(bgGrad2, bgGrad2Hex, false);
+        stage.style.backgroundImage = `linear-gradient(135deg, ${c1}, ${c2})`;
+        return;
+      }
+
+      if (key === 'bg-image' && imgDataUrl) {
+        bgImage.src = imgDataUrl;
+        bgImage.style.display = 'block';
+        stage.style.backgroundColor = '#000';
+        return;
+      }
+      const conf = BG_MAP[key];
+      if (!conf) { stage.style.backgroundColor = '#0a0a12'; return; }
+      if (conf.type === 'solid') stage.style.backgroundColor = conf.color;
+      else if (conf.type === 'gradient') stage.style.backgroundImage = `linear-gradient(135deg, ${conf.colors.join(', ')})`;
+      else if (conf.type === 'css') {
+        // 'background' shorthand (not backgroundImage) so the trailing base color is valid
+        stage.style.background = conf.css;
+        if (conf.size) stage.style.backgroundSize = conf.size;
+      }
+    }
+
+    function setTextFree() {
+      textIsFree = true;
+      wordArt.classList.add('free-pos');
+      wordArt.style.transform = 'none';
+    }
+
+    function positionText(pos) {
+      setTextFree();
+      const stageW = stage.offsetWidth;
+      const stageH = stage.offsetHeight;
+      const tw = wordArt.offsetWidth;
+      const th = wordArt.offsetHeight;
+      const pad = 16;
+
+      let left, top;
+      switch (pos) {
+        case 'center':
+          left = (stageW - tw) / 2;
+          top = (stageH - th) / 2;
+          break;
+        case 'left':
+          left = pad;
+          top = (stageH - th) / 2;
+          break;
+        case 'right':
+          left = stageW - tw - pad;
+          top = (stageH - th) / 2;
+          break;
+        case 'top':
+          left = (stageW - tw) / 2;
+          top = pad;
+          break;
+        case 'bottom':
+          left = (stageW - tw) / 2;
+          top = stageH - th - pad;
+          break;
+        default:
+          left = (stageW - tw) / 2;
+          top = (stageH - th) / 2;
+      }
+      wordArt.style.left = left + 'px';
+      wordArt.style.top = top + 'px';
+    }
+
+    // Weight ranges actually loaded from Google Fonts (other fonts have a single weight)
+    const WEIGHT_RANGES = {
+      'font-space': [300, 700], 'font-orbitron': [400, 900], 'font-oswald': [200, 700],
+      'font-playfair': [400, 900], 'font-cinzel': [400, 900], 'font-fredoka': [300, 700],
+      'font-comfortaa': [300, 700], 'font-teko': [300, 700], 'font-dancing': [400, 700]
+    };
+    function updateWeightUI(font) {
+      weightVal.textContent = weightRange.value;
+      const r = WEIGHT_RANGES[font];
+      if (font === 'font-custom') weightHint.textContent = 'Works if your imported font is variable or includes this weight';
+      else if (r) weightHint.textContent = 'This font supports ' + r[0] + '–' + r[1];
+      else weightHint.textContent = 'Single-weight font: 600+ is simulated bold, lower shows regular';
+    }
+
+    function updateText() {
+      restartMotionPreview();
+      const text = textInput.value || 'YOUR TEXT';
+      const font = fontSelect.value;
+      const anim = animSelect.value;
+      const size = sizeRange.value;
+      const mode = textColorMode ? textColorMode.value : 'style';
+
+      let style = styleSelect.value;
+      if (mode === 'solid') {
+        style = 'style-custom-solid';
+        const c = syncColorPair(textColor, textColorHex, false);
+        wordArt.style.setProperty('--custom-text', c);
+      } else if (mode === 'gradient') {
+        style = 'style-custom-gradient';
+        const c1 = syncColorPair(textGrad1, textGrad1Hex, false);
+        const c2 = syncColorPair(textGrad2, textGrad2Hex, false);
+        wordArt.style.setProperty('--custom-g1', c1);
+        wordArt.style.setProperty('--custom-g2', c2);
+      } else {
+        wordArt.style.removeProperty('--custom-text');
+        wordArt.style.removeProperty('--custom-g1');
+        wordArt.style.removeProperty('--custom-g2');
+      }
+
+      // preserve free-pos class
+      const free = wordArt.classList.contains('free-pos');
+      wordArt.className = `${font} ${style} ${anim}`;
+      if (free) wordArt.classList.add('free-pos');
+      wordArt.style.fontWeight = weightRange.value;
+      updateWeightUI(font);
+
+      if (anim === 'anim-wave') {
+        wordArt.innerHTML = text.split('').map((ch, i) =>
+          `<span style="animation-delay:${i * 0.05}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
+        ).join('');
+      } else {
+        wordArt.textContent = text;
+      }
+      wordArt.style.fontSize = `clamp(1.05rem, ${size / 14}vw, ${size * 0.48}px)`;
+      updateVideoHint();
+    }
+
+    function updateStage() {
+      const w = parseInt(resW.value) || 1280;
+      const h = parseInt(resH.value) || 720;
+      const stageWrap = document.querySelector('.stage-wrap');
+      const availableW = Math.max(160, (stageWrap?.clientWidth || window.innerWidth) - 36);
+      const availableH = Math.max(140, (stageWrap?.clientHeight || window.innerHeight) - 36);
+      const maxW = Math.min(availableW, 1100);
+      const maxH = Math.min(availableH, 900);
+      const scale = Math.min(maxW / w, maxH / h, 1);
+      stage.style.width = (w * scale) + 'px';
+      stage.style.height = (h * scale) + 'px';
+      resLabel.textContent = `${w} × ${h}`;
+      applyBackground(bgSelect.value);
+      updateImageTransform();
+      updateVideoHint();
+    }
+
+    function loadImage(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        imgDataUrl = e.target.result;
+        thumb.src = imgDataUrl;
+        thumb.style.display = 'block';
+        userImage.src = imgDataUrl;
+        userImage.style.display = 'block';
+        userImage.classList.add('selected');
+        userImage.style.width = imgScale.value + '%';
+        userImage.style.left = '28%';
+        userImage.style.top = '22%';
+        userImage.style.opacity = imgOpacity.value / 100;
+        updateStage();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateImageTransform() {
+      if (!imgDataUrl) return;
+      userImage.style.width = imgScale.value + '%';
+      userImage.style.opacity = imgOpacity.value / 100;
+    }
+
+    // ----- Text dragging -----
+    wordArt.addEventListener('pointerdown', (e) => {
+      draggingText = true;
+      wordArt.classList.add('selected');
+      userImage.classList.remove('selected');
+      setTextFree();
+
+      // convert centered position to free left/top if needed
+      if (!wordArt.style.left || wordArt.style.left === '50%') {
+        const rect = wordArt.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        wordArt.style.left = (rect.left - stageRect.left) + 'px';
+        wordArt.style.top = (rect.top - stageRect.top) + 'px';
+      }
+
+      const rect = wordArt.getBoundingClientRect();
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+      wordArt.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    wordArt.addEventListener('pointermove', (e) => {
+      if (!draggingText) return;
+      const stageRect = stage.getBoundingClientRect();
+      let x = e.clientX - stageRect.left - dragOffsetX;
+      let y = e.clientY - stageRect.top - dragOffsetY;
+      x = Math.max(-40, Math.min(stageRect.width - 20, x));
+      y = Math.max(-20, Math.min(stageRect.height - 20, y));
+      wordArt.style.left = x + 'px';
+      wordArt.style.top = y + 'px';
+      const other = (userImage.style.display !== 'none') ? userImage : null;
+      showGuidesFor(wordArt, other);
+    });
+
+    wordArt.addEventListener('pointerup', () => { draggingText = false; hideGuides(); });
+    wordArt.addEventListener('pointercancel', () => { draggingText = false; hideGuides(); });
+
+    // Position buttons
+    document.querySelectorAll('[data-pos]').forEach(btn => {
+      btn.addEventListener('click', () => positionText(btn.dataset.pos));
+    });
+
+    // ----- Image dragging -----
+    userImage.addEventListener('pointerdown', (e) => {
+      if (!imgDataUrl) return;
+      draggingImg = true;
+      userImage.classList.add('selected');
+      wordArt.classList.remove('selected');
+      const rect = userImage.getBoundingClientRect();
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+      userImage.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    userImage.addEventListener('pointermove', (e) => {
+      if (!draggingImg) return;
+      const stageRect = stage.getBoundingClientRect();
+      let x = e.clientX - stageRect.left - dragOffsetX;
+      let y = e.clientY - stageRect.top - dragOffsetY;
+      x = Math.max(-60, Math.min(stageRect.width - 20, x));
+      y = Math.max(-60, Math.min(stageRect.height - 20, y));
+      userImage.style.left = x + 'px';
+      userImage.style.top = y + 'px';
+      showGuidesFor(userImage, wordArt);
+    });
+
+    userImage.addEventListener('pointerup', () => { draggingImg = false; hideGuides(); });
+    userImage.addEventListener('pointercancel', () => { draggingImg = false; hideGuides(); });
+
+    uploadZone.addEventListener('click', () => imageInput.click());
+    imageInput.addEventListener('change', () => { if (imageInput.files[0]) loadImage(imageInput.files[0]); });
+    uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+    uploadZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) loadImage(e.dataTransfer.files[0]);
+    });
+
+    centerImgBtn.addEventListener('click', () => {
+      if (!imgDataUrl) return;
+      userImage.style.left = '50%';
+      userImage.style.top = '50%';
+      userImage.style.transform = 'translate(-50%, -50%)';
+      setTimeout(() => {
+        const rect = userImage.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        userImage.style.transform = '';
+        userImage.style.left = (rect.left - stageRect.left) + 'px';
+        userImage.style.top = (rect.top - stageRect.top) + 'px';
+      }, 40);
+    });
+
+    removeImgBtn.addEventListener('click', () => {
+      imgDataUrl = null;
+      userImage.style.display = 'none';
+      userImage.src = '';
+      thumb.style.display = 'none';
+      thumb.src = '';
+      if (bgSelect.value === 'bg-image') {
+        bgSelect.value = 'bg-neon';
+        updateStage();
+      }
+    });
+
+    // ---------- Export (WYSIWYG) ----------
+    // The PNG is rendered at exactly Width x Height. Text, fonts, weight, sizes and
+    // positions are read from the live preview and scaled up, so what you see is what you get.
+    const MAX_EXPORT_SIDE = 8000;
+
+    function loadImg(src) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error('Image failed to load'));
+        im.src = src;
+      });
+    }
+
+    function cssLinearGradient(ctx, w, h, deg, stops) {
+      const a = deg * Math.PI / 180;
+      const dx = Math.sin(a), dy = -Math.cos(a);
+      const len = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+      const cx = w / 2, cy = h / 2;
+      const g = ctx.createLinearGradient(cx - dx * len / 2, cy - dy * len / 2, cx + dx * len / 2, cy + dy * len / 2);
+      stops.forEach((c, i) => g.addColorStop(stops.length === 1 ? 0 : i / (stops.length - 1), c));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function cssEllipseGlow(ctx, w, h, px, py, rgb, alpha, endStop) {
+      const cx = w * px, cy = h * py;
+      const rx = Math.max(cx, w - cx) * Math.SQRT2;
+      const ry = Math.max(cy, h - cy) * Math.SQRT2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(rx, ry);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, `rgba(${rgb},${alpha})`);
+      g.addColorStop(endStop, `rgba(${rgb},0)`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(-cx / rx, -cy / ry, w / rx, h / ry);
+      ctx.restore();
+    }
+
+    async function drawBackground(ctx, w, h, k) {
+      const mode = bgColorMode ? bgColorMode.value : 'preset';
+      const key = bgSelect.value;
+
+      if (mode === 'solid') {
+        ctx.fillStyle = bgColor.value || '#0a0a10';
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+      if (mode === 'gradient') {
+        cssLinearGradient(ctx, w, h, 135, [bgGrad1.value || '#1a0533', bgGrad2.value || '#0f172a']);
+        return;
+      }
+      if (key === 'bg-image' && imgDataUrl) {
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, w, h);
+        const img = await loadImg(imgDataUrl);
+        const s = Math.max(w / img.naturalWidth, h / img.naturalHeight); // object-fit: cover
+        const sw = img.naturalWidth * s, sh = img.naturalHeight * s;
+        ctx.drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh);
+        return;
+      }
+      const conf = BG_MAP[key];
+      if (!conf) {
+        ctx.fillStyle = '#0a0a12';
+        ctx.fillRect(0, 0, w, h);
+      } else if (conf.type === 'solid') {
+        ctx.fillStyle = conf.color;
+        ctx.fillRect(0, 0, w, h);
+      } else if (conf.type === 'gradient') {
+        cssLinearGradient(ctx, w, h, 135, conf.colors);
+      } else if (key === 'bg-neon') {
+        ctx.fillStyle = '#05050a';
+        ctx.fillRect(0, 0, w, h);
+        cssEllipseGlow(ctx, w, h, 0.8, 0.2, '244,114,182', 0.14, 0.4);
+        cssEllipseGlow(ctx, w, h, 0.2, 0.5, '167,139,250', 0.22, 0.5);
+      } else {
+        // grid: 36px tiles in preview space, 1px lines
+        ctx.fillStyle = '#0a0a12';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.04)';
+        const tile = 36 * k, line = Math.max(1, k);
+        for (let y = 0; y < h; y += tile) ctx.fillRect(0, y, w, line);
+        for (let x = 0; x < w; x += tile) ctx.fillRect(x, 0, line, h);
+      }
+    }
+
+    async function drawUserImage(ctx, sr, kx, ky) {
+      if (!imgDataUrl || userImage.style.display === 'none') return;
+      const img = await loadImg(imgDataUrl);
+      const r = userImage.getBoundingClientRect();
+      const x = (r.left - sr.left) * kx, y = (r.top - sr.top) * ky;
+      const iw = r.width * kx, ih = r.height * ky;
+      const op = parseInt(imgOpacity.value);
+      ctx.save();
+      ctx.globalAlpha = Number.isFinite(op) ? Math.min(1, Math.max(0, op / 100)) : 1;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, iw, ih, 3 * kx); else ctx.rect(x, y, iw, ih);
+      ctx.clip();
+      ctx.drawImage(img, x, y, iw, ih); // drawn from the ORIGINAL pixels, not the preview copy
+      ctx.restore();
+    }
+
+    // Text styles mirrored from the CSS (shadows: [offsetX, offsetY, blur, color], first = on top)
+    const TEXT_STYLES = {
+      'style-gradient': { grad: { dir: 'h', stops: [[0,'#a78bfa'],[0.33,'#f472b6'],[0.66,'#38bdf8'],[1,'#a78bfa']] } },
+      'style-fire':   { grad: { dir: 'v', stops: [[0,'#fef08a'],[0.5,'#f97316'],[1,'#dc2626']] }, shadows: [[0,2,8,'rgba(249,115,22,0.5)']] },
+      'style-ice':    { grad: { dir: 'v', stops: [[0,'#e0f2fe'],[0.5,'#38bdf8'],[1,'#0284c7']] }, shadows: [[0,0,12,'rgba(56,189,248,0.45)']] },
+      'style-chrome': { grad: { dir: 'v', stops: [[0,'#f8fafc'],[0.45,'#94a3b8'],[0.55,'#e2e8f0'],[1,'#64748b']] } },
+      'style-gold':   { grad: { dir: 'v', stops: [[0,'#fef9c3'],[0.5,'#fbbf24'],[1,'#b45309']] }, shadows: [[0,2,6,'rgba(251,191,36,0.4)']] },
+      'style-sunset': { grad: { dir: 'h', stops: [[0,'#f97316'],[0.5,'#ec4899'],[1,'#8b5cf6']] } },
+      'style-neon':   { fill: '#e0e7ff', shadows: [[0,0,7,'#fff'],[0,0,14,'#a78bfa'],[0,0,28,'#a78bfa'],[0,0,48,'#7c3aed']] },
+      'style-matrix': { fill: '#4ade80', shadows: [[0,0,10,'#22c55e'],[0,0,20,'#16a34a']] },
+      'style-cyber':  { fill: '#22d3ee', shadows: [[0,0,8,'#06b6d4'],[0,0,20,'#0891b2'],[2,2,0,'#0e7490']] },
+      'style-blood':  { fill: '#fecaca', shadows: [[0,0,12,'#ef4444'],[0,0,24,'#b91c1c']] },
+      'style-retro':  { fill: '#f472b6', shadows: [[3,3,0,'#7c3aed'],[6,6,0,'#1e1b4b']] },
+      'style-soft':   { fill: '#fce7f3', shadows: [[0,0,26,'rgba(244,114,182,0.65)']] },
+      'style-white':  { fill: '#ffffff', shadows: [[0,2,10,'rgba(0,0,0,0.45)']] },
+      'style-black':  { fill: '#111111', shadows: [[0,1,0,'rgba(255,255,255,0.2)']] },
+      'style-outline':{ stroke: '#a78bfa', strokeWidth: 2 }
+    };
+
+    // Reads the real line breaks and character positions of the text from the preview
+    function measureTextLines(el) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      const lines = [];
+      let node, nodeIdx = -1;
+      while ((node = walker.nextNode())) {
+        nodeIdx++;
+        const s = node.nodeValue;
+        for (let i = 0; i < s.length; i++) {
+          let ch = s[i];
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const rects = range.getClientRects();
+          if (!rects.length || rects[0].height === 0) continue;
+          const r = rects[0];
+          if (ch === '\u00a0' || ch === '\n' || ch === '\r') ch = ' ';
+          const cy = r.top + r.height / 2;
+          let line = lines[lines.length - 1];
+          if (!line || Math.abs(cy - line.cy) > r.height * 0.5) {
+            line = { text: '', left: r.left, right: r.right, cy, chars: [] };
+            lines.push(line);
+          }
+          line.text += ch;
+          line.chars.push({ ch, left: r.left, idx: nodeIdx });
+          line.left = Math.min(line.left, r.left);
+          line.right = Math.max(line.right, r.right);
+        }
+      }
+      lines.forEach(l => { l.text = l.text.replace(/\s+$/, ''); });
+      return lines.filter(l => l.text.length);
+    }
+
+    // ---------- Animation model (mirrors the CSS keyframes, evaluated at any time t) ----------
+    function bezier(x1, y1, x2, y2) {
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+      const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      const sx = t => ((ax * t + bx) * t + cx) * t;
+      const sy = t => ((ay * t + by) * t + cy) * t;
+      const dx = t => (3 * ax * t + 2 * bx) * t + cx;
+      return x => {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        let t = x;
+        for (let i = 0; i < 8; i++) {
+          const d = sx(t) - x;
+          if (Math.abs(d) < 1e-6) return sy(t);
+          const dd = dx(t);
+          if (Math.abs(dd) < 1e-6) break;
+          t -= d / dd;
+        }
+        let lo = 0, hi = 1;
+        t = x;
+        for (let i = 0; i < 40; i++) {
+          const v = sx(t);
+          if (Math.abs(v - x) < 1e-7) break;
+          if (x > v) lo = t; else hi = t;
+          t = (lo + hi) / 2;
+        }
+        return sy(t);
+      };
+    }
+    const EASES = {
+      'linear': x => x,
+      'ease': bezier(0.25, 0.1, 0.25, 1),
+      'ease-in-out': bezier(0.42, 0, 0.58, 1)
+    };
+    const ANIM_BASE = { tx: 0, ty: 0, scale: 1, rot: 0, flip: 0, bright: 1, hue: 0, blur: 0, gp: null };
+    const clamp01 = v => Math.max(0, Math.min(1, v));
+    const smooth01 = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
+    const easeOutBack = v => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
+
+    // Returns a normalized transition state. The same state drives the live preview and MP4 renderer.
+    function motionState(t) {
+      const mode = motionMode ? motionMode.value : 'both';
+      const enter = enterEffect ? enterEffect.value : 'fade';
+      const exit = exitEffect ? exitEffect.value : 'fade';
+      const dur = Math.max(0.2, Math.min(10, parseFloat(motionDuration?.value) || 1.2));
+      const hold = Math.max(0, Math.min(30, parseFloat(motionHold?.value) || 0));
+      const delay = Math.max(0, Math.min(10, parseFloat(motionDelay?.value) || 0));
+      const hasEnter = mode !== 'exit';
+      const hasExit = mode === 'exit' || mode === 'both' || mode === 'loop';
+      const cycle = (hasEnter ? dur : 0) + hold + (hasExit ? dur : 0);
+      const total = Math.max(0.01, cycle);
+      let local = Math.max(0, t - delay);
+      if (mode === 'loop') local = local % total;
+      else if (mode === 'enter') local = Math.min(local, dur);
+      else if (mode === 'exit') local = Math.min(local, dur);
+      else local = Math.min(local, total);
+
+      let phase = 'hold', p = 1, effect = 'fade', direction = 'in';
+      if (mode === 'exit') {
+        phase = local < dur ? 'exit' : 'done';
+        p = clamp01(local / dur); effect = exit; direction = 'out';
+      } else if (hasEnter && local < dur) {
+        phase = 'enter'; p = clamp01(local / dur); effect = enter; direction = 'in';
+      } else if (hasExit && local >= (hasEnter ? dur + hold : hold)) {
+        const start = hasEnter ? dur + hold : hold;
+        phase = local < start + dur ? 'exit' : 'done';
+        p = clamp01((local - start) / dur); effect = exit; direction = 'out';
+      } else if (mode === 'enter' && local >= dur) {
+        phase = 'done';
+      }
+
+      if (phase === 'done') {
+        const shouldRemainVisible = mode === 'enter' || exit === 'none';
+        return { opacity: shouldRemainVisible ? 1 : 0, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0, reveal: 1, cursor: false, done: true };
+      }
+      if (phase === 'hold' || effect === 'none') return { opacity: 1, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0, reveal: 1, cursor: false, done: false };
+
+      const e = effect === 'pop' ? easeOutBack(p) : smooth01(p);
+      const s = { opacity: 1, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0, reveal: 1, cursor: false, done: false };
+      if (effect === 'typewriter' || effect === 'typewriter-cursor' || effect === 'wipe') {
+        const r = direction === 'in' ? p : 1 - p;
+        s.reveal = effect === 'wipe' ? (direction === 'in' ? e : 1 - e) : r;
+        s.cursor = effect === 'typewriter-cursor' && phase === 'enter' && p < 1;
+        s.opacity = 1;
+      } else if (direction === 'in') {
+        s.opacity = effect === 'fade' ? e : Math.min(1, p * 1.8);
+        if (effect === 'slide-up') s.ty = 70 * (1 - e);
+        if (effect === 'slide-down') s.ty = -70 * (1 - e);
+        if (effect === 'slide-left') s.tx = 110 * (1 - e);
+        if (effect === 'slide-right') s.tx = -110 * (1 - e);
+        if (effect === 'zoom') s.scale = 0.35 + 0.65 * e;
+        if (effect === 'pop') s.scale = 0.35 + 0.65 * e;
+        if (effect === 'shrink') s.scale = 0.2 + 0.8 * e;
+        if (effect === 'blur') { s.opacity = e; s.blur = 12 * (1 - e); }
+        if (effect === 'rotate') { s.rot = -35 * (1 - e); s.scale = 0.75 + 0.25 * e; }
+        if (effect === 'flip') { s.rot = 0; s.scale = 0.2 + 0.8 * e; }
+      } else {
+        const q = 1 - e;
+        s.opacity = effect === 'fade' ? q : Math.max(0, 1 - p * 1.8);
+        if (effect === 'slide-up') s.ty = -70 * e;
+        if (effect === 'slide-down') s.ty = 70 * e;
+        if (effect === 'slide-left') s.tx = -110 * e;
+        if (effect === 'slide-right') s.tx = 110 * e;
+        if (effect === 'zoom' || effect === 'shrink') s.scale = 1 - 0.75 * e;
+        if (effect === 'blur') { s.opacity = q; s.blur = 12 * e; }
+        if (effect === 'rotate') { s.rot = 35 * e; s.scale = 1 - 0.25 * e; }
+        if (effect === 'flip') s.scale = 1 - 0.8 * e;
+      }
+      return s;
+    }
+
+    let motionPreviewStart = performance.now();
+    let motionRaf = 0;
+    function applyMotionPreview(now) {
+      const t = (now - motionPreviewStart) / 1000;
+      const s = motionState(t);
+      wordArt.style.opacity = String(s.opacity);
+      wordArt.style.translate = `${s.tx}px ${s.ty}px`;
+      wordArt.style.scale = String(s.scale);
+      wordArt.style.rotate = `${s.rot}deg`;
+      wordArt.style.filter = s.blur ? `blur(${s.blur}px)` : '';
+      wordArt.style.clipPath = s.reveal < 0.999 ? `inset(0 ${(1 - s.reveal) * 100}% 0 0)` : '';
+      wordArt.dataset.motionCursor = s.cursor ? '1' : '0';
+      motionRaf = requestAnimationFrame(applyMotionPreview);
+    }
+    function restartMotionPreview() {
+      motionPreviewStart = performance.now();
+      if (!motionRaf) motionRaf = requestAnimationFrame(applyMotionPreview);
+    }
+    restartMotionPreview();
+    // dur = seconds per loop; kf = [position 0..1, {animated props}]; px values are in preview pixels
+    const ANIMS = {
+      'anim-none':           { dur: 1 },
+      'anim-gradient-shift': { dur: 4,    ease: 'linear',      kf: [[0, { gp: 0 }], [1, { gp: 3 }]] },
+      'anim-pulse':          { dur: 2.2,  ease: 'ease-in-out', kf: [[0, { scale: 1 }], [0.5, { scale: 1.05 }], [1, { scale: 1 }]] },
+      'anim-glow':           { dur: 2.5,  ease: 'ease-in-out', filter: true, kf: [[0, { bright: 1 }], [0.5, { bright: 1.25 }], [1, { bright: 1 }]] },
+      'anim-float':          { dur: 3.5,  ease: 'ease-in-out', kf: [[0, { ty: 0 }], [0.5, { ty: -12 }], [1, { ty: 0 }]] },
+      'anim-wave':           { dur: 1.4,  wave: true },
+      'anim-glitch':         { dur: 2.8,  glitch: true },
+      'anim-bounce':         { dur: 1.8,  ease: 'ease',        kf: [[0, { ty: 0 }], [0.3, { ty: -16 }], [0.5, { ty: 0 }], [0.7, { ty: -7 }], [1, { ty: 0 }]] },
+      'anim-spin':           { dur: 8,    ease: 'linear',      kf: [[0, { rot: 0 }], [1, { rot: 360 }]] },
+      'anim-shake':          { dur: 0.55, ease: 'ease-in-out', kf: [[0, { tx: 0 }], [0.25, { tx: -4 }], [0.75, { tx: 4 }], [1, { tx: 0 }]] },
+      'anim-hue':            { dur: 6,    ease: 'linear',      filter: true, kf: [[0, { hue: 0 }], [1, { hue: 360 }]] },
+      'anim-zoom':           { dur: 3,    ease: 'ease-in-out', kf: [[0, { scale: 1 }], [0.5, { scale: 1.08 }], [1, { scale: 1 }]] },
+      'anim-flip':           { dur: 4,    ease: 'ease-in-out', kf: [[0, { flip: 0 }], [0.5, { flip: 180 }], [1, { flip: 0 }]] },
+      'anim-swing':          { dur: 2.5,  ease: 'ease-in-out', kf: [[0, { rot: -4 }], [0.5, { rot: 4 }], [1, { rot: -4 }]] },
+      'anim-heartbeat':      { dur: 1.4,  ease: 'ease-in-out', kf: [[0, { scale: 1 }], [0.15, { scale: 1.12 }], [0.3, { scale: 1 }], [0.45, { scale: 1.08 }], [1, { scale: 1 }]] },
+      'anim-blur':           { dur: 3,    ease: 'ease-in-out', filter: true, kf: [[0, { blur: 0 }], [0.5, { blur: 2.5 }], [1, { blur: 0 }]] },
+      'anim-slide':          { dur: 3,    ease: 'ease-in-out', kf: [[0, { tx: 0 }], [0.5, { tx: 12 }], [1, { tx: 0 }]] }
+    };
+
+    function animState(key, t) {
+      const d = ANIMS[key] || ANIMS['anim-none'];
+      const st = Object.assign({}, ANIM_BASE, { glitch: 0, usesFilter: !!d.filter, wave: !!d.wave, t });
+      if (!d.kf && !d.glitch) return st;
+      const p = (((t % d.dur) + d.dur) % d.dur) / d.dur;
+      if (d.glitch) {
+        const e = EASES.ease;
+        if (p >= 0.9 && p < 0.92)      { const l = e((p - 0.9) / 0.02);  st.tx = -2 * l;        st.ty = l; }
+        else if (p >= 0.92 && p < 0.96) { const l = e((p - 0.92) / 0.04); st.tx = -2 + l;         st.ty = 1 + l; }
+        else if (p >= 0.96)             { const l = e((p - 0.96) / 0.04); st.tx = -(1 - l);       st.ty = 2 * (1 - l); }
+        // the red/blue fringe ramps up towards 92% and snaps back, like the CSS keyframes do
+        st.glitch = p < 0.92 ? e(p / 0.92) : 1 - e((p - 0.92) / 0.08);
+        return st;
+      }
+      const ease = EASES[d.ease || 'linear'];
+      let i = 0;
+      while (i < d.kf.length - 2 && p >= d.kf[i + 1][0]) i++;
+      const [p0, a] = d.kf[i], [p1, b] = d.kf[i + 1];
+      const e = ease((p - p0) / (p1 - p0));
+      for (const k in a) st[k] = a[k] + (b[k] - a[k]) * e;
+      return st;
+    }
+
+    function waveOffset(t, idx) {
+      const ph = (((t - idx * 0.05) / 1.4) % 1 + 1) % 1;
+      const e = EASES['ease-in-out'];
+      return -12 * (ph < 0.5 ? e(ph / 0.5) : 1 - e((ph - 0.5) / 0.5));
+    }
+
+    const NEUTRAL_STATE = { tx: 0, ty: 0, scale: 1, rot: 0, flip: 0, glitch: 0, gp: null, usesFilter: false, wave: false, t: 0 };
+
+    // Measures the live preview once and returns everything needed to draw the text on any canvas
+    async function prepareText(ctx, sr, kx, ky) {
+      const cs = getComputedStyle(wordArt);
+      const fontPx = parseFloat(cs.fontSize) * kx;
+      const fontStr = `${cs.fontStyle} ${cs.fontWeight} ${fontPx}px ${cs.fontFamily}`;
+      try { await document.fonts.load(fontStr, 'Hg'); } catch (e) {}
+      const letterSpacing = (cs.letterSpacing && cs.letterSpacing !== 'normal') ? (parseFloat(cs.letterSpacing) * kx) + 'px' : '0px';
+
+      ctx.save();
+      ctx.font = fontStr;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = letterSpacing;
+      const m = ctx.measureText('Hg');
+      ctx.restore();
+      const hasMetrics = typeof m.fontBoundingBoxAscent === 'number';
+      const adj = hasMetrics ? (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 : 0;
+
+      const raw = measureTextLines(wordArt);
+      if (!raw.length) return null;
+      const lineItems = raw.map(l => ({ t: l.text, x: (l.left - sr.left) * kx, y: (l.cy - sr.top) * ky + adj }));
+      const charItems = [];
+      raw.forEach(l => l.chars.forEach(c => {
+        if (c.ch.trim()) charItems.push({ t: c.ch, x: (c.left - sr.left) * kx, y: (l.cy - sr.top) * ky + adj, idx: c.idx });
+      }));
+
+      // Pick style (same logic as updateText)
+      const mode = textColorMode ? textColorMode.value : 'style';
+      let spec;
+      if (mode === 'solid') {
+        spec = { fill: textColor.value || '#a78bfa' };
+      } else if (mode === 'gradient') {
+        spec = { grad: { dir: 'h', stops: [[0, textGrad1.value || '#a78bfa'], [1, textGrad2.value || '#f472b6']] } };
+      } else {
+        spec = TEXT_STYLES[styleSelect.value] || TEXT_STYLES['style-soft'];
+      }
+
+      // Gradients span the text box, like background-clip:text does in the preview
+      const br = wordArt.getBoundingClientRect();
+      const box = {
+        x0: (br.left - sr.left) * kx, x1: (br.right - sr.left) * kx,
+        y0: (br.top - sr.top) * ky,   y1: (br.bottom - sr.top) * ky
+      };
+      box.cx = (box.x0 + box.x1) / 2;
+      box.cy = (box.y0 + box.y1) / 2;
+
+      return {
+        fontStr, letterSpacing, hasMetrics, lineItems, charItems, spec, box, kx,
+        rainbow: mode === 'style' && styleSelect.value === 'style-gradient',
+        filterStyle: mode === 'style' && ['style-fire', 'style-ice', 'style-gold'].includes(styleSelect.value)
+      };
+    }
+
+    // Draws the prepared text for one animation state. Everything is vector text, so it stays sharp.
+    function renderText(ctx, P, st) {
+      const k = P.kx, b = P.box, spec = P.spec;
+      let sx = st.scale, sy = st.scale;
+      if (st.flip) sx *= Math.cos(st.flip * Math.PI / 180);
+      if (Math.abs(sx) < 1e-3) return; // edge-on during a flip
+
+      ctx.save();
+      if (st.opacity != null) ctx.globalAlpha *= st.opacity;
+      ctx.font = P.fontStr;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = P.hasMetrics ? 'alphabetic' : 'middle';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = P.letterSpacing;
+
+      const rot = st.rot * Math.PI / 180;
+      ctx.translate(b.cx + st.tx * k, b.cy + st.ty * k);
+      if (rot) ctx.rotate(rot);
+      ctx.scale(sx, sy);
+      ctx.translate(-b.cx, -b.cy);
+      if (st.reveal != null && st.reveal < 0.999) {
+        ctx.beginPath();
+        ctx.rect(b.x0 - 2, b.y0 - 80 * k, Math.max(0, (b.x1 - b.x0 + 4) * st.reveal), (b.y1 - b.y0) + 160 * k);
+        ctx.clip();
+      }
+
+      let fill = spec.fill;
+      if (spec.grad) {
+        let g;
+        if (P.rainbow && st.gp != null) {
+          // 300%-wide tiling gradient scrolled by the animation (seamless every 3 tiles)
+          const W = b.x1 - b.x0, off = -2 * W * st.gp;
+          g = ctx.createLinearGradient(b.x0 + off, 0, b.x0 + off + 9 * W, 0);
+          for (let i = 0; i < 3; i++) spec.grad.stops.forEach(([p, c]) => g.addColorStop((i + p) / 3, c));
+        } else {
+          g = spec.grad.dir === 'h'
+            ? ctx.createLinearGradient(b.x0, 0, b.x1, 0)
+            : ctx.createLinearGradient(0, b.y0, 0, b.y1);
+          spec.grad.stops.forEach(([p, c]) => g.addColorStop(p, c));
+        }
+        fill = g;
+      }
+
+      const items = (st.wave && P.charItems.length)
+        ? P.charItems.map(c => ({ t: c.t, x: c.x, y: c.y + waveOffset(st.t, c.idx) * k }))
+        : P.lineItems;
+      const paint = (fn) => items.forEach(it => fn(it.t, it.x, it.y));
+
+      if (spec.stroke) {
+        ctx.strokeStyle = spec.stroke;
+        ctx.lineWidth = spec.strokeWidth * k;
+        ctx.lineJoin = 'round';
+        paint((t, x, y) => ctx.strokeText(t, x, y));
+        ctx.restore();
+        return;
+      }
+
+      let shadows = (spec.shadows || []).slice();
+      if (st.usesFilter && P.filterStyle) shadows = []; // an animated CSS filter replaces the style's drop-shadow
+      if (st.glitch > 0.001) {
+        const g = st.glitch;
+        shadows = [[2 * g, 0, 0, `rgba(244,114,182,${g})`], [-2 * g, 0, 0, `rgba(56,189,248,${g})`]].concat(shadows);
+      }
+
+      // Canvas shadows ignore the transform, so rotate/scale their offsets by hand
+      const cr = Math.cos(rot), sr_ = Math.sin(rot), absS = Math.abs(st.scale);
+      if (st.blur > 0 && 'filter' in ctx) ctx.filter = `blur(${st.blur * k}px)`;
+      ctx.fillStyle = fill;
+      for (const [dx, dy, blur, color] of shadows.slice().reverse()) {
+        const vx = dx * k * sx, vy = dy * k * sy;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = blur * k * absS;
+        ctx.shadowOffsetX = vx * cr - vy * sr_;
+        ctx.shadowOffsetY = vx * sr_ + vy * cr;
+        paint((t, x, y) => ctx.fillText(t, x, y));
+      }
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 0;
+      paint((t, x, y) => ctx.fillText(t, x, y));
+      ctx.restore();
+    }
+
+    async function drawText(ctx, sr, kx, ky) {
+      const P = await prepareText(ctx, sr, kx, ky);
+      if (P) renderText(ctx, P, NEUTRAL_STATE);
+    }
+
+    downloadBtn.addEventListener('click', async () => {
+      const w = Math.max(16, Math.min(MAX_EXPORT_SIDE, parseInt(resW.value) || 1280));
+      const h = Math.max(16, Math.min(MAX_EXPORT_SIDE, parseInt(resH.value) || 720));
+      const originalLabel = downloadBtn.textContent;
+      downloadBtn.disabled = true;
+      downloadBtn.textContent = 'Rendering…';
+      wordArt.classList.add('exporting'); // freezes animations so measurements are exact
+
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas is not available in this browser');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        try { await document.fonts.ready; } catch (e) {}
+
+        const sr = stage.getBoundingClientRect();
+        const kx = w / sr.width;
+        const ky = h / sr.height;
+
+        await drawBackground(ctx, w, h, kx);
+        await drawUserImage(ctx, sr, kx, ky);
+        if (showTextToggle.checked) await drawText(ctx, sr, kx, ky);
+        drawDesignItems(ctx, sr, kx, ky);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('The browser could not create an image this large. Try a smaller size.');
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = `wordart-${w}x${h}-${Date.now()}.png`;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      } catch (err) {
+        console.error(err);
+        showAppAlert('Could not export: ' + err.message);
+      } finally {
+        wordArt.classList.remove('exporting');
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = originalLabel;
+      }
+    });
+
+    // ---------- MP4 export ----------
+    // Every frame is drawn on a canvas at the full export size (no screen capture), then encoded as H.264.
+    const mp4Btn = document.getElementById('downloadMp4Btn');
+    const vidDur = document.getElementById('vidDur');
+    const vidFps = document.getElementById('vidFps');
+    const vidQuality = document.getElementById('vidQuality');
+    const vidSnap = document.getElementById('vidSnap');
+    const vidHint = document.getElementById('vidHint');
+    let mp4Busy = false, mp4Cancel = false;
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    function getVideoSize() {
+      let w = Math.max(16, Math.min(MAX_EXPORT_SIDE, parseInt(resW.value) || 1280));
+      let h = Math.max(16, Math.min(MAX_EXPORT_SIDE, parseInt(resH.value) || 720));
+      return { w: w & ~1, h: h & ~1 }; // H.264 needs even dimensions
+    }
+
+    function getVideoPlan() {
+      const fps = parseInt(vidFps.value) || 30;
+      const key = animSelect.value;
+      const d = ANIMS[key] || ANIMS['anim-none'];
+      const mode = motionMode.value;
+      const md = Math.max(0.2, Math.min(10, parseFloat(motionDuration.value) || 1.2));
+      const mh = Math.max(0, Math.min(30, parseFloat(motionHold.value) || 0));
+      const motionLoop = mode === 'loop' ? md * 2 + mh : 0;
+      const loopDuration = Math.max(d.dur, motionLoop || 0);
+      let dur = Math.min(60, Math.max(1, parseFloat(vidDur.value) || 5));
+      let loops = 0, loopLen = 0;
+      if (vidSnap.checked && (key !== 'anim-none' || mode === 'loop')) {
+        loops = Math.max(1, Math.round(dur / loopDuration));
+        while (loops > 1 && loops * loopDuration > 60) loops--;
+        loopLen = loops * loopDuration;
+        dur = loopLen;
+      }
+      const frames = Math.max(2, Math.round(dur * fps));
+      // animation time covered by the frames; with snapping it is exactly N whole loops so the video loops perfectly
+      const timeSpan = loopLen || frames / fps;
+      return { fps, key, frames, loops, loopDur: loopDuration, timeSpan, seconds: frames / fps };
+    }
+
+    function updateVideoHint() {
+      if (!vidHint) return;
+      const p = getVideoPlan(), s = getVideoSize();
+      let txt = `${p.seconds.toFixed(1)} s · ${s.w}×${s.h} · ${p.frames} frames`;
+      if (p.loops) txt += ` · ${p.loops} loop${p.loops > 1 ? 's' : ''} of ${p.loopDur}s`;
+      vidHint.textContent = txt;
+    }
+
+    function cssFilterFor(st, k) {
+      const f = [];
+      if (st.bright !== 1) f.push(`brightness(${st.bright})`);
+      if (st.hue) f.push(`hue-rotate(${st.hue}deg)`);
+      if (st.blur) f.push(`blur(${st.blur * k}px)`);
+      return f.length ? f.join(' ') : 'none';
+    }
+
+    mp4Btn.addEventListener('click', async () => {
+      if (mp4Busy) { mp4Cancel = true; return; }
+      if (!('VideoEncoder' in window) || !('VideoFrame' in window)) {
+        showAppAlert('MP4 export needs a browser with WebCodecs (recent Chrome, Edge, or Safari).');
+        return;
+      }
+      if (!window.Mp4Muxer) { showAppAlert('The MP4 writer failed to load.'); return; }
+
+      mp4Busy = true;
+      mp4Cancel = false;
+      const originalLabel = mp4Btn.textContent;
+      downloadBtn.disabled = true;
+      let encoder = null;
+
+      try {
+        mp4Btn.textContent = 'Preparing…';
+        await sleep(0);
+        const { w, h } = getVideoSize();
+        const p = getVideoPlan();
+        const bpp = { normal: 0.12, high: 0.25, max: 0.5 }[vidQuality.value] || 0.25;
+        const bitrate = Math.min(150e6, Math.round(w * h * p.fps * bpp));
+
+        // pick the highest H.264 level this browser can encode at this size
+        const CODECS = ['avc1.640034', 'avc1.640033', 'avc1.64002A', 'avc1.640028', 'avc1.4D0034', 'avc1.4D002A', 'avc1.4D0028', 'avc1.42002A', 'avc1.420028'];
+        let cfg = null;
+        for (const codec of CODECS) {
+          const test = { codec, width: w, height: h, bitrate, framerate: p.fps, avc: { format: 'avc' }, latencyMode: 'quality' };
+          try {
+            const r = await VideoEncoder.isConfigSupported(test);
+            if (r && r.supported) { cfg = test; break; }
+          } catch (e) {}
+        }
+        if (!cfg) throw new Error(`This browser can't encode ${w}×${h} H.264 video. Try a smaller size such as 1920×1080.`);
+
+        // static layers (background + image) are drawn once
+        try { await document.fonts.ready; } catch (e) {}
+        const base = document.createElement('canvas');
+        base.width = w; base.height = h;
+        const bctx = base.getContext('2d');
+        bctx.imageSmoothingEnabled = true;
+        bctx.imageSmoothingQuality = 'high';
+        const sr = stage.getBoundingClientRect();
+        const kx = w / sr.width, ky = h / sr.height;
+
+        let P = null;
+        wordArt.classList.add('exporting'); // freeze animations so the text can be measured at rest
+        try {
+          await drawBackground(bctx, w, h, kx);
+          await drawUserImage(bctx, sr, kx, ky);
+          P = await prepareText(bctx, sr, kx, ky);
+        } finally {
+          wordArt.classList.remove('exporting');
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d', { alpha: false });
+        const def = ANIMS[p.key] || ANIMS['anim-none'];
+        let layer = null, lctx = null;
+        if (def.filter && 'filter' in ctx) {
+          layer = document.createElement('canvas');
+          layer.width = w; layer.height = h;
+          lctx = layer.getContext('2d');
+        }
+
+        const muxer = new Mp4Muxer.Muxer({
+          target: new Mp4Muxer.ArrayBufferTarget(),
+          video: { codec: 'avc', width: w, height: h, frameRate: p.fps },
+          fastStart: 'in-memory'
+        });
+        let encError = null;
+        encoder = new VideoEncoder({
+          output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+          error: (e) => { encError = e; }
+        });
+        encoder.configure(cfg);
+
+        const frameDur = 1e6 / p.fps;
+        const gop = Math.max(1, Math.round(p.fps * 2));
+
+        for (let i = 0; i < p.frames; i++) {
+          if (mp4Cancel) break;
+          if (encError) throw encError;
+
+          const t = i * p.timeSpan / p.frames;
+          const idle = animState(p.key, t);
+          const motion = motionState(t);
+          const st = { ...idle,
+            tx: idle.tx + motion.tx, ty: idle.ty + motion.ty,
+            scale: idle.scale * motion.scale, rot: idle.rot + motion.rot,
+            opacity: motion.opacity, reveal: motion.reveal,
+            blur: idle.blur + motion.blur
+          };
+
+          ctx.drawImage(base, 0, 0);
+          if (P) {
+            if (layer) {
+              lctx.clearRect(0, 0, w, h);
+              renderText(lctx, P, st);
+              ctx.filter = cssFilterFor(st, kx);
+              ctx.drawImage(layer, 0, 0);
+              ctx.filter = 'none';
+            } else {
+              renderText(ctx, P, st);
+            }
+          }
+
+          const frame = new VideoFrame(canvas, { timestamp: Math.round(i * frameDur), duration: Math.round(frameDur) });
+          encoder.encode(frame, { keyFrame: i % gop === 0 });
+          frame.close();
+
+          while (encoder.encodeQueueSize > 4) await sleep(1);
+          if (i % 4 === 0) {
+            mp4Btn.textContent = `Rendering ${Math.round(i / p.frames * 100)}% · click to cancel`;
+            await sleep(0);
+          }
+        }
+
+        if (mp4Cancel) {
+          try { encoder.close(); } catch (e) {}
+          encoder = null;
+        } else {
+          mp4Btn.textContent = 'Finishing…';
+          await encoder.flush();
+          if (encError) throw encError;
+          encoder.close();
+          encoder = null;
+          muxer.finalize();
+          const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = `wordart-${w}x${h}-${p.fps}fps-${Date.now()}.mp4`;
+          link.href = url;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 15000);
+        }
+      } catch (err) {
+        console.error(err);
+        showAppAlert('Could not export MP4: ' + (err && err.message ? err.message : err));
+      } finally {
+        if (encoder) { try { encoder.close(); } catch (e) {} }
+        wordArt.classList.remove('exporting');
+        mp4Busy = false;
+        mp4Cancel = false;
+        downloadBtn.disabled = false;
+        mp4Btn.textContent = originalLabel;
+      }
+    });
+
+    if (!('VideoEncoder' in window)) {
+      mp4Btn.title = 'MP4 export needs a browser with WebCodecs (Chrome, Edge, recent Safari)';
+      mp4Btn.style.opacity = '0.55';
+    }
+
+    matchImgSizeBtn.addEventListener('click', async () => {
+      if (!imgDataUrl) { showAppAlert('Upload an image first.'); return; }
+      try {
+        const im = await loadImg(imgDataUrl);
+        const f = Math.min(1, MAX_EXPORT_SIDE / Math.max(im.naturalWidth, im.naturalHeight));
+        resW.value = Math.round(im.naturalWidth * f);
+        resH.value = Math.round(im.naturalHeight * f);
+        updateStage();
+        scheduleSave();
+      } catch (e) { showAppAlert('Could not read the image size.'); }
+    });
+
+    randomBtn.addEventListener('click', () => {
+      const texts = ['NEON DREAMS','MIDNIGHT','ELECTRIC','LUNA','VOID','PULSE','AETHER','CHROME','BLAZE','ECHO','SPARK','NOVA'];
+      textInput.value = texts[Math.floor(Math.random()*texts.length)];
+      fontSelect.selectedIndex = Math.floor(Math.random()*fontSelect.options.length);
+      styleSelect.selectedIndex = Math.floor(Math.random()*styleSelect.options.length);
+      animSelect.selectedIndex = Math.floor(Math.random()*animSelect.options.length);
+      const bgOptions = [...bgSelect.querySelectorAll('option')].filter(o => o.value !== 'bg-image');
+      bgSelect.value = bgOptions[Math.floor(Math.random()*bgOptions.length)].value;
+      sizeRange.value = 60 + Math.floor(Math.random()*50);
+      updateText();
+      updateStage();
+      positionText('center');
+    });
+
+
+    [motionMode, enterEffect, exitEffect, motionDuration, motionHold, motionDelay].forEach(el => {
+      el.addEventListener('change', () => { restartMotionPreview(); updateVideoHint(); scheduleSave(); });
+      el.addEventListener('input', () => { restartMotionPreview(); updateVideoHint(); scheduleSave(); });
+    });
+    replayMotionBtn.addEventListener('click', restartMotionPreview);
+
+    // ---------- Local Storage ----------
+    const STORAGE_KEY = 'wordart_studio_v1';
+
+    function collectState() {
+      return {
+        text: textInput.value,
+        font: fontSelect.value,
+        style: styleSelect.value,
+        anim: animSelect.value,
+        motionMode: motionMode.value,
+        enterEffect: enterEffect.value,
+        exitEffect: exitEffect.value,
+        motionDuration: motionDuration.value,
+        motionHold: motionHold.value,
+        motionDelay: motionDelay.value,
+        size: sizeRange.value,
+        weight: weightRange.value,
+        bg: bgSelect.value,
+        resW: resW.value,
+        resH: resH.value,
+        imgScale: imgScale.value,
+        imgOpacity: imgOpacity.value,
+        imgDataUrl: imgDataUrl,
+        textLeft: wordArt.style.left || '',
+        textTop: wordArt.style.top || '',
+        textFree: textIsFree || wordArt.classList.contains('free-pos'),
+        imgLeft: userImage.style.left || '',
+        imgTop: userImage.style.top || '',
+        imgDisplay: userImage.style.display || 'none',
+        textColorMode: textColorMode.value,
+        textColor: textColor.value,
+        textGrad1: textGrad1.value,
+        textGrad2: textGrad2.value,
+        bgColorMode: bgColorMode.value,
+        bgColor: bgColor.value,
+        bgGrad1: bgGrad1.value,
+        bgGrad2: bgGrad2.value,
+        customFontName: customFontName || null,
+        customFontData: window.__customFontData || null,
+        customFontLabel: (fontSelect.querySelector('option[data-custom="1"]') || {}).textContent || null,
+        vidDur: vidDur.value,
+        vidFps: vidFps.value,
+        vidQuality: vidQuality.value,
+        vidSnap: vidSnap.checked
+      };
+    }
+
+    function saveState() {
+      try {
+        const state = collectState();
+        // Avoid huge storage errors - if image is too big, skip it
+        const json = JSON.stringify(state);
+        if (json.length > 4_500_000) {
+          state.imgDataUrl = null;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const hint = document.getElementById('saveHint');
+          if (hint) hint.textContent = 'Saved (image skipped - too large)';
+        } else {
+          localStorage.setItem(STORAGE_KEY, json);
+          const hint = document.getElementById('saveHint');
+          if (hint) hint.textContent = 'Autosaved locally';
+        }
+      } catch (e) {
+        console.warn('Save failed', e);
+        const hint = document.getElementById('saveHint');
+        if (hint) hint.textContent = 'Could not save (storage full?)';
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const s = JSON.parse(raw);
+
+        if (s.text != null) textInput.value = s.text;
+        if (s.font) fontSelect.value = s.font;
+        if (s.style) styleSelect.value = s.style;
+        if (s.anim) animSelect.value = s.anim;
+        if (s.motionMode) motionMode.value = s.motionMode;
+        if (s.enterEffect) enterEffect.value = s.enterEffect;
+        if (s.exitEffect) exitEffect.value = s.exitEffect;
+        if (s.motionDuration) motionDuration.value = s.motionDuration;
+        if (s.motionHold != null) motionHold.value = s.motionHold;
+        if (s.motionDelay != null) motionDelay.value = s.motionDelay;
+        if (s.size) sizeRange.value = s.size;
+        if (s.weight) weightRange.value = s.weight;
+        if (s.bg) bgSelect.value = s.bg;
+        if (s.resW) resW.value = s.resW;
+        if (s.resH) resH.value = s.resH;
+        if (s.imgScale) imgScale.value = s.imgScale;
+        if (s.imgOpacity) imgOpacity.value = s.imgOpacity;
+        if (s.vidDur) vidDur.value = s.vidDur;
+        if (s.vidFps) vidFps.value = s.vidFps;
+        if (s.vidQuality) vidQuality.value = s.vidQuality;
+        if (typeof s.vidSnap === 'boolean') vidSnap.checked = s.vidSnap;
+
+        if (s.textColorMode) textColorMode.value = s.textColorMode;
+        if (s.textColor) { textColor.value = s.textColor; textColorHex.value = s.textColor; }
+        if (s.textGrad1) { textGrad1.value = s.textGrad1; textGrad1Hex.value = s.textGrad1; }
+        if (s.textGrad2) { textGrad2.value = s.textGrad2; textGrad2Hex.value = s.textGrad2; }
+        if (s.bgColorMode) bgColorMode.value = s.bgColorMode;
+        if (s.bgColor) { bgColor.value = s.bgColor; bgColorHex.value = s.bgColor; }
+        if (s.bgGrad1) { bgGrad1.value = s.bgGrad1; bgGrad1Hex.value = s.bgGrad1; }
+        if (s.bgGrad2) { bgGrad2.value = s.bgGrad2; bgGrad2Hex.value = s.bgGrad2; }
+        updateColorModeUI();
+
+        if (s.customFontData && s.customFontName) {
+          try {
+            const family = s.customFontName;
+            const font = new FontFace(family, 'url(' + s.customFontData + ')');
+            font.load().then(() => {
+              document.fonts.add(font);
+              customFontName = family;
+              window.__customFontData = s.customFontData;
+              applyCustomFont();
+              let opt = fontSelect.querySelector('option[data-custom="1"]');
+              if (!opt) {
+                opt = document.createElement('option');
+                opt.dataset.custom = '1';
+                fontSelect.insertBefore(opt, fontSelect.firstChild);
+              }
+              opt.value = 'font-custom';
+              opt.textContent = s.customFontLabel || 'Custom font';
+              if (s.font === 'font-custom') fontSelect.value = 'font-custom';
+              updateText();
+            }).catch(() => {});
+          } catch (e) {}
+        }
+
+        if (s.imgDataUrl) {
+          imgDataUrl = s.imgDataUrl;
+          thumb.src = imgDataUrl;
+          thumb.style.display = 'block';
+          userImage.src = imgDataUrl;
+          userImage.style.display = s.imgDisplay || 'block';
+          if (s.imgLeft) userImage.style.left = s.imgLeft;
+          if (s.imgTop) userImage.style.top = s.imgTop;
+          userImage.style.width = (s.imgScale || 40) + '%';
+          userImage.style.opacity = (s.imgOpacity || 100) / 100;
+        }
+
+        updateText();
+        updateStage();
+
+        if (s.textFree) {
+          textIsFree = true;
+          wordArt.classList.add('free-pos');
+          wordArt.style.transform = 'none';
+          if (s.textLeft) wordArt.style.left = s.textLeft;
+          if (s.textTop) wordArt.style.top = s.textTop;
+        }
+        return true;
+      } catch (e) {
+        console.warn('Load failed', e);
+        return false;
+      }
+    }
+
+    async function resetWork() {
+      if (!(await showAppConfirm('Start a new work? This will clear the current design and saved data.', {title:'Start a new project?', confirmLabel:'Start new work', danger:true}))) return;
+
+      localStorage.removeItem(STORAGE_KEY);
+
+      textInput.value = 'NEON DREAMS';
+      fontSelect.value = 'font-space';
+      styleSelect.value = 'style-gradient';
+      animSelect.value = 'anim-gradient-shift';
+      sizeRange.value = 90;
+      weightRange.value = 700;
+      bgSelect.value = 'bg-neon';
+      resW.value = 1280;
+      resH.value = 720;
+      imgScale.value = 40;
+      imgOpacity.value = 100;
+      vidDur.value = 5; vidFps.value = '30'; vidQuality.value = 'high'; vidSnap.checked = true;
+      textColorMode.value = 'style';
+      textColor.value = '#a78bfa'; textColorHex.value = '#a78bfa';
+      textGrad1.value = '#a78bfa'; textGrad1Hex.value = '#a78bfa';
+      textGrad2.value = '#f472b6'; textGrad2Hex.value = '#f472b6';
+      bgColorMode.value = 'preset';
+      bgColor.value = '#0a0a10'; bgColorHex.value = '#0a0a10';
+      bgGrad1.value = '#1a0533'; bgGrad1Hex.value = '#1a0533';
+      bgGrad2.value = '#0f172a'; bgGrad2Hex.value = '#0f172a';
+      updateColorModeUI();
+
+      imgDataUrl = null;
+      userImage.style.display = 'none';
+      userImage.src = '';
+      userImage.style.left = '';
+      userImage.style.top = '';
+      thumb.style.display = 'none';
+      thumb.src = '';
+
+      customFontName = null;
+      window.__customFontData = null;
+      const cOpt = fontSelect.querySelector('option[data-custom="1"]');
+      if (cOpt) cOpt.remove();
+      const cStyle = document.getElementById('customFontStyle');
+      if (cStyle) cStyle.remove();
+
+      textIsFree = false;
+      wordArt.classList.remove('free-pos', 'selected');
+      wordArt.style.left = '50%';
+      wordArt.style.top = '50%';
+      wordArt.style.transform = 'translate(-50%, -50%)';
+
+      updateText();
+      updateStage();
+      const hint = document.getElementById('saveHint');
+      if (hint) hint.textContent = 'New work - not saved yet';
+    }
+
+    // Debounced autosave
+    let saveTimer = null;
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveState, 400);
+    }
+
+    document.getElementById('newWorkBtn').addEventListener('click', resetWork);
+
+
+    function bindColorPair(picker, hexInput, onChange) {
+      picker.addEventListener('input', () => {
+        hexInput.value = picker.value;
+        onChange();
+        scheduleSave();
+      });
+      hexInput.addEventListener('change', () => {
+        const h = normHex(hexInput.value);
+        if (h) { picker.value = h; hexInput.value = h; }
+        onChange();
+        scheduleSave();
+      });
+    }
+    bindColorPair(textColor, textColorHex, updateText);
+    bindColorPair(textGrad1, textGrad1Hex, updateText);
+    bindColorPair(textGrad2, textGrad2Hex, updateText);
+    bindColorPair(bgColor, bgColorHex, updateStage);
+    bindColorPair(bgGrad1, bgGrad1Hex, updateStage);
+    bindColorPair(bgGrad2, bgGrad2Hex, updateStage);
+    textColorMode.addEventListener('change', () => { updateColorModeUI(); updateText(); scheduleSave(); });
+    bgColorMode.addEventListener('change', () => { updateColorModeUI(); updateStage(); scheduleSave(); });
+
+    [textInput, fontSelect, styleSelect, animSelect, sizeRange, weightRange].forEach(el => {
+      el.addEventListener('input', () => { updateText(); scheduleSave(); });
+      el.addEventListener('change', () => { updateText(); scheduleSave(); });
+    });
+    [bgSelect, resW, resH, imgScale, imgOpacity].forEach(el => {
+      el.addEventListener('input', () => { updateStage(); scheduleSave(); });
+      el.addEventListener('change', () => { updateStage(); scheduleSave(); });
+    });
+
+    // Save after drag ends
+    wordArt.addEventListener('pointerup', scheduleSave);
+    userImage.addEventListener('pointerup', scheduleSave);
+    document.querySelectorAll('[data-pos]').forEach(btn => {
+      btn.addEventListener('click', scheduleSave);
+    });
+    centerImgBtn.addEventListener('click', () => setTimeout(scheduleSave, 60));
+    removeImgBtn.addEventListener('click', scheduleSave);
+
+    // Patch loadImage to save after load
+    const _origLoadImage = loadImage;
+    loadImage = function(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        imgDataUrl = e.target.result;
+        thumb.src = imgDataUrl;
+        thumb.style.display = 'block';
+        userImage.src = imgDataUrl;
+        userImage.style.display = 'block';
+        userImage.classList.add('selected');
+        userImage.style.width = imgScale.value + '%';
+        userImage.style.left = '28%';
+        userImage.style.top = '22%';
+        userImage.style.opacity = imgOpacity.value / 100;
+        updateStage();
+        scheduleSave();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    [vidDur, vidFps, vidQuality, vidSnap].forEach(el => {
+      el.addEventListener('input', () => { updateVideoHint(); scheduleSave(); });
+      el.addEventListener('change', () => { updateVideoHint(); scheduleSave(); });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.matchMedia('(max-width: 960px)').matches && appShell.dataset.view === 'split') {
+        setWorkspaceView('edit');
+      }
+      updateStage();
+    });
+    if ('ResizeObserver' in window) {
+      const previewObserver = new ResizeObserver(() => updateStage());
+      previewObserver.observe(document.querySelector('.stage-wrap'));
+    }
+
+    // Workspace modes: split on desktop, focused edit/preview on smaller screens.
+    const appShell = document.querySelector('.app');
+    const viewButtons = document.querySelectorAll('[data-view]');
+    function setWorkspaceView(view) {
+      appShell.dataset.view = view;
+      viewButtons.forEach(button => {
+        const active = button.dataset.view === view;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      // Re-fit the artwork after the panel has changed size.
+      requestAnimationFrame(updateStage);
+    }
+    viewButtons.forEach(button => {
+      button.addEventListener('click', () => setWorkspaceView(button.dataset.view));
+    });
+    setWorkspaceView(window.matchMedia('(max-width: 960px)').matches ? 'edit' : 'split');
+    // On touch-sized screens the canvas stays visible; tools open as a slide-in drawer.
+    const mobileToolsBtn = document.getElementById('mobileToolsBtn');
+    const mobileToolsClose = document.getElementById('mobileToolsClose');
+    function openMobileTools() {
+      appShell.classList.add('mobile-panel-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileTools() {
+      appShell.classList.remove('mobile-panel-open');
+      document.body.style.overflow = '';
+    }
+    mobileToolsBtn?.addEventListener('click', openMobileTools);
+    mobileToolsClose?.addEventListener('click', closeMobileTools);
+    appShell.addEventListener('click', (event) => {
+      if (event.target === appShell && appShell.classList.contains('mobile-panel-open')) closeMobileTools();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMobileTools();
+    });
+    if (window.matchMedia('(max-width: 960px)').matches) {
+      appShell.dataset.view = 'preview';
+    }
+
+
+    // Init: try load saved work, else defaults
+    updateColorModeUI();
+    if (!loadState()) {
+      updateText();
+      updateStage();
+    }
+
+  </script>
+</body>
+</html>
