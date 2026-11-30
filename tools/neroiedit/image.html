@@ -581,7 +581,7 @@ input:focus,select:focus,textarea:focus {
   .preview-toolbar { padding:9px 12px; min-height:54px; }
   .preview-toolbar h2 { display:none; }
   .preview-toolbar > div { width:100%; justify-content:flex-end; gap:6px !important; }
-  .preview-toolbar .view-switch { display:none; }
+  .preview-toolbar .view-switch { display:flex; flex-wrap:nowrap; gap:4px; }
   .stage-wrap { padding:12px; padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
   #stage { max-width:100%; }
   .sidebar .editor-tools { gap:6px; }
@@ -627,7 +627,61 @@ input:focus,select:focus,textarea:focus {
 @media(max-width:480px){.app-dialog{padding:22px;border-radius:17px}.app-dialog-actions{flex-direction:column-reverse}.app-dialog-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.app-dialog-backdrop,.app-dialog{animation:none}}
 
-  </style>
+  
+/* Mobile workspace view selector and Edit / Preview / Split layouts */
+@media (max-width:960px) {
+  .preview-toolbar > div { flex-wrap:wrap; }
+  .preview-toolbar .view-switch { order:-1; width:100%; justify-content:stretch; }
+  .preview-toolbar .view-switch .btn { flex:1; min-width:0; }
+  .app .sidebar {
+    position:fixed; inset:0 auto 0 0; width:min(100%, 430px); height:100dvh;
+    max-height:100dvh; transform:translateX(-110%); visibility:hidden;
+    z-index:100; overflow-y:auto;
+  }
+  .app[data-view="preview"] .sidebar { display:flex !important; }
+  .app[data-view="edit"] .preview-area { display:none !important; }
+  .app[data-view="edit"] .sidebar {
+    position:absolute; inset:0; width:100%; height:100%; max-height:100%;
+    transform:none; visibility:visible; z-index:40; box-shadow:none;
+  }
+  .app[data-view="preview"] .preview-area {
+    display:flex !important; position:absolute; inset:0; width:100%; height:100%;
+  }
+  .app[data-view="preview"] .sidebar {
+    transform:translateX(-110%); visibility:hidden;
+  }
+  .app[data-view="split"] .sidebar {
+    display:flex !important; position:absolute; top:0; right:0; bottom:auto; left:0;
+    width:100%; height:42%; max-height:42%; transform:none; visibility:visible;
+    z-index:40; box-shadow:0 10px 28px rgba(0,0,0,.32);
+    border-right:0; border-bottom:1px solid var(--border);
+  }
+  .app[data-view="split"] .preview-area {
+    display:flex !important; position:absolute; top:42%; right:0; bottom:0; left:0;
+    width:100%; height:58%;
+  }
+  .app[data-view="split"] .preview-toolbar { min-height:74px; }
+  .app[data-view="split"] .preview-toolbar > div { justify-content:space-between; }
+}
+@media (max-width:540px) {
+  .preview-toolbar .view-switch .btn { padding:7px 5px; font-size:.7rem; }
+}
+
+
+/* Neroitech dual-studio switch */
+.nero-mode-switch{display:inline-flex;align-items:center;gap:4px;padding:4px;border:1px solid rgba(167,139,250,.32);
+  border-radius:999px;background:rgba(16,17,28,.88);box-shadow:0 8px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nero-mode-switch a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:999px;
+  color:#b9bbca;text-decoration:none;font:700 12px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;transition:all .22s ease}
+.nero-mode-switch a:hover{color:#fff;background:rgba(255,255,255,.08);transform:translateY(-1px)}
+.nero-mode-switch a.active{color:#fff;background:linear-gradient(120deg,#7767f6,#bd69e8);box-shadow:0 3px 14px rgba(139,124,255,.34)}
+.nero-mode-switch .mode-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.nero-powered{color:#9aa0b2;font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.025em;text-align:center}
+.nero-powered strong{color:#d8c9ff;letter-spacing:.04em}
+@media(max-width:540px){.nero-mode-switch a{padding:7px 10px;font-size:11px}}
+
+</style>
 </head>
 <body>
   <div class="app">
@@ -639,13 +693,14 @@ input:focus,select:focus,textarea:focus {
       <div class="logo">
 <!---        <div class="logo-icon"></div>-->
         <div>
-          <h1>WordArt Studio</h1>
+          <h1>
+            <nav class="nero-mode-switch" aria-label="Switch studio">
+            <a class="active" href="image.html" aria-current="page"><span class="mode-dot"></span> Word Art</a>
+            <a href="motion.html"><span class="mode-dot"></span> Motion Lab</a>
+          </nav></h1>
           <span></span>
         </div>
         <div class="view-switch" aria-label="Workspace view">
-          <button class="btn btn-ghost btn-sm active" type="button" data-view="edit">Edit</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-view="preview">Preview</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-view="split">Split</button>
         </div>
       </div>
 
@@ -653,7 +708,7 @@ input:focus,select:focus,textarea:focus {
         <label style="display:flex;align-items:center;justify-content:space-between">Your Text
           <span style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0">
             <input id="showTextToggle" type="checkbox" checked style="width:auto;accent-color:#a78bfa"> Hide
-            <button class="btn btn-ghost btn-sm" type="button" id="removeTextBtn">Remove text</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="removeTextBtn">Delete</button>             <button class="btn btn-ghost btn-sm active" type="button" data-view="preview">Preview</button>
           </span>
         </label>
         <textarea id="textInput" placeholder="Type something cool...">NEON DREAMS</textarea>
@@ -1048,7 +1103,7 @@ input:focus,select:focus,textarea:focus {
             <button class="btn btn-ghost btn-sm active" type="button" data-view="preview">Preview</button>
             <button class="btn btn-ghost btn-sm" type="button" data-view="split">Split</button>
           </div>
-          <div style="font-size:0.73rem;color:var(--muted);" id="resLabel">1280 × 720</div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="font-size:0.73rem;color:var(--muted);" id="resLabel">1280 × 720</div></div>
         </div>
       </div>
 
@@ -2961,9 +3016,6 @@ If you want to offset all timestamps of a track such that the first one is zero,
     });
 
     window.addEventListener('resize', () => {
-      if (window.matchMedia('(max-width: 960px)').matches && appShell.dataset.view === 'split') {
-        setWorkspaceView('edit');
-      }
       updateStage();
     });
     if ('ResizeObserver' in window) {
@@ -2987,7 +3039,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     viewButtons.forEach(button => {
       button.addEventListener('click', () => setWorkspaceView(button.dataset.view));
     });
-    setWorkspaceView(window.matchMedia('(max-width: 960px)').matches ? 'edit' : 'split');
+    setWorkspaceView(window.matchMedia('(max-width: 960px)').matches ? 'preview' : 'split');
     // On touch-sized screens the canvas stays visible; tools open as a slide-in drawer.
     const mobileToolsBtn = document.getElementById('mobileToolsBtn');
     const mobileToolsClose = document.getElementById('mobileToolsClose');
@@ -3007,11 +3059,6 @@ If you want to offset all timestamps of a track such that the first one is zero,
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMobileTools();
     });
-    if (window.matchMedia('(max-width: 960px)').matches) {
-      appShell.dataset.view = 'preview';
-    }
-
-
     // Init: try load saved work, else defaults
     updateColorModeUI();
     if (!loadState()) {
