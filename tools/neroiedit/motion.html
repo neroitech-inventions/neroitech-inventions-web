@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM106YDX6N"></script>
   
@@ -11,442 +11,2946 @@
     gtag('js', new Date());
     gtag('config', 'G-QM106YDX6N');
   </script>
-<title>NeroiEdit - MotionLab</title>
-<link href="images/favicon.ico" rel="icon"> 
+<title>NeroiEdit - MotionLab Pro</title>
+<link href="images/favicon.ico" rel="icon">  
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&family=Pacifico&family=Playfair+Display:wght@600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#101116;--panel:#17191f;--border:rgba(255,255,255,.085);--text:#f4f5f8;--muted:#9297a5;--accent:#8b7cff;--surface:#20232b}
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
-body{min-height:100vh;background:radial-gradient(ellipse at 70% -15%,rgba(139,124,255,.14),transparent 42%),#101116}
-.app-shell{max-width:1600px;margin:auto;padding:18px 22px 24px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#8274ff,#d36ee8);box-shadow:0 7px 22px #8274ff44;font-size:20px}
-.brand h1{font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}.brand h1 span{color:#a99aff}.brand small{display:block;color:#9297a5;font-size:10px;letter-spacing:.13em;margin-top:2px}
-.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.tag{border:1px solid var(--border);border-radius:30px;padding:7px 11px;color:#aeb3c0;font-size:11px;letter-spacing:.07em}
-.mode-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid #8b7cff55;border-radius:999px;background:#11131bdc;box-shadow:0 8px 26px #0005}
-.mode-switch a{color:#b9bbca;text-decoration:none;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;transition:.2s}
-.mode-switch a:hover{background:#ffffff12;color:#fff}.mode-switch a.active{background:linear-gradient(120deg,#7767f6,#bd69e8);color:#fff;box-shadow:0 3px 14px #8b7cff55}
-.workspace{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:16px;align-items:start}
-.editor,.preview-panel{background:linear-gradient(160deg,#1a1c24,#15171d);border:1px solid var(--border);border-radius:18px;box-shadow:0 18px 55px #0003;min-width:0}
-.editor{padding:17px;max-height:calc(100vh - 105px);overflow:auto;scrollbar-width:thin;scrollbar-color:#393d49 transparent}
-.editor-head{display:flex;align-items:center;justify-content:space-between;padding:1px 1px 14px;border-bottom:1px solid var(--border);margin-bottom:13px}
-.editor-head strong{font:700 14px 'Space Grotesk';letter-spacing:.02em}.live-dot{font-size:10px;color:#83e5b0}.live-dot:before{content:"";display:inline-block;width:6px;height:6px;background:#55d99b;border-radius:50%;margin-right:6px;box-shadow:0 0 9px #55d99b}
-.group{padding:13px 0;border-bottom:1px solid #ffffff0d}.group:last-of-type{border-bottom:0}.group-title{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b9bcca;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between}
-.field{min-width:0}.field label{display:block;color:#aeb3c0;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-input[type=text],input[type=number],select,textarea{width:100%;background:#20232b;border:1px solid #343844;border-radius:9px;min-height:37px;padding:8px 10px;color:#f4f5f8;font:13px Inter;outline:none}
-textarea{min-height:66px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#8b7cff;box-shadow:0 0 0 3px #8b7cff22}
-input[type=color]{width:100%;height:37px;padding:3px;border:1px solid #343844;border-radius:9px;background:#20232b;cursor:pointer}
-input[type=range]{width:100%;accent-color:#9b8cff}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
-.btn{border:1px solid #393d49;background:#242731;color:#e8eaf1;border-radius:9px;padding:9px 11px;font:600 12px Inter;cursor:pointer;transition:.17s}
-.btn:hover{background:#303441;border-color:#575d6c;transform:translateY(-1px)}.btn.primary{border:0;background:linear-gradient(120deg,#8274ff,#a18bff);color:white;box-shadow:0 6px 18px #8274ff33}
-.btn.small{padding:7px 9px;font-size:11px}.btn.active{border-color:#9c8cff;background:#8b7cff25;color:#fff}
-.swatches{display:flex;gap:7px;flex-wrap:wrap}.swatch{width:27px;height:27px;border:2px solid #ffffff44;border-radius:50%;cursor:pointer;padding:0}
-.help{color:#7f8797;font-size:10px;line-height:1.5;margin-top:7px}.value{font-size:11px;color:#c4b5fd;text-align:right}
-.preview-panel{padding:14px;position:sticky;top:16px}
-.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.preview-title{font:700 14px 'Space Grotesk';color:#e6e7ed}.preview-sub{font-size:10px;color:#858b9a;margin-top:3px}
-.preview-actions{display:flex;gap:7px;flex-wrap:wrap}
-.stage-shell{border:1px solid #ffffff16;border-radius:12px;padding:9px;background:radial-gradient(circle at 50% 0%,#29243f,#151720 70%);box-shadow:inset 0 1px 0 #ffffff0b}
-.stage{position:relative;width:100%;aspect-ratio:900/560;overflow:hidden;border-radius:8px;background:#191d2c}
-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.stage-hint{position:absolute;left:12px;bottom:10px;background:#0b0d16bb;border:1px solid #ffffff18;border-radius:7px;padding:6px 9px;color:#c1c5d1;font-size:10px;pointer-events:none}
-.timeline{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.timeline .btn{min-width:82px}.timeline input{flex:1;min-width:100px}
-.status{color:#9ba2b2;font-size:11px;min-height:18px;margin-top:10px}
-.credit{text-align:center;color:#818898;font-size:10px;letter-spacing:.05em;padding:15px 0 2px}.credit strong{color:#c7b8ff}
-    .powered {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.68rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.4;
-    }
-    .powered a {
-      color: #c4b5fd;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .powered a:hover { text-decoration: underline; color: #e9d5ff; }
+:root{
+  --bg:#0d0f18;--panel:#13151e;--border:rgba(255,255,255,.08);
+  --text:#f0f1f6;--muted:#8b90a4;--accent:#8b7cff;--surface:#1a1d28;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+body{background:
+  radial-gradient(ellipse 80% 50% at 10% 100%, rgba(99,70,255,.18) 0%, transparent 60%),
+  radial-gradient(ellipse 60% 40% at 90% 0%, rgba(220,100,255,.14) 0%, transparent 55%),
+  radial-gradient(ellipse 50% 60% at 50% 50%, rgba(50,50,100,.12) 0%, transparent 70%),
+  #0d0f18;
+  min-height:100vh;
+}
+.app-shell{max-width:1680px;margin:auto;padding:16px 20px 24px}
 
-@media(max-width:980px){.app-shell{padding:12px}.workspace{grid-template-columns:minmax(0,1fr)}.preview-panel{position:relative;top:auto;grid-row:1}.editor{max-height:none;grid-row:2}.stage{aspect-ratio:900/560}.topbar{align-items:flex-start}}
-@media(max-width:560px){.app-shell{padding:9px}.topbar{gap:10px}.brand h1{font-size:17px}.brand-mark{width:34px;height:34px}.tag{display:none}.mode-switch a{padding:8px 10px;font-size:11px}.preview-panel{padding:9px}.preview-head{align-items:flex-start}.preview-actions{width:100%}.preview-actions .btn{flex:1}.stage-shell{padding:5px}.editor{padding:13px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head>
+/* ── TOP BAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#7060ff,#d060f0);box-shadow:0 6px 24px #8060ff44;font-size:20px}
+.brand h1{font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
+.brand h1 span{background:linear-gradient(90deg,#a99aff,#f080ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand small{display:block;color:#8b90a4;font-size:9.5px;letter-spacing:.14em;margin-top:2px}
+.mode-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid #8b7cff44;border-radius:999px;background:#0d0f18cc;box-shadow:0 6px 24px #0004}
+.mode-switch a{color:#9ba0b4;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;transition:.2s}
+.mode-switch a:hover{background:#ffffff10;color:#fff}
+.mode-switch a.active{background:linear-gradient(120deg,#7060ff,#b060f0);color:#fff;box-shadow:0 2px 12px #8060ff55}
+
+/* ── WORKSPACE ── */
+.workspace{display:grid;grid-template-columns:minmax(330px,400px) minmax(0,1fr);gap:16px;align-items:start}
+
+/* ── EDITOR PANEL ── */
+.editor{background:linear-gradient(170deg,#161820,#111318);border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px #00000055;padding:16px;max-height:calc(100vh - 105px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2e3245 transparent}
+.editor-head{display:flex;align-items:center;justify-content:space-between;padding:0 0 12px;border-bottom:1px solid #ffffff0c;margin-bottom:12px}
+.editor-head strong{font:700 13px 'Space Grotesk';letter-spacing:.03em}
+.live-dot{font-size:10px;color:#83e5b0}
+.live-dot::before{content:"";display:inline-block;width:6px;height:6px;background:#55d99b;border-radius:50%;margin-right:5px;box-shadow:0 0 8px #55d99b;animation:pulse-green 2s ease-in-out infinite}
+@keyframes pulse-green{0%,100%{opacity:1}50%{opacity:.4}}
+.group{padding:12px 0;border-bottom:1px solid #ffffff08}
+.group:last-of-type{border-bottom:0}
+.group-title{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a0a5b8;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.group-title .badge{background:#8b7cff22;color:#b0a0ff;border:1px solid #8b7cff44;border-radius:20px;padding:2px 8px;font-size:9px;letter-spacing:.08em}
+
+/* ── FIELDS ── */
+.field{min-width:0}
+.field label{display:block;color:#9ba0b4;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;background:#1a1d28;border:1px solid #2e3245;border-radius:9px;
+  min-height:36px;padding:7px 10px;color:#f0f1f6;font:13px Inter;outline:none;transition:.18s
+}
+textarea{min-height:62px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#8b7cff;box-shadow:0 0 0 3px #8b7cff20}
+select{cursor:pointer}
+input[type=range]{width:100%;accent-color:#9b8cff;cursor:pointer}
+.value-label{font-size:11px;color:#b0a4ff;text-align:right;margin-top:3px}
+
+/* ── COLOR FIELD WITH HEX INPUT ── */
+.color-field{display:flex;gap:6px;align-items:center}
+.color-field input[type=color]{width:36px;height:36px;padding:3px;border:1px solid #2e3245;border-radius:8px;background:#1a1d28;cursor:pointer;flex-shrink:0}
+.color-field input[type=text]{font:600 12px 'Space Grotesk',monospace;letter-spacing:.05em;text-transform:uppercase;padding:7px 10px;min-height:36px}
+.color-field input[type=text]:focus{border-color:#8b7cff}
+
+/* ── LIMB CONTROL ── */
+.limb-panel{background:#0f1119;border:1px solid #ffffff08;border-radius:12px;padding:12px;margin-top:8px}
+.limb-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.limb-row:last-child{margin-bottom:0}
+.limb-label{font-size:10px;font-weight:700;color:#8b90a4;letter-spacing:.06em;width:70px;flex-shrink:0}
+.limb-row input[type=range]{flex:1}
+.limb-row .limb-val{font-size:10px;color:#b0a4ff;width:36px;text-align:right;flex-shrink:0}
+
+/* ── GRIDS ── */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1;min-width:0}
+.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}
+
+/* ── BUTTONS ── */
+.btn{border:1px solid #2d3148;background:#1e2130;color:#dde0ee;border-radius:9px;padding:9px 11px;font:600 12px Inter;cursor:pointer;transition:.17s;text-align:center;white-space:nowrap}
+.btn:hover{background:#262a3f;border-color:#4a5070;transform:translateY(-1px)}
+.btn.primary{border:0;background:linear-gradient(120deg,#7464ff,#b06aff);color:#fff;box-shadow:0 5px 18px #7464ff33}
+.btn.primary:hover{box-shadow:0 7px 24px #7464ff55;transform:translateY(-2px)}
+.btn.sm{padding:6px 9px;font-size:11px;border-radius:7px}
+.btn.active{border-color:#9c8cff;background:#8b7cff22;color:#ccc0ff}
+
+/* ── SWATCHES ── */
+.swatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.swatch{width:28px;height:28px;border:2px solid #ffffff33;border-radius:50%;cursor:pointer;padding:0;transition:.15s}
+.swatch:hover{transform:scale(1.18);border-color:#fff}
+
+/* ── HELP TEXT ── */
+.help{color:#6b7280;font-size:10px;line-height:1.55;margin-top:7px}
+
+/* ── MODERN FILE UPLOAD ── */
+.file-upload{
+  display:flex;align-items:center;gap:8px;margin-top:4px;
+}
+.file-upload input[type=file]{
+  position:absolute;width:0.1px;height:0.1px;opacity:0;overflow:hidden;z-index:-1;
+}
+.file-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#1e2130;border:1px solid #2d3148;border-radius:9px;
+  padding:8px 14px;font:600 12px Inter;color:#dde0ee;
+  cursor:pointer;transition:.17s;white-space:nowrap;
+}
+.file-btn:hover{
+  background:#262a3f;border-color:#4a5070;transform:translateY(-1px);
+  color:#fff;
+}
+.file-btn svg{flex-shrink:0;opacity:.85}
+.file-name{
+  font-size:11px;color:#8b90a4;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;max-width:140px;flex:1;
+}
+.file-name.has-file{color:#b0a4ff}
+
+/* ── PREVIEW PANEL ── */
+.preview-panel{background:linear-gradient(170deg,#161820,#111318);border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px #00000055;padding:14px;position:sticky;top:16px}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.preview-title{font:700 14px 'Space Grotesk';color:#e0e2ee}
+.preview-sub{font-size:10px;color:#70788f;margin-top:3px}
+.preview-actions{display:flex;gap:7px;flex-wrap:wrap}
+
+/* ── STAGE ── */
+.stage-shell{
+  border:1px solid #ffffff14;border-radius:14px;
+  padding:10px;touch-action:none;
+  background:
+    radial-gradient(ellipse at 50% 0%, #2a1d60 0%, #12131f 60%),
+    #12131f;
+  box-shadow:inset 0 1px 0 #ffffff0c, 0 20px 60px #00000066;
+}
+.stage{position:relative;width:100%;aspect-ratio:900/560;overflow:hidden;border-radius:9px;background:#14162a;transition:aspect-ratio .3s ease;touch-action:none}
+.stage.portrait{aspect-ratio:560/900;max-width:400px;margin:0 auto}
+#overlay{position:absolute;inset:0;pointer-events:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.stage-hint{position:absolute;left:12px;bottom:10px;background:#09091888;border:1px solid #ffffff14;backdrop-filter:blur(8px);border-radius:7px;padding:5px 9px;color:#b0b5c8;font-size:10px;pointer-events:none}
+
+/* ── TIMELINE ── */
+.timeline{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.timeline .btn{min-width:76px}
+.timeline input{flex:1;min-width:100px}
+.time-label{font-size:11px;color:#8b90a4;min-width:70px;text-align:center}
+.status{color:#8090a8;font-size:11px;min-height:18px;margin-top:9px}
+
+
+/* ── FRAME-BY-FRAME STORYBOARD ── */
+.storyboard{margin-top:14px;padding:12px;background:#0f111a;border:1px solid #ffffff12;border-radius:12px}
+.storyboard-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.storyboard-head strong{font:700 12px 'Space Grotesk';letter-spacing:.04em}
+.storyboard-actions{display:flex;gap:6px;flex-wrap:wrap}
+.storyboard-actions .btn{padding:6px 9px;font-size:10px}
+.storyboard-strip{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin}
+.story-frame{flex:0 0 112px;min-height:62px;text-align:left;background:#191c29;border:1px solid #30364c;border-radius:9px;padding:8px;cursor:pointer;color:#dfe3f2}
+.story-frame.active{border-color:#9b8cff;box-shadow:0 0 0 2px #8b7cff22;background:#24213a}
+.story-frame b{display:block;font:700 11px 'Space Grotesk';margin-bottom:5px}
+.story-frame small{font-size:10px;color:#9298ad}
+.storyboard-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.storyboard-foot label{font-size:10px;color:#9ba0b4;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.storyboard-foot input{width:64px;min-height:30px;background:#1a1d28;border:1px solid #2e3245;border-radius:7px;color:#f0f1f6;padding:5px 8px}
+.storyboard-empty{font-size:11px;color:#737b93;padding:5px 2px 9px}
+
+/* ── FOOTER ── */
+.powered{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff08;font-size:11px;color:#606680;text-align:center;line-height:1.5}
+.powered a{color:#a090ff;text-decoration:none;font-weight:600}
+.powered a:hover{color:#c8b8ff}
+
+/* ── SECTION COLLAPSE (accordion) ── */
+.group-title .toggle-btn{background:none;border:none;color:#8b90a4;cursor:pointer;font-size:14px;padding:0;line-height:1;transition:.15s}
+.group-title .toggle-btn:hover{color:#ccc8ff}
+.group-body{transition:max-height .3s ease}
+
+/* ── PROJECT BAR ── */
+.project-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0f111a;border:1px solid #ffffff0a;border-radius:12px;padding:8px 12px;margin-bottom:14px}
+.project-bar .pbar-label{font-size:10px;font-weight:700;letter-spacing:.1em;color:#6b7290;text-transform:uppercase;white-space:nowrap}
+.project-bar input[type=text]{min-height:32px;padding:5px 10px;font-size:12px;border-radius:7px;flex:1;min-width:120px;max-width:200px}
+.project-bar .btn{padding:6px 11px;font-size:11px;border-radius:7px;white-space:nowrap}
+.pbar-sep{width:1px;height:22px;background:#ffffff12;flex-shrink:0}
+.autosave-dot{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#6b7290;white-space:nowrap}
+.autosave-dot::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#55d99b;box-shadow:0 0 6px #55d99b;animation:pulse-green 2s ease-in-out infinite}
+.autosave-dot.dirty::before{background:#ffb040;box-shadow:0 0 6px #ffb040;animation:none}
+/* ── MODERN MODAL SYSTEM ── */
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@keyframes modalSlideIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes modalSlideOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes toastIn{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(110%)}}
+
+.modal-backdrop{
+  position:fixed;inset:0;
+  background:rgba(4,5,14,.72);
+  backdrop-filter:blur(10px) saturate(1.4);
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);
+  z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;
+  animation:backdropIn .2s ease;
+}
+.modal-backdrop.closing{animation:backdropIn .18s ease reverse forwards}
+
+.modal{
+  background:linear-gradient(160deg,#1c1f2e 0%,#141720 100%);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:22px;
+  padding:0;
+  width:min(460px,100%);
+  box-shadow:
+    0 0 0 1px rgba(139,124,255,.12),
+    0 40px 100px rgba(0,0,0,.7),
+    0 0 80px rgba(100,80,255,.08);
+  animation:modalSlideIn .28s cubic-bezier(.22,1,.36,1);
+  overflow:hidden;
+  position:relative;
+}
+.modal.closing{animation:modalSlideOut .18s ease forwards}
+
+/* top accent line */
+.modal::before{
+  content:"";display:block;position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#7060ff,#c060f0,#7060ff);
+  background-size:200% 100%;
+  animation:shimmer 2.5s linear infinite;
+}
+@keyframes shimmer{from{background-position:0% 0}to{background-position:200% 0}}
+
+.modal-header{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:24px 24px 0;
+}
+.modal-icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  font-size:20px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(112,96,255,.25),rgba(192,96,240,.15));
+  border:1px solid rgba(112,96,255,.3);
+  box-shadow:0 4px 16px rgba(112,96,255,.2);
+}
+.modal-icon.danger{
+  background:linear-gradient(135deg,rgba(255,80,80,.2),rgba(255,120,60,.12));
+  border-color:rgba(255,80,80,.3);
+  box-shadow:0 4px 16px rgba(255,80,80,.15);
+}
+.modal-icon.success{
+  background:linear-gradient(135deg,rgba(80,220,140,.2),rgba(60,180,120,.12));
+  border-color:rgba(80,220,140,.3);
+  box-shadow:0 4px 16px rgba(80,220,140,.15);
+}
+.modal-title-block{flex:1;min-width:0}
+.modal-title{font:700 17px 'Space Grotesk',sans-serif;color:#ecedf8;letter-spacing:-.02em;margin-bottom:4px}
+.modal-subtitle{font-size:12px;color:#6b7290;line-height:1.5}
+.modal-close-x{
+  width:30px;height:30px;border-radius:8px;border:1px solid #2e3245;
+  background:#1a1d2a;color:#8b90a4;cursor:pointer;font-size:16px;
+  display:grid;place-items:center;transition:.15s;flex-shrink:0;
+  margin-left:auto;
+}
+.modal-close-x:hover{background:#262a3c;color:#fff;border-color:#4a5070}
+
+.modal-body{padding:20px 24px}
+
+.modal-divider{height:1px;background:rgba(255,255,255,.06);margin:0 24px}
+
+.modal-actions{
+  display:flex;gap:10px;padding:18px 24px;
+  justify-content:flex-end;
+  background:rgba(0,0,0,.18);
+}
+.modal-actions .btn{padding:10px 20px;font-size:13px;border-radius:10px}
+.modal-actions .btn.primary{box-shadow:0 4px 20px rgba(116,100,255,.4)}
+.modal-actions .btn.danger-btn{
+  border-color:#ff5050aa;color:#ff8080;background:#1e1522;
+}
+.modal-actions .btn.danger-btn:hover{background:#2a1520;border-color:#ff5050;color:#ffaaaa}
+
+/* ── SNAPSHOT LIST ── */
+.snap-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;padding-right:2px;scrollbar-width:thin;scrollbar-color:#2e3245 transparent}
+.snap-empty{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:28px 20px;text-align:center;
+}
+.snap-empty .snap-empty-icon{font-size:36px;opacity:.4}
+.snap-empty p{color:#5a607a;font-size:13px;line-height:1.6}
+.snap-item{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;padding:10px 12px;
+  transition:.15s;
+}
+.snap-item:hover{background:rgba(255,255,255,.05);border-color:rgba(139,124,255,.3)}
+.snap-item-icon{font-size:18px;flex-shrink:0;opacity:.7}
+.snap-item-info{flex:1;min-width:0}
+.snap-item .snap-name{display:block;font:600 13px 'Space Grotesk';color:#d0d4e8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px}
+.snap-item .snap-time{font-size:10px;color:#5a607a}
+.snap-item-actions{display:flex;gap:6px;flex-shrink:0}
+.snap-item .btn{padding:5px 11px;font-size:11px;border-radius:8px}
+
+/* ── CUSTOM INPUT IN MODAL ── */
+.modal-input-wrap{position:relative;margin-top:4px}
+.modal-input-wrap input{
+  width:100%;background:#0f111a;border:1.5px solid #2e3245;border-radius:11px;
+  padding:12px 14px;color:#f0f1f6;font:500 14px Inter;outline:none;transition:.2s;
+}
+.modal-input-wrap input:focus{border-color:#8b7cff;box-shadow:0 0 0 4px rgba(139,124,255,.15)}
+.modal-input-wrap input::placeholder{color:#404560}
+.modal-input-hint{font-size:11px;color:#5a607a;margin-top:6px}
+
+/* ── TOAST NOTIFICATIONS ── */
+#toastContainer{
+  position:fixed;bottom:24px;right:24px;z-index:1200;
+  display:flex;flex-direction:column;gap:10px;pointer-events:none;
+}
+.toast{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#1e2130,#191c28);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:13px 18px;
+  box-shadow:0 12px 40px rgba(0,0,0,.55),0 0 0 1px rgba(139,124,255,.1);
+  animation:toastIn .32s cubic-bezier(.22,1,.36,1);
+  pointer-events:all;min-width:240px;max-width:340px;
+}
+.toast.leaving{animation:toastOut .22s ease forwards}
+.toast-icon{font-size:20px;flex-shrink:0}
+.toast-text{flex:1;font-size:13px;color:#d0d4e8;line-height:1.4}
+.toast-bar{
+  position:absolute;bottom:0;left:0;height:2px;border-radius:0 0 14px 14px;
+  background:linear-gradient(90deg,#7060ff,#c060f0);
+  animation:toastBar 3s linear forwards;
+}
+@keyframes toastBar{from{width:100%}to{width:0%}}
+.toast{position:relative;overflow:hidden}
+
+.hidden{display:none!important}
+
+/* ── RESPONSIVE ── */
+@media(max-width:980px){
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  .preview-panel{position:relative;top:auto;grid-row:1}
+  .editor{max-height:none;grid-row:2}
+  .app-shell{padding:11px 14px 20px}
+}
+@media(max-width:560px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .brand h1{font-size:17px}
+  .preview-actions .btn{flex:1}
+}
+</style>
+</head>
 <body>
 <div class="app-shell">
+
 <header class="topbar">
-  <div class="brand"><div><h1><span>MotionLab</span></h1></div></div>
-  <div class="top-actions"><nav class="mode-switch" aria-label="Switch studio"><a href="image.html">Word Art</a><a class="active" href="motion.html" aria-current="page">Motion Lab</a></nav></div>
+  <div class="brand">
+    <div class="brand-mark">🎬</div>
+    <div>
+      <h1><span>MotionLab</span> Pro</h1>
+      <small>DYNAMIC CHARACTER ANIMATOR</small>
+    </div>
+  </div>
+  <nav class="mode-switch">
+    <a href="image.html">Word Art</a>
+    <a class="active" href="motion.html" aria-current="page">Motion Lab</a>
+  </nav>
 </header>
+
+<!-- ── PROJECT / AUTOSAVE BAR ── -->
+<div class="project-bar">
+  <span class="pbar-label">Project</span>
+  <input id="projectName" type="text" value="My Scene" placeholder="Project name…" maxlength="40">
+  <button class="btn sm primary" id="btnSaveSnap">💾 Save snapshot</button>
+  <button class="btn sm" id="btnLoadSnap">📂 Snapshots</button>
+  <div class="pbar-sep"></div>
+  <button class="btn sm" id="btnExportJson" title="Save this project to your device as a JSON file">⬇ Export JSON</button>
+  <button class="btn sm" id="btnImportJson" title="Load a project from a JSON file">⬆ Import JSON</button>
+  <input type="file" id="importJsonInput" accept=".json,application/json" hidden>
+  <div class="pbar-sep"></div>
+  <button class="btn sm" id="btnNewProject" style="border-color:#ff607044;color:#ff9080">＋ New project</button>
+  <div class="pbar-sep"></div>
+  <span class="autosave-dot" id="autosaveDot">Auto-saved</span>
+</div>
+
+<!-- ── SNAPSHOTS MODAL ── -->
+<div class="modal-backdrop hidden" id="snapModal" role="dialog" aria-modal="true" aria-labelledby="snapModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon">📂</div>
+      <div class="modal-title-block">
+        <div class="modal-title" id="snapModalTitle">Saved Snapshots</div>
+        <div class="modal-subtitle">Load a previous version of your project</div>
+      </div>
+      <button class="modal-close-x" id="snapModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="snapList" class="snap-list">
+        <div class="snap-empty">
+          <div class="snap-empty-icon">🗂️</div>
+          <p>No snapshots yet.<br>Click <strong style="color:#a090ff">Save snapshot</strong> to store a checkpoint.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-actions">
+      <button class="btn" id="snapModalClosBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SAVE SNAPSHOT NAME MODAL ── -->
+<div class="modal-backdrop hidden" id="saveSnapModal" role="dialog" aria-modal="true" aria-labelledby="saveSnapTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon success">💾</div>
+      <div class="modal-title-block">
+        <div class="modal-title" id="saveSnapTitle">Save Snapshot</div>
+        <div class="modal-subtitle">Give this checkpoint a name you'll recognise later</div>
+      </div>
+      <button class="modal-close-x" id="saveSnapClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#9ba0b4;text-transform:uppercase;margin-bottom:8px">Snapshot name</label>
+      <div class="modal-input-wrap">
+        <input id="saveSnapInput" type="text" maxlength="60" placeholder="e.g. Dance scene - take 2" autocomplete="off">
+      </div>
+      <p class="modal-input-hint">Press Enter to save quickly, or click Save below.</p>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-actions">
+      <button class="btn" id="saveSnapCancel">Cancel</button>
+      <button class="btn primary" id="saveSnapConfirm">💾 Save snapshot</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── NEW PROJECT CONFIRM MODAL ── -->
+<div class="modal-backdrop hidden" id="newProjectModal" role="dialog" aria-modal="true" aria-labelledby="newProjectTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon danger">⚠️</div>
+      <div class="modal-title-block">
+        <div class="modal-title" id="newProjectTitle">Start a new project?</div>
+        <div class="modal-subtitle">This action will clear your current canvas</div>
+      </div>
+      <button class="modal-close-x" id="newProjectCloseX" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:#8b90a4;line-height:1.75;background:rgba(255,80,60,.06);border:1px solid rgba(255,80,60,.14);border-radius:12px;padding:14px 16px;">
+        Everything on the canvas will be cleared. Your <strong style="color:#d0d4e8">autosave and all named snapshots</strong> stay safe - you can reload them any time from the Snapshots panel.
+      </p>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-actions">
+      <button class="btn" id="newProjectCancel">Keep working</button>
+      <button class="btn danger-btn" id="newProjectConfirm">Clear & start fresh</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST CONTAINER ── -->
+<div id="toastContainer" aria-live="polite"></div>
+
 <main class="workspace">
+<!-- ════════════════ EDITOR ════════════════ -->
 <aside class="editor">
-  <div class="editor-head"><strong>2D CHARACTER ANIMATION</strong><span class="live-dot">LIVE PREVIEW</span></div>
+  <div class="editor-head">
+    <strong>CHARACTER ANIMATION STUDIO</strong>
+    <span class="live-dot">LIVE</span>
+  </div>
 
+  <!-- ── 01 CHARACTER BUILDER ── -->
   <section class="group">
-    <div class="group-title">01 · Character builder <span id="characterCount">1 / 4</span></div>
+    <div class="group-title">
+      01 · Character Builder
+      <span id="characterCount" class="badge">1 character</span>
+    </div>
+
     <div class="grid2">
-      <div class="field"><label>Skin tone</label><input id="skin" type="color" value="#f2b18a"></div>
-      <div class="field"><label>Hair color</label><input id="hair" type="color" value="#29233a"></div>
-      <div class="field"><label>Outfit color</label><input id="outfit" type="color" value="#ed8b46"></div>
-      <div class="field"><label>Outfit trim</label><input id="trim" type="color" value="#b75c32"></div>
+      <div class="field">
+        <label>Skin tone</label>
+        <div class="color-field">
+          <input id="skin" type="color" value="#f2b18a">
+          <input id="skinHex" type="text" value="#F2B18A" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label>Hair color</label>
+        <div class="color-field">
+          <input id="hair" type="color" value="#29233a">
+          <input id="hairHex" type="text" value="#29233A" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label>Top color</label>
+        <div class="color-field">
+          <input id="outfit" type="color" value="#ed8b46">
+          <input id="outfitHex" type="text" value="#ED8B46" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label>Trouser color</label>
+        <div class="color-field">
+          <input id="trousers" type="color" value="#3a4a6b">
+          <input id="trousersHex" type="text" value="#3A4A6B" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label>Trim / accent</label>
+        <div class="color-field">
+          <input id="trim" type="color" value="#b75c32">
+          <input id="trimHex" type="text" value="#B75C32" maxlength="7" spellcheck="false">
+        </div>
+      </div>
     </div>
-    <div class="grid2" style="margin-top:10px">
-      <div class="field"><label>Selected character</label><select id="characterSelect"><option value="0">Character 1</option></select></div>
-      <div class="field"><label>Character type</label><select id="characterType"><option value="male">Male</option><option value="female">Female</option><option value="old">Older adult</option><option value="young">Young child</option><option value="baby">Baby</option></select></div>
-      <div class="field"><label>Hairstyle</label><select id="hairStyle"><option value="swoop">Classic swoop</option><option value="short">Short crop</option><option value="spiky">Spiky</option><option value="bald">No hair</option></select></div>
-      <div class="field"><label>Body shape</label><select id="bodyStyle"><option value="regular">Regular</option><option value="slim">Slim</option><option value="round">Round</option></select></div>
-      <div class="field"><label>Accessory</label><select id="accessory"><option value="none">None</option><option value="glasses">Glasses</option><option value="cap">Cap</option><option value="headphones">Headphones</option></select></div>
-      <div class="field"><label>Character scale</label><input id="scale" type="range" min="55" max="120" value="90"><div class="value" id="scaleValue">90%</div></div>
+
+    <div class="grid2 mt10">
+      <div class="field">
+        <label>Selected character</label>
+        <select id="characterSelect"><option value="0">Character 1</option></select>
+      </div>
+      <div class="field">
+        <label>Character type</label>
+        <select id="characterType">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="old">Older adult</option>
+          <option value="young">Young child</option>
+          <option value="baby">Baby</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Hairstyle</label>
+        <select id="hairStyle">
+          <option value="swoop">Classic swoop</option>
+          <option value="short">Short crop</option>
+          <option value="spiky">Spiky</option>
+          <option value="bald">No hair</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Body shape</label>
+        <select id="bodyStyle">
+          <option value="regular">Regular</option>
+          <option value="slim">Slim</option>
+          <option value="round">Round</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Accessory</label>
+        <select id="accessory">
+          <option value="none">None</option>
+          <option value="glasses">Glasses</option>
+          <option value="cap">Cap</option>
+          <option value="headphones">Headphones</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Character scale</label>
+        <input id="scale" type="range" min="55" max="140" value="90">
+        <div class="value-label" id="scaleValue">90%</div>
+      </div>
     </div>
-    <div class="row" style="margin-top:10px"><button class="btn primary" id="addCharacter">＋ Add character</button><button class="btn" id="removeCharacter">－ Remove selected</button></div>
-    <div class="help">Select a character to edit. Drag any character directly in the preview to place them anywhere. Add as many characters as you need.</div>
+
+    <div class="row mt10">
+      <button class="btn primary" id="addCharacter">＋ Add character</button>
+      <button class="btn" id="removeCharacter">－ Remove</button>
+    </div>
+    <div class="help">Select a character to edit. Drag characters in the preview to reposition them.</div>
   </section>
 
+  <!-- ── 02b OBJECTS & PROPS ── -->
   <section class="group">
-    <div class="group-title">02 · Background design</div>
-    <div class="field"><label>Scene style</label><select id="scene"><option value="aurora">Aurora glow</option><option value="sunset">Sunset gradient</option><option value="studio">Neon studio</option><option value="ocean">Ocean dream</option><option value="forest">Enchanted forest</option><option value="space">Cosmic space</option><option value="minimal">Minimal clean</option></select></div>
-    <div class="grid2" style="margin-top:10px">
-      <div class="field"><label>Gradient start</label><input id="bg1" type="color" value="#17183b"></div>
-      <div class="field"><label>Gradient end</label><input id="bg2" type="color" value="#542b70"></div>
+    <div class="group-title">
+      Objects & Props
+      <span class="badge">DRAG · RESIZE · UPLOAD</span>
     </div>
-    <div class="grid2" style="margin-top:10px">
-      <div class="field"><label>Graphics overlay</label><select id="graphics"><option value="none">None</option><option value="stars">Twinkling stars</option><option value="bubbles">Glass bubbles</option><option value="confetti">Confetti</option><option value="grid">Neon grid</option><option value="sparkles">Sparkle field</option><option value="hearts">Floating hearts</option></select></div>
-      <div class="field"><label>Backdrop effect</label><select id="bgEffect"><option value="glow">Soft glow</option><option value="vignette">Vignette</option><option value="particles">Moving particles</option><option value="none">No effect</option></select></div>
+    <div class="help" style="margin-bottom:8px">Add shapes, animals or your own image. Drag on stage. Pinch or drag the <strong style="color:#b0a4ff">◢ corner</strong> to resize.</div>
+
+    <!-- preset shapes row -->
+    <div class="row">
+      <select id="objectType" style="flex:1">
+        <option value="chair">Chair</option>
+        <option value="table">Table</option>
+        <option value="car">Car</option>
+        <option value="dog">Dog</option>
+        <option value="cat">Cat</option>
+        <option value="tree">Tree</option>
+        <option value="ball">Ball</option>
+      </select>
+      <button class="btn primary" id="addObject">＋ Add</button>
     </div>
-    <div class="swatches" style="margin-top:11px" aria-label="Background presets">
-      <button class="swatch" title="Purple dream" style="background:linear-gradient(135deg,#17183b,#542b70)" data-bg="#17183b|#542b70"></button>
-      <button class="swatch" title="Ocean blue" style="background:linear-gradient(135deg,#062b49,#167b9b)" data-bg="#062b49|#167b9b"></button>
-      <button class="swatch" title="Sunset" style="background:linear-gradient(135deg,#5b214d,#f18b58)" data-bg="#5b214d|#f18b58"></button>
-      <button class="swatch" title="Emerald" style="background:linear-gradient(135deg,#062d2a,#23856c)" data-bg="#062d2a|#23856c"></button>
-      <button class="swatch" title="Midnight" style="background:linear-gradient(135deg,#101321,#303b65)" data-bg="#101321|#303b65"></button>
-      <button class="swatch" title="Rose" style="background:linear-gradient(135deg,#451d3b,#bd658f)" data-bg="#451d3b|#bd658f"></button>
+
+    <!-- image upload row -->
+    <div class="field mt8">
+      <label>Upload image to canvas</label>
+      <div class="file-upload">
+        <input id="objImageUpload" type="file" accept="image/*">
+        <label for="objImageUpload" class="file-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Choose image
+        </label>
+        <span class="file-name" id="objImageName">No file chosen</span>
+        <button class="btn sm primary" id="addImageObject">＋ Place</button>
+      </div>
     </div>
-    <div class="field" style="margin-top:10px"><label>Upload background image</label><input id="bgUpload" type="file" accept="image/*"></div>
+
+    <!-- selected object controls -->
+    <div id="objControls" style="display:none">
+      <div class="field mt8">
+        <label>Selected object size <span id="objScaleVal" style="color:#b0a4ff;float:right">100%</span></label>
+        <input id="objScaleSlider" type="range" min="10" max="600" value="100">
+      </div>
+      <div class="field mt8">
+        <label>Layer order</label>
+        <div class="grid2 mt8">
+          <button class="btn sm" id="objSendBackward" type="button">↓ Send backward</button>
+          <button class="btn sm" id="objBringForward" type="button">↑ Bring forward</button>
+          <button class="btn sm" id="objSendToBack" type="button">⇊ Send to back</button>
+          <button class="btn sm" id="objBringToFront" type="button">⇈ Bring to front</button>
+        </div>
+        <div class="help">Controls the stacking order of objects and uploaded images. Items drawn later appear in front.</div>
+      </div>
+      <div class="field mt8">
+        <label>Object animation</label>
+        <select id="objAnim">
+          <option value="none">None (static)</option>
+          <option value="bounce">Bounce</option>
+          <option value="jump">Jump</option>
+          <option value="float">Float</option>
+          <option value="spin">Spin</option>
+          <option value="sway">Sway</option>
+          <option value="pulse">Pulse</option>
+          <option value="shake">Shake</option>
+        </select>
+      </div>
+      <div class="field mt8">
+        <label>Anim speed <span id="objAnimSpeedVal" style="color:#b0a4ff;float:right">1.0×</span></label>
+        <input id="objAnimSpeed" type="range" min="0.3" max="3" step="0.1" value="1">
+      </div>
+    </div>
+
+    <div id="objectList" class="mt10" style="max-height:160px;overflow-y:auto"></div>
+    <div class="field mt10" id="unifiedLayerPanel">
+      <label>Scene layers · front to back</label>
+      <div id="unifiedLayerList" class="snap-list" style="max-height:220px"></div>
+      <div class="grid2 mt8">
+        <button class="btn sm" id="layerSendBackward" type="button">↓ Send backward</button>
+        <button class="btn sm" id="layerBringForward" type="button">↑ Bring forward</button>
+        <button class="btn sm" id="layerSendToBack" type="button">⇊ Send to back</button>
+        <button class="btn sm" id="layerBringToFront" type="button">⇈ Bring to front</button>
+      </div>
+      <button class="btn sm mt8" id="layerDelete" type="button" style="width:100%;border-color:#ff607055;color:#ff9080">🗑 Delete selected</button>
+      <div class="help">Select any character, text, prop or uploaded image here (or on the stage), then reorder or delete it. You can also press the Delete key. The top item is drawn in front.</div>
+    </div>
+  </section>
+  <section class="group">
+    <div class="group-title">
+      02 · Limb & Pose Control
+      <span class="badge">MANUAL OVERRIDE</span>
+    </div>
+    <div class="help" style="margin-bottom:8px">Override individual limbs. Use "Custom pose" for full control, or check "Always apply limb overrides" to mix with animations. Legs can be locked still.</div>
+    <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px;color:#9ba0b4">
+      <input type="checkbox" id="alwaysOverride" style="accent-color:#8b7cff"> Always apply limb overrides (lock legs/arms to sliders)
+    </label>
+
+    <div class="limb-panel">
+      <div class="limb-row">
+        <span class="limb-label">Left arm</span>
+        <input id="armLControl" type="range" min="-180" max="180" value="0">
+        <span class="limb-val" id="armLVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Right arm</span>
+        <input id="armRControl" type="range" min="-180" max="180" value="0">
+        <span class="limb-val" id="armRVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Left leg</span>
+        <input id="legLControl" type="range" min="-80" max="80" value="0">
+        <span class="limb-val" id="legLVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Right leg</span>
+        <input id="legRControl" type="range" min="-80" max="80" value="0">
+        <span class="limb-val" id="legRVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Head tilt</span>
+        <input id="headTiltControl" type="range" min="-60" max="60" value="0">
+        <span class="limb-val" id="headTiltVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Torso lean</span>
+        <input id="torsoLeanControl" type="range" min="-40" max="40" value="0">
+        <span class="limb-val" id="torsoLeanVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Elbow L</span>
+        <input id="elbowLControl" type="range" min="-90" max="90" value="0">
+        <span class="limb-val" id="elbowLVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Elbow R</span>
+        <input id="elbowRControl" type="range" min="-90" max="90" value="0">
+        <span class="limb-val" id="elbowRVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Knee L</span>
+        <input id="kneeLControl" type="range" min="-80" max="80" value="0">
+        <span class="limb-val" id="kneeLVal">0°</span>
+      </div>
+      <div class="limb-row">
+        <span class="limb-label">Knee R</span>
+        <input id="kneeRControl" type="range" min="-80" max="80" value="0">
+        <span class="limb-val" id="kneeRVal">0°</span>
+      </div>
+    </div>
+
+    <div class="row mt8">
+      <button class="btn sm" id="poseReset">↺ Reset pose</button>
+      <button class="btn sm primary" id="poseSave">📌 Save pose</button>
+    </div>
   </section>
 
+  <!-- ── 03 BACKGROUND ── -->
   <section class="group">
-    <div class="group-title">03 · Text & typography</div>
-    <div class="field"><label>Scene text</label><textarea id="overlayText" placeholder="Type your title, caption or dialogue...">YOUR STORY STARTS HERE</textarea></div>
-    <div class="grid2" style="margin-top:10px">
-      <div class="field"><label>Font style</label><select id="fontStyle"><option value="Inter">Modern Sans</option><option value="Space Grotesk">Space Grotesk</option><option value="Orbitron">Futuristic</option><option value="Pacifico">Handwritten</option><option value="Playfair Display">Elegant Serif</option><option value="Bebas Neue">Bold Display</option></select></div>
-      <div class="field"><label>Text animation</label><select id="textAnim"><option value="none">Static</option><option value="float">Float</option><option value="pulse">Pulse</option><option value="type">Typewriter</option><option value="slide">Slide in</option><option value="glow">Neon glow</option></select></div>
-      <div class="field"><label>Text color</label><input id="textColor" type="color" value="#ffffff"></div>
-      <div class="field"><label>Text size</label><input id="textSize" type="range" min="18" max="68" value="38"><div class="value" id="textSizeValue">38 px</div></div>
+    <div class="group-title">03 · Background Design</div>
+
+    <div class="field">
+      <label>Scene style</label>
+      <select id="scene">
+        <option value="aurora">Aurora glow</option>
+        <option value="sunset">Sunset gradient</option>
+        <option value="studio">Neon studio</option>
+        <option value="ocean">Ocean dream</option>
+        <option value="forest">Enchanted forest</option>
+        <option value="space">Cosmic space</option>
+        <option value="minimal">Minimal clean</option>
+        <option value="cyberpunk">Cyberpunk city</option>
+        <option value="candy">Candy dream</option>
+        <option value="midnight">Deep midnight</option>
+      </select>
     </div>
-    <div class="grid2" style="margin-top:10px">
-      <div class="field"><label>Text backing</label><select id="textBacking"><option value="pill">Soft pill</option><option value="none">No backing</option><option value="solid">Solid panel</option></select></div>
-      <div class="field"><label>Text animation speed</label><input id="textSpeed" type="range" min=".5" max="3" step=".1" value="1.2"></div>
+
+    <div class="grid2 mt10">
+      <div class="field">
+        <label>Gradient start</label>
+        <div class="color-field">
+          <input id="bg1" type="color" value="#17183b">
+          <input id="bg1Hex" type="text" value="#17183B" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label>Gradient end</label>
+        <div class="color-field">
+          <input id="bg2" type="color" value="#542b70">
+          <input id="bg2Hex" type="text" value="#542B70" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label>Accent glow color</label>
+        <div class="color-field">
+          <input id="bgAccent" type="color" value="#8b60ff">
+          <input id="bgAccentHex" type="text" value="#8B60FF" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label>Floor / stage color</label>
+        <div class="color-field">
+          <input id="floorColor" type="color" value="#1a1035">
+          <input id="floorColorHex" type="text" value="#1A1035" maxlength="7" spellcheck="false">
+        </div>
+      </div>
     </div>
-    <div class="help">Text is drawn directly into the live preview. Drag it to any position on the stage.</div>
+
+    <div class="grid2 mt10">
+      <div class="field">
+        <label>Graphics overlay</label>
+        <select id="graphics">
+          <option value="none">None</option>
+          <option value="stars">Twinkling stars</option>
+          <option value="bubbles">Glass bubbles</option>
+          <option value="confetti">Confetti</option>
+          <option value="grid">Neon grid</option>
+          <option value="sparkles" selected>Sparkle field</option>
+          <option value="hearts">Floating hearts</option>
+          <option value="raindrops">Raindrops</option>
+          <option value="fireflies">Fireflies</option>
+          <option value="sakura">Sakura petals</option>
+          <option value="meteors">Meteors</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Backdrop effect</label>
+        <select id="bgEffect">
+          <option value="glow">Soft glow</option>
+          <option value="vignette">Vignette</option>
+          <option value="particles">Moving particles</option>
+          <option value="scanlines">Scan lines</option>
+          <option value="fog">Fog layer</option>
+          <option value="none">No effect</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field mt8">
+      <label>Floor style</label>
+      <select id="floorStyle">
+        <option value="reflect">Reflective stage</option>
+        <option value="flat">Flat ground</option>
+        <option value="tiles">Tile pattern</option>
+        <option value="none">No floor</option>
+      </select>
+    </div>
+
+    <div class="swatches">
+      <button class="swatch" title="Purple dream" style="background:linear-gradient(135deg,#17183b,#542b70)" data-bg="#17183b|#542b70|#8b60ff|#1a1035"></button>
+      <button class="swatch" title="Ocean blue" style="background:linear-gradient(135deg,#062b49,#167b9b)" data-bg="#062b49|#167b9b|#20a0d0|#041c35"></button>
+      <button class="swatch" title="Sunset" style="background:linear-gradient(135deg,#5b214d,#f18b58)" data-bg="#5b214d|#f18b58|#ff9060|#2a1025"></button>
+      <button class="swatch" title="Emerald" style="background:linear-gradient(135deg,#062d2a,#23856c)" data-bg="#062d2a|#23856c|#50e0a0|#031a18"></button>
+      <button class="swatch" title="Midnight" style="background:linear-gradient(135deg,#101321,#303b65)" data-bg="#101321|#303b65|#5070ff|#080b18"></button>
+      <button class="swatch" title="Rose" style="background:linear-gradient(135deg,#451d3b,#bd658f)" data-bg="#451d3b|#bd658f|#ff80b0|#200e1c"></button>
+      <button class="swatch" title="Cyberpunk" style="background:linear-gradient(135deg,#0a0a1a,#1a0a3a)" data-bg="#0a0a1a|#1a0a3a|#ff00ff|#050510"></button>
+      <button class="swatch" title="Candy" style="background:linear-gradient(135deg,#ff6eb4,#ffd6e7)" data-bg="#ff6eb4|#ffd6e7|#ffaadd|#cc3380"></button>
+      <button class="swatch" title="Gold" style="background:linear-gradient(135deg,#2a1800,#7a4800)" data-bg="#2a1800|#7a4800|#ffcc00|#1a0e00"></button>
+    </div>
+
+    <div class="field mt10">
+      <label>Upload background image</label>
+      <div class="file-upload">
+        <input id="bgUpload" type="file" accept="image/*">
+        <label for="bgUpload" class="file-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Choose image
+        </label>
+        <span class="file-name" id="bgImageName">No file chosen</span>
+        <button class="btn sm" id="bgImageRemove" type="button" style="border-color:#ff607055;color:#ff9080" hidden>✕ Remove</button>
+      </div>
+    </div>
   </section>
 
+  <!-- ── 04 TEXT ── -->
   <section class="group">
-    <div class="group-title">04 · Movement</div>
+    <div class="group-title">04 · Text & Typography</div>
+
+    <div id="textList"></div>
+    <button class="btn" id="addText" type="button" style="width:100%;margin:4px 0 12px">+ Add text</button>
+
+    <div class="field">
+      <label>Selected text</label>
+      <textarea id="overlayText" placeholder="Type your title, caption or dialogue...">YOUR STORY STARTS HERE</textarea>
+    </div>
+
+    <div class="grid2 mt10">
+      <div class="field">
+        <label>Font style</label>
+        <select id="fontStyle">
+          <option value="Inter">Modern Sans</option>
+          <option value="Space Grotesk">Space Grotesk</option>
+          <option value="Orbitron">Futuristic</option>
+          <option value="Pacifico">Handwritten</option>
+          <option value="Playfair Display">Elegant Serif</option>
+          <option value="Bebas Neue">Bold Display</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Text animation</label>
+        <select id="textAnim">
+          <option value="none">Static</option>
+          <option value="float">Float</option>
+          <option value="pulse">Pulse</option>
+          <option value="type">Typewriter</option>
+          <option value="slide">Slide in</option>
+          <option value="glow">Neon glow</option>
+          <option value="rainbow">Rainbow</option>
+          <option value="shake">Shake</option>
+          <option value="bounce">Bounce</option>
+          <option value="rotate">Rotate</option>
+          <option value="wave">Wave</option>
+          <option value="glitch">Glitch</option>
+          <option value="fade">Fade in/out</option>
+          <option value="zoom">Zoom pulse</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid2 mt10">
+      <div class="field">
+        <label>Text color</label>
+        <div class="color-field">
+          <input id="textColor" type="color" value="#ffffff">
+          <input id="textColorHex" type="text" value="#FFFFFF" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label>Text backing color</label>
+        <div class="color-field">
+          <input id="textBgColor" type="color" value="#0d0f1a">
+          <input id="textBgColorHex" type="text" value="#0D0F1A" maxlength="7" spellcheck="false">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2 mt10">
+      <div class="field">
+        <label>Text size</label>
+        <input id="textSize" type="range" min="14" max="72" value="38">
+        <div class="value-label" id="textSizeValue">38 px</div>
+      </div>
+      <div class="field">
+        <label>Text opacity</label>
+        <input id="textOpacity" type="range" min="10" max="100" value="100">
+        <div class="value-label" id="textOpacityValue">100%</div>
+      </div>
+      <div class="field">
+        <label>Text backing</label>
+        <select id="textBacking">
+          <option value="pill">Soft pill</option>
+          <option value="none">No backing</option>
+          <option value="solid">Solid panel</option>
+          <option value="glow-bg">Glow backing</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Anim speed</label>
+        <input id="textSpeed" type="range" min=".5" max="3" step=".1" value="1.2">
+        <div class="value-label" id="textSpeedValue">1.2×</div>
+      </div>
+    </div>
+    <div class="help">Click a text in the list or on the stage to edit it. Drag it to move; guides appear and it snaps at the center of the page.</div>
+  </section>
+
+  <!-- ── 05 MOVEMENT ── -->
+  <section class="group">
+    <div class="group-title">05 · Movement & Animation</div>
     <div class="grid2">
-      <div class="field"><label>Movement preset</label><select id="movement"><option value="idle">Stand / breathe</option><option value="walk">Walk</option><option value="dance">Dance</option><option value="jump">Jump</option><option value="wave">Wave</option><option value="run">Run</option></select></div>
-      <div class="field"><label>Animation speed</label><input id="speed" type="range" min=".4" max="2" step=".1" value="1"><div class="value" id="speedValue">1.0×</div></div>
+      <div class="field">
+        <label>Movement preset</label>
+        <select id="movement">
+          <option value="idle">Stand / breathe</option>
+          <option value="walk">Walk</option>
+          <option value="run">Run</option>
+          <option value="dance">Dance</option>
+          <option value="jump">Jump</option>
+          <option value="wave">Wave</option>
+          <option value="stretch">Stretch</option>
+          <option value="sitdown">Sit down</option>
+          <option value="sit-chair">Sit on chair</option>
+          <option value="drive">Drive car</option>
+          <option value="juggle">Juggle</option>
+          <option value="cheer">Cheer</option>
+          <option value="pose">Custom pose (full control)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Anim speed</label>
+        <input id="speed" type="range" min=".3" max="2.5" step=".1" value="1">
+        <div class="value-label" id="speedValue">1.0×</div>
+      </div>
     </div>
-    <div class="field" style="margin-top:10px"><label>Scene length <span id="durationValue" style="color:#c4b5fd;float:right">15 seconds</span></label><input id="duration" type="range" min="1" max="20" value="15"></div>
+    <div class="field mt10">
+      <label>Scene length <span id="durationValue" style="color:#b0a4ff;float:right">15 s</span></label>
+      <input id="duration" type="range" min="1" max="30" value="15">
+    </div>
   </section>
 
+  <!-- ── 06 EXPORT ── -->
   <section class="group">
-    <div class="group-title">05 · Export</div>
-    <div class="grid2">
-      <div class="field"><label>Video format</label><select id="exportFormat"><option value="auto">Best available</option><option value="mp4">MP4</option><option value="webm">WebM</option></select></div>
-      <div class="field"><label>Frame rate</label><select id="frameRate"><option value="30">30 FPS</option><option value="24">24 FPS</option><option value="60">60 FPS</option></select></div>
-      <div class="field"><label>Video resolution</label><select id="resolution"><option value="854x480">480p · 854 × 480</option><option value="1280x720" selected>720p HD · 1280 × 720</option><option value="1920x1080">1080p Full HD · 1920 × 1080</option><option value="2560x1440">1440p QHD · 2560 × 1440</option><option value="3840x2160">4K UHD · 3840 × 2160</option></select></div>
+    <div class="group-title">06 · Export</div>
+
+    <!-- Orientation picker -->
+    <div class="field" style="margin-bottom:10px">
+      <label>Canvas orientation</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button id="oriLandscape" class="btn active" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px" onclick="setOrientation('landscape')">
+          <svg width="38" height="24" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="36" height="22" rx="3" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="5" width="28" height="14" rx="1.5" fill="currentColor" opacity=".25"/></svg>
+          <span style="font-size:10px;font-weight:700;letter-spacing:.06em">LANDSCAPE</span>
+          <span style="font-size:9px;color:#8b90a4">1280 × 720 · PC</span>
+        </button>
+        <button id="oriPortrait" class="btn" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px" onclick="setOrientation('portrait')">
+          <svg width="24" height="38" viewBox="0 0 24 38" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="22" height="36" rx="3" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="5" width="14" height="28" rx="1.5" fill="currentColor" opacity=".25"/></svg>
+          <span style="font-size:10px;font-weight:700;letter-spacing:.06em">PORTRAIT</span>
+          <span style="font-size:9px;color:#8b90a4">720 × 1280 · Mobile</span>
+        </button>
+      </div>
     </div>
-    <div class="help">Choose the output size for your exported video. Higher resolutions create larger files and may take longer. MP4 depends on browser support; WebM is the fallback.</div>
+
+    <div class="grid3">
+      <div class="field">
+        <label>Format</label>
+        <select id="exportFormat">
+          <option value="auto">Best available</option>
+          <option value="mp4">MP4</option>
+          <option value="webm">WebM</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Frame rate</label>
+        <select id="frameRate">
+          <option value="30" selected>30 FPS</option>
+          <option value="24">24 FPS</option>
+          <option value="60">60 FPS</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Resolution</label>
+        <select id="resolution">
+          <option value="854x480">480p (L)</option>
+          <option value="1280x720" selected>720p HD (L)</option>
+          <option value="1920x1080">1080p FHD (L)</option>
+          <option value="2560x1440">1440p QHD (L)</option>
+          <option value="3840x2160">4K UHD (L)</option>
+          <option value="480x854">480p (P)</option>
+          <option value="720x1280">720p HD (P)</option>
+          <option value="1080x1920">1080p FHD (P)</option>
+        </select>
+      </div>
+    </div>
+    <div class="help" id="oriHint">🖥️ <strong>Landscape 1280×720</strong> - standard PC/YouTube format.</div>
   </section>
-  <div class="powered">Powered by <a href="https://niti.com.ng/" target="_blank" rel="noopener noreferrer">Neroitech Inventions</a></div>
+
+  <div class="powered">Powered by <a href="https://niti.com.ng/" target="_blank" rel="noopener">Neroitech Inventions</a></div>
 </aside>
 
+<!-- ════════════════ PREVIEW ════════════════ -->
 <section class="preview-panel">
-  <div class="preview-head"><div><div class="preview-title">Live Scene Preview</div><div class="preview-sub">Your changes appear here instantly · Drag characters or text to reposition</div></div>
-    <div class="preview-actions"><button class="btn" id="reset">↺ Reset</button><button class="btn primary" id="export">↓ Export video</button></div>
+  <div class="preview-head">
+    <div>
+      <div class="preview-title">Live Scene Preview</div>
+      <div class="preview-sub">Changes appear instantly · Drag characters, objects or text · Snaps to center</div>
+    </div>
+    <div class="preview-actions">
+      <button class="btn" id="reset">↺ Reset</button>
+      <button class="btn primary" id="export">↓ Export video</button>
+    </div>
   </div>
-  <div class="stage-shell"><div class="stage"><canvas id="view" width="900" height="560"></canvas><div class="stage-hint">✦ LIVE CANVAS · DRAG TO MOVE</div></div></div>
-  <div class="timeline"><button class="btn primary" id="play">Ⅱ Pause</button><span class="value" id="timeLabel">00:00 / 00:15</span><input id="scrub" type="range" min="0" max="15" step=".1" value="0" aria-label="Scene timeline"><button class="btn" id="restart">↻ Restart</button></div>
-  <div class="status" id="status" role="status" aria-live="polite">Ready. Select a character or drag one on the preview.</div>
-  <a class="btn primary" id="downloadVideo" hidden style="display:none;margin-top:10px;text-decoration:none;text-align:center" download="motionlab-scene.webm">↓ Download your video</a>
+
+  <div class="stage-shell">
+    <div class="stage">
+      <canvas id="view" width="900" height="560"></canvas>
+        <canvas id="overlay" width="900" height="560" aria-hidden="true"></canvas>
+      <div class="stage-hint">✦ LIVE CANVAS · DRAG TO MOVE</div>
+    </div>
+  </div>
+
+  <section class="storyboard" aria-label="Frame by frame storyboard">
+    <div class="storyboard-head">
+      <strong>🎞 FRAME-BY-FRAME STORYBOARD</strong>
+      <div class="storyboard-actions">
+        <button class="btn primary" id="addStoryFrame">＋ Add frame</button>
+        <button class="btn" id="updateStoryFrame">↻ Update</button>
+        <button class="btn" id="duplicateStoryFrame">⧉ Duplicate</button>
+        <button class="btn" id="deleteStoryFrame">✕ Delete</button>
+      </div>
+    </div>
+    <div id="storyFrameStrip" class="storyboard-strip">
+      <div class="storyboard-empty">No frames yet. Build a scene, then click “Add frame”. Change the characters, poses, text or background and add another frame.</div>
+    </div>
+    <div class="storyboard-foot">
+      <label for="storyFrameDuration">Selected frame duration</label>
+      <input id="storyFrameDuration" type="number" min="0.5" max="10" step="0.5" value="3">
+      <span class="help" style="margin:0">seconds · 0.5–10 s per frame · 60 s maximum total</span>
+      <span id="storyTotal" class="help" style="margin:0 0 0 auto">0 frames · 0.0 / 60 s</span>
+    </div>
+  </section>
+
+  <div class="timeline">
+    <button class="btn primary" id="play">Ⅱ Pause</button>
+    <span class="time-label" id="timeLabel">00:00 / 00:15</span>
+    <input id="scrub" type="range" min="0" max="15" step=".1" value="0" aria-label="Timeline scrub">
+    <button class="btn" id="restart">↻ Restart</button>
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite">Ready - drag a character or text to reposition, or tweak a limb control.</div>
+  <a class="btn primary" id="downloadVideo" hidden style="display:none;margin-top:10px;text-decoration:none;text-align:center" download="motionlab-scene.webm">↓ Download video</a>
 </section>
-</main></div>
+</main>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 const canvas=$('view'),ctx=canvas.getContext('2d');
-let exportCanvas=null, exportCtx=null;
-function limb(x1,y1,x2,y2,width,color,outline='#26324d'){
-  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=outline;ctx.lineWidth=width+5;
-  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-}
-const design={skin:'#f2b18a',hair:'#29233a',outfit:'#ed8b46',trim:'#b75c32'};
-let mode='idle', speed=1, scale=1, playing=true, start=performance.now(), pausedAt=0, cycle=0;
+const overlay=$('overlay'),octx=overlay.getContext('2d');
+let exportCanvas=null,exportCtx=null;
+
+/* ─── Design state ─── */
+const design={skin:'#f2b18a',hair:'#29233a',outfit:'#ed8b46',trousers:'#3a4a6b',trim:'#b75c32'};
+let mode='idle',speed=1,playing=true,start=performance.now(),pausedAt=0;
+let duration=15,bgImage=null;
+let storyboardFrames=[];
+let activeStoryFrame=-1;
+let storyFrameLock=false;
+
+/* ─── Text layers ─── */
+/* property name → id of the control that edits it */
+const TEXT_FIELDS={text:'overlayText',font:'fontStyle',anim:'textAnim',color:'textColor',bgColor:'textBgColor',size:'textSize',opacity:'textOpacity',backing:'textBacking',speed:'textSpeed'};
+const TEXT_DEFAULTS={text:'YOUR STORY STARTS HERE',font:'Inter',anim:'none',color:'#ffffff',bgColor:'#0d0f1a',size:'38',opacity:'100',backing:'pill',speed:'1.2',x:450,y:88};
+let texts=[{...TEXT_DEFAULTS}];
+let selectedText=0,dragText=-1,textDragOffset={x:0,y:0};
+/* centre guides: set only while something is being dragged */
+let dragGuide=null,dragMoved=false;
+let recorder=null,chunks=[];
+
+/* ─── Custom pose overrides ─── */
+const poseOverride={armL:0,armR:0,legL:0,legR:0,headTilt:0,torsoLean:0,elbowL:0,elbowR:0,kneeL:0,kneeR:0};
+let savedPose=null;
+
+/* ─── Characters ─── */
 const palettes=[
- {skin:'#f2b18a',hair:'#29233a',outfit:'#ed8b46',trim:'#b75c32'},
- {skin:'#8c573e',hair:'#171a2c',outfit:'#35a6a0',trim:'#176b72'},
- {skin:'#e6c19a',hair:'#7b3f2a',outfit:'#b77be8',trim:'#7543a4'},
- {skin:'#d99b82',hair:'#3b5b46',outfit:'#e2c34f',trim:'#9a7924'}
+ {skin:'#f2b18a',hair:'#29233a',outfit:'#ed8b46',trousers:'#3a4a6b',trim:'#b75c32'},
+ {skin:'#8c573e',hair:'#171a2c',outfit:'#35a6a0',trousers:'#1a3a4a',trim:'#176b72'},
+ {skin:'#e6c19a',hair:'#7b3f2a',outfit:'#b77be8',trousers:'#4a3a6a',trim:'#7543a4'},
+ {skin:'#d99b82',hair:'#3b5b46',outfit:'#e2c34f',trousers:'#6a5a3a',trim:'#9a7924'}
 ];
-let characters=[{palette:{...palettes[0]},x:450,y:0,type:'male',scale:1}];
-let selectedCharacter=0, dragCharacter=-1, dragOffset={x:0,y:0};
-let duration=15, bgImage=null, dragText=false, textPos={x:450,y:88}, recorder=null, chunks=[];
-function drawRiggedSample(t,ch){
-  const cycle=t*(mode==='run'?10:mode==='walk'?6.2:mode==='dance'?4.2:2.4);
-  const wave=Math.sin(cycle), step=Math.sin(cycle), opposite=Math.sin(cycle+Math.PI);
-  let bounce=0, torsoLean=0, armL=0,armR=0,legL=0,legR=0,headTilt=0,squash=1;
-  if(mode==='walk'){bounce=Math.abs(Math.sin(cycle*2))*5;legL=step*.48;legR=opposite*.48;armL=opposite*.34;armR=step*.34;torsoLean=.035;}
-  else if(mode==='run'){bounce=Math.abs(Math.sin(cycle*2))*12;legL=step*.78;legR=opposite*.78;armL=opposite*.72;armR=step*.72;torsoLean=.13;squash=1-Math.abs(step)*.025;}
-  else if(mode==='dance'){bounce=Math.max(0,wave)*9;torsoLean=wave*.13;armL=-.9+wave*.35;armR=.9-wave*.35;legL=wave*.22;legR=-wave*.22;headTilt=-wave*.09;}
-  else if(mode==='jump'){const j=Math.max(0,Math.sin(t*2.7));bounce=-j*68;squash=1-j*.07+Math.pow(Math.max(0,Math.sin(t*2.7+1.1)),8)*.13;armL=-.8*j;armR=.8*j;legL=.18*j;legR=-.18*j;}
-  else if(mode==='wave'){bounce=Math.sin(t*2.5)*2;armR=-2.25+Math.sin(t*5.2)*.24;armL=.12+Math.sin(t*2.5)*.05;headTilt=.04;}
-  else {bounce=Math.sin(t*2.3)*2.5;squash=1+Math.sin(t*2.3)*.008;armL=.08+Math.sin(t*1.7)*.035;armR=-.08-Math.sin(t*1.7)*.035;}
+let characters=[{palette:{...palettes[0]},x:450,y:0,type:'male',scale:1,pose:null}]; // x re-centered on orientation change
+let selectedCharacter=0,dragCharacter=-1,dragOffset={x:0,y:0};
+let layerIdCounter=1;
+let sceneLayerOrder=[];
+let selectedSceneLayer=null;
+function ensureLayerIds(){
+  [objects,characters,texts].forEach(arr=>arr.forEach(item=>{
+    const n=+String(item.layerId||'').replace('layer-','');
+    if(n>=layerIdCounter)layerIdCounter=n+1;
+  }));
+  [objects,characters,texts].forEach(arr=>{
+    const used=new Set();
+    arr.forEach(item=>{
+      if(!item.layerId||used.has(item.layerId))item.layerId='layer-'+(layerIdCounter++);
+      used.add(item.layerId);
+    });
+  });
+  const live=new Set([
+    ...objects.map(o=>'object:'+o.layerId),
+    ...characters.map(c=>'character:'+c.layerId),
+    ...texts.map(t=>'text:'+t.layerId)
+  ]);
+  sceneLayerOrder=sceneLayerOrder.filter(k=>live.has(k));
+  [objects.map(o=>'object:'+o.layerId),characters.map(c=>'character:'+c.layerId),texts.map(t=>'text:'+t.layerId)]
+    .flat().forEach(k=>{if(!sceneLayerOrder.includes(k))sceneLayerOrder.push(k);});
+  if(!selectedSceneLayer||!live.has(selectedSceneLayer))selectedSceneLayer=sceneLayerOrder[sceneLayerOrder.length-1]||null;
+}
+function layerParts(key){const i=key.indexOf(':');return{kind:key.slice(0,i),id:key.slice(i+1)};}
+function layerItem(key){
+  if(!key)return null;const p=layerParts(key);
+  const arr=p.kind==='object'?objects:p.kind==='character'?characters:texts;
+  return arr.find(x=>x.layerId===p.id)||null;
+}
+function layerLabel(key){
+  const p=layerParts(key),item=layerItem(key);if(!item)return key;
+  const arr=p.kind==='object'?objects:p.kind==='character'?characters:texts;
+  const n=arr.indexOf(item)+1;
+  if(p.kind==='object')return (item.type==='image'?'Uploaded image':item.type.charAt(0).toUpperCase()+item.type.slice(1))+' '+n;
+  if(p.kind==='character')return 'Character '+n+' ('+item.type+')';
+  return 'Text '+n+': '+(item.text||'').trim().slice(0,22);
+}
+function refreshUnifiedLayers(){
+  ensureLayerIds();
+  const list=$('unifiedLayerList');if(!list)return;
+  list.innerHTML='';
+  const idx=sceneLayerOrder.indexOf(selectedSceneLayer);
+  $('layerDelete').disabled=idx<0;
+  $('layerSendBackward').disabled=idx<=0;$('layerSendToBack').disabled=idx<=0;
+  $('layerBringForward').disabled=idx<0||idx>=sceneLayerOrder.length-1;
+  $('layerBringToFront').disabled=idx<0||idx>=sceneLayerOrder.length-1;
+  if(!sceneLayerOrder.length){list.innerHTML='<div class="help">Add a character, text, prop or image to create layers.</div>';return;}
+  [...sceneLayerOrder].reverse().forEach(key=>{
+    const row=document.createElement('div');row.className='snap-item';
+    row.style.cssText='padding:7px 9px;margin-bottom:4px;cursor:pointer;'+(key===selectedSceneLayer?'border-color:#9b8cff;background:#24213a':'');
+    const label=document.createElement('span');label.textContent=layerLabel(key);label.style.cssText='flex:1;min-width:0;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    const meta=document.createElement('small');meta.textContent=key===sceneLayerOrder[sceneLayerOrder.length-1]?'Front':key===sceneLayerOrder[0]?'Back':'Layer';
+    meta.style.cssText='color:#9298ad;font-size:9px';
+    row.append(label,meta);row.onclick=()=>selectSceneLayer(key);list.appendChild(row);
+  });
+}
+function selectSceneLayer(key){
+  selectedSceneLayer=key;const p=layerParts(key),item=layerItem(key);
+  if(!item)return;
+  if(p.kind==='object'){selectedObject=objects.indexOf(item);refreshObjectList();}
+  else if(p.kind==='character'){selectedCharacter=characters.indexOf(item);refreshCharacterList();}
+  else {selectText(texts.indexOf(item));}
+  refreshUnifiedLayers();setStatus('Selected '+layerLabel(key)+'.');
+}
+function moveSceneLayerTo(index){
+  ensureLayerIds();const from=sceneLayerOrder.indexOf(selectedSceneLayer);
+  if(from<0)return;const to=Math.max(0,Math.min(sceneLayerOrder.length-1,index));
+  if(from===to){setStatus('Layer is already at that position.');return;}
+  const [key]=sceneLayerOrder.splice(from,1);sceneLayerOrder.splice(to,0,key);
+  refreshUnifiedLayers();markDirty();setStatus(layerLabel(key)+' reordered. The top layer appears in front.');
+}
+function moveSceneLayerBy(delta){moveSceneLayerTo(sceneLayerOrder.indexOf(selectedSceneLayer)+delta);}
+$('layerSendBackward').onclick=()=>moveSceneLayerBy(-1);
+$('layerBringForward').onclick=()=>moveSceneLayerBy(1);
+$('layerSendToBack').onclick=()=>moveSceneLayerTo(0);
+$('layerBringToFront').onclick=()=>moveSceneLayerTo(sceneLayerOrder.length-1);
+
+
+/* ─── Deleting ─── */
+function afterDelete(message){
+  dragText=dragCharacter=dragObject=resizingObject=-1;dragGuide=null;
+  refreshUnifiedLayers();markDirty();
+  setStatus(message+(storyboardFrames.length?' Click "Update" to keep this change in the storyboard frame.':''));
+}
+function deleteLayer(key){
+  const item=layerItem(key);
+  if(!item){setStatus('Nothing selected to delete.');return;}
+  const {kind}=layerParts(key);
+  if(kind==='object')removeObject(objects.indexOf(item));
+  else if(kind==='character')removeCharacterAt(characters.indexOf(item));
+  else removeText(texts.indexOf(item));
+}
+$('layerDelete').onclick=()=>deleteLayer(selectedSceneLayer);
+document.addEventListener('keydown',e=>{
+  if((e.key!=='Delete'&&e.key!=='Backspace')||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  /* never hijack typing or act behind an open dialog */
+  if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('.modal-backdrop:not(.hidden)'))return;
+  e.preventDefault();deleteLayer(selectedSceneLayer);
+});
+
+/* ─── Objects / Props ─── */
+let objects=[];
+let selectedObject=-1,dragObject=-1,objDragOffset={x:0,y:0};
+
+function refreshObjectList(){
+  const list=$('objectList');
+  if(!objects.length){
+    list.innerHTML='<div class="help">No objects yet. Add one above.</div>';
+    if(typeof syncObjControls==='function')syncObjControls();
+    return;
+  }
+  list.innerHTML=objects.map((o,i)=>`
+    <div class="snap-item" style="padding:6px 8px;margin-bottom:4px;cursor:pointer;${i===selectedObject?'border-color:#8b7cff':''}" data-idx="${i}">
+      <span>${o.type==='image'?'🖼 image':o.type}</span>
+      <span style="margin-left:auto;font-size:10px;color:#8b90a4">Layer ${i+1} · ${Math.round((o.scale||1)*100)}%${o.anim&&o.anim!=='none'?' · '+o.anim:''}</span>
+      <button class="btn sm" style="padding:2px 6px;margin-left:6px" onclick="event.stopPropagation();removeObject(${i})">✕</button>
+    </div>`).join('');
+  list.querySelectorAll('[data-idx]').forEach(el=>{
+    el.onclick=()=>{selectedObject=+el.dataset.idx;refreshObjectList();ensureLayerIds();selectedSceneLayer='object:'+objects[selectedObject].layerId;refreshUnifiedLayers();setStatus('Selected '+objects[selectedObject].type+' - drag, resize, or add animation.');};
+  });
+  if(typeof syncObjControls==='function')syncObjControls();
+}
+function moveSelectedObjectTo(index){
+  if(selectedObject<0||selectedObject>=objects.length)return;
+  const from=selectedObject;
+  const to=Math.max(0,Math.min(objects.length-1,index));
+  if(from===to){setStatus(to===0?'Object is already at the back.':'Object is already at the front.');return;}
+  const [item]=objects.splice(from,1);
+  objects.splice(to,0,item);
+  selectedObject=to;
+  refreshObjectList();
+  ensureLayerIds();
+  const objectKeys=objects.map(o=>'object:'+o.layerId);
+  let objectSlot=0;
+  sceneLayerOrder=sceneLayerOrder.map(k=>k.startsWith('object:')?objectKeys[objectSlot++]:k);
+  refreshUnifiedLayers();
+  markDirty();
+  setStatus(`Object moved to layer ${to+1} of ${objects.length}. Later layers appear in front.`);
+}
+function moveSelectedObjectBy(delta){
+  if(selectedObject<0||selectedObject>=objects.length)return;
+  moveSelectedObjectTo(selectedObject+delta);
+}
+$('objSendBackward').onclick=()=>moveSelectedObjectBy(-1);
+$('objBringForward').onclick=()=>moveSelectedObjectBy(1);
+$('objSendToBack').onclick=()=>moveSelectedObjectTo(0);
+$('objBringToFront').onclick=()=>moveSelectedObjectTo(objects.length-1);
+
+function removeObject(i){
+  if(i<0||i>=objects.length)return;
+  objects.splice(i,1);
+  if(selectedObject===i)selectedObject=-1;
+  else if(selectedObject>i)selectedObject--;
+  refreshObjectList();
+  afterDelete('Object removed.');
+}
+$('addObject').onclick=()=>{
+  const type=$('objectType').value;
+  objects.push({layerId:'layer-'+(layerIdCounter++),type,x:canvas.width/2,y:Math.round(canvas.height*0.65),scale:1,color:'#888',anim:'none',animSpeed:1});
+  selectedObject=objects.length-1;
+  refreshObjectList();
+  ensureLayerIds();selectedSceneLayer='object:'+objects[selectedObject].layerId;refreshUnifiedLayers();markDirty();
+  setStatus(type+' added. Drag on stage. Pinch or drag ◢ corner to resize.');
+};
+
+/* image object upload */
+let _pendingObjImg=null;
+$('objImageUpload').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const nameEl=$('objImageName');
+  if(nameEl){nameEl.textContent=f.name;nameEl.classList.add('has-file');}
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{
+    _pendingObjImg=im;
+    URL.revokeObjectURL(url);
+    setStatus('Image loaded - click "+ Place" to add it to the canvas.');
+  };
+  im.src=url;
+});
+$('addImageObject').onclick=()=>{
+  if(!_pendingObjImg){setStatus('Please choose an image file first.');return;}
+  const img=_pendingObjImg;
+  /* scale image so longest side = 150px by default */
+  const maxSide=150,longest=Math.max(img.width,img.height);
+  const baseScale=maxSide/longest;
+  objects.push({
+    layerId:'layer-'+(layerIdCounter++),type:'image',img,
+    imgW:img.width*baseScale,imgH:img.height*baseScale,
+    x:canvas.width/2,y:Math.round(canvas.height*0.5),
+    scale:1,anim:'none',animSpeed:1
+  });
+  selectedObject=objects.length-1;
+  _pendingObjImg=null;
+  $('objImageUpload').value='';
+  const nameEl=$('objImageName');
+  if(nameEl){nameEl.textContent='No file chosen';nameEl.classList.remove('has-file');}
+  refreshObjectList();
+  ensureLayerIds();selectedSceneLayer='object:'+objects[selectedObject].layerId;refreshUnifiedLayers();markDirty();
+  setStatus('Image placed! Drag it anywhere, pinch or drag ◢ to resize.');
+};
+
+/* selected object controls */
+$('objScaleSlider').addEventListener('input',()=>{
+  if(selectedObject<0||selectedObject>=objects.length)return;
+  const v=+$('objScaleSlider').value/100;
+  objects[selectedObject].scale=v;
+  $('objScaleVal').textContent=Math.round(v*100)+'%';
+  refreshObjectList();
+});
+$('objAnim').addEventListener('change',()=>{
+  if(selectedObject<0||selectedObject>=objects.length)return;
+  objects[selectedObject].anim=$('objAnim').value;
+  refreshObjectList();
+  setStatus('Object animation: '+$('objAnim').value);
+});
+$('objAnimSpeed').addEventListener('input',()=>{
+  if(selectedObject<0||selectedObject>=objects.length)return;
+  const v=+$('objAnimSpeed').value;
+  objects[selectedObject].animSpeed=v;
+  $('objAnimSpeedVal').textContent=v.toFixed(1)+'×';
+});
+
+function syncObjControls(){
+  const row=$('objControls');
+  if(selectedObject>=0&&selectedObject<objects.length){
+    const o=objects[selectedObject];
+    const sc=o.scale||1;
+    $('objScaleSlider').value=Math.round(sc*100);
+    $('objScaleVal').textContent=Math.round(sc*100)+'%';
+    $('objAnim').value=o.anim||'none';
+    const sp=o.animSpeed||1;
+    $('objAnimSpeed').value=sp;
+    $('objAnimSpeedVal').textContent=(+sp).toFixed(1)+'×';
+    $('objSendBackward').disabled=selectedObject<=0;
+    $('objSendToBack').disabled=selectedObject<=0;
+    $('objBringForward').disabled=selectedObject>=objects.length-1;
+    $('objBringToFront').disabled=selectedObject>=objects.length-1;
+    row.style.display='block';
+  } else {
+    row.style.display='none';
+  }
+}
+
+refreshObjectList();
+
+function drawObjects(t,onlyLayerId){
+  objects.forEach((obj,i)=>{
+    if(onlyLayerId && obj.layerId!==onlyLayerId)return;
+    const sc=obj.scale||1;
+    const anim=obj.anim||'none';
+    const sp=(obj.animSpeed||1);
+    let ox=0, oy=0, rot=0, scl=1;
+
+    if(anim==='bounce'){
+      oy = -Math.abs(Math.sin(t*4*sp))*28;
+    } else if(anim==='jump'){
+      const phase=((t*1.6*sp)%1);
+      const j=Math.sin(phase*Math.PI);
+      oy = -j*55;
+      scl = 1 - j*0.08 + Math.pow(Math.max(0,Math.sin(phase*Math.PI+0.4)),6)*0.1;
+    } else if(anim==='float'){
+      oy = Math.sin(t*2.2*sp)*12;
+    } else if(anim==='spin'){
+      rot = t*2.5*sp;
+    } else if(anim==='sway'){
+      rot = Math.sin(t*2.8*sp)*0.22;
+      ox = Math.sin(t*2.8*sp)*8;
+    } else if(anim==='pulse'){
+      scl = 1 + Math.sin(t*3.5*sp)*0.12;
+    } else if(anim==='shake'){
+      ox = Math.sin(t*18*sp)*5;
+      oy = Math.cos(t*14*sp)*3;
+    }
+
+    ctx.save();
+    ctx.translate(obj.x + ox, obj.y + oy);
+    ctx.rotate(rot);
+    ctx.scale(sc*scl, sc*scl);
+
+    if(obj.type==='chair'){
+      ctx.fillStyle='#5a4030';
+      ctx.fillRect(-30,-10,60,8);
+      ctx.fillRect(-25,0,8,40);ctx.fillRect(17,0,8,40);
+      ctx.fillRect(-28,-45,8,40);ctx.fillRect(20,-45,8,40);
+      ctx.fillRect(-28,-50,56,6);
+    } else if(obj.type==='table'){
+      ctx.fillStyle='#6a5038';
+      ctx.fillRect(-50,-8,100,10);
+      ctx.fillRect(-40,2,8,30);ctx.fillRect(32,2,8,30);
+    } else if(obj.type==='car'){
+      ctx.fillStyle='#c04040';
+      roundedRect(ctx,-70,-25,140,40,8);
+      ctx.fillStyle='#303040';
+      roundedRect(ctx,-50,-45,100,25,6);
+      ctx.fillStyle='#222';
+      ctx.beginPath();ctx.arc(-40,20,12,0,Math.PI*2);ctx.arc(40,20,12,0,Math.PI*2);ctx.fill();
+    } else if(obj.type==='dog'){
+      ctx.fillStyle='#8b5a2b';
+      ctx.beginPath();ctx.ellipse(0,10,30,18,0,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.ellipse(25,-5,14,12,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(30,-8,3,0,Math.PI*2);ctx.fill();
+    } else if(obj.type==='cat'){
+      ctx.fillStyle='#555';
+      ctx.beginPath();ctx.ellipse(0,8,22,14,0,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.ellipse(18,-4,10,9,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#ffcc00';ctx.beginPath();ctx.arc(20,-6,2,0,Math.PI*2);ctx.fill();
+    } else if(obj.type==='tree'){
+      ctx.fillStyle='#4a3020';
+      ctx.fillRect(-6,0,12,40);
+      ctx.fillStyle='#2d5a2d';
+      ctx.beginPath();ctx.arc(0,-10,25,0,Math.PI*2);ctx.fill();
+    } else if(obj.type==='ball'){
+      ctx.fillStyle='#ffaa00';
+      ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();
+    } else if(obj.type==='image'&&obj.img){
+      const iw=obj.imgW||obj.img.width||100;
+      const ih=obj.imgH||obj.img.height||100;
+      ctx.drawImage(obj.img,-iw/2,-ih/2,iw,ih);
+    }
+
+    /* selection outline: same transform, drawn on the overlay so it stays out of exports */
+    if(i===selectedObject){
+      const hs=objHitSize(obj);
+      const hw=hs.w,hh=hs.h,k=sc*scl;
+      octx.save();octx.setTransform(ctx.getTransform());
+      octx.strokeStyle='#8b7cff';octx.lineWidth=2/k;octx.setLineDash([5/k,4/k]);
+      octx.strokeRect(-hw,-hh,hw*2,hh*2);octx.setLineDash([]);
+      octx.fillStyle='#8b7cff';
+      octx.fillRect(hw-10/k,hh-10/k,14/k,14/k);
+      octx.fillStyle='#fff';octx.font=`bold ${11/k}px sans-serif`;
+      octx.fillText('◢',hw-8/k,hh+4/k);
+      octx.restore();
+    }
+    ctx.restore();
+  });
+}
+
+/* ─── Utility ─── */
+function hexRgb(hex){const n=parseInt(hex.replace('#',''),16);return[(n>>16)&255,(n>>8)&255,n&255]}
+function rgba(hex,a){const[r,g,b]=hexRgb(hex);return `rgba(${r},${g},${b},${a})`}
+function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function lerp(a,b,t){return a+(b-a)*t}
+
+/* ─── Color pair: color picker ↔ hex text ─── */
+function linkColorHex(pickerId,hexId,onChange){
+  const picker=$(pickerId),hex=$(hexId);
+  picker.addEventListener('input',()=>{
+    hex.value=picker.value.toUpperCase();
+    onChange&&onChange(picker.value);
+  });
+  hex.addEventListener('input',()=>{
+    const v=hex.value.trim();
+    if(/^#[0-9a-fA-F]{6}$/.test(v)){picker.value=v;onChange&&onChange(v);}
+  });
+  hex.addEventListener('blur',()=>{
+    if(!/^#[0-9a-fA-F]{6}$/.test(hex.value)){hex.value=picker.value.toUpperCase();}
+  });
+}
+linkColorHex('skin','skinHex',updateDesign2);
+linkColorHex('hair','hairHex',updateDesign2);
+linkColorHex('outfit','outfitHex',updateDesign2);
+linkColorHex('trousers','trousersHex',updateDesign2);
+linkColorHex('trim','trimHex',updateDesign2);
+linkColorHex('bg1','bg1Hex',()=>window.bgTouched=true);
+linkColorHex('bg2','bg2Hex',()=>window.bgTouched=true);
+linkColorHex('bgAccent','bgAccentHex');
+linkColorHex('floorColor','floorColorHex');
+linkColorHex('textColor','textColorHex');
+linkColorHex('textBgColor','textBgColorHex');
+
+function updateDesign2(){
+  const ch=characters[selectedCharacter];
+  if(!ch)return;
+  ch.palette={skin:$('skin').value,hair:$('hair').value,outfit:$('outfit').value,trousers:$('trousers').value,trim:$('trim').value};
+  Object.assign(design,ch.palette);
+  setStatus('Character appearance updated.');
+}
+['skin','hair','outfit','trousers','trim'].forEach(id=>$(id).addEventListener('input',updateDesign2));
+
+/* ─── Limb controls ─── */
+function bindLimb(id,valId,prop,scale=1){
+  $(id).addEventListener('input',()=>{
+    const deg=+$(id).value;
+    $(valId).textContent=deg+'°';
+    poseOverride[prop]=deg*(Math.PI/180)*scale;
+    setStatus('Limb adjusted - switch to "Custom pose" to use fully.');
+  });
+}
+bindLimb('armLControl','armLVal','armL');
+bindLimb('armRControl','armRVal','armR');
+bindLimb('legLControl','legLVal','legL');
+bindLimb('legRControl','legRVal','legR');
+bindLimb('headTiltControl','headTiltVal','headTilt');
+bindLimb('torsoLeanControl','torsoLeanVal','torsoLean');
+bindLimb('elbowLControl','elbowLVal','elbowL');
+bindLimb('elbowRControl','elbowRVal','elbowR');
+bindLimb('kneeLControl','kneeLVal','kneeL');
+bindLimb('kneeRControl','kneeRVal','kneeR');
+
+$('poseReset').onclick=()=>{
+  ['armLControl','armRControl','legLControl','legRControl','headTiltControl','torsoLeanControl','elbowLControl','elbowRControl','kneeLControl','kneeRControl'].forEach(id=>{$(id).value=0;});
+  ['armLVal','armRVal','legLVal','legRVal','headTiltVal','torsoLeanVal','elbowLVal','elbowRVal','kneeLVal','kneeRVal'].forEach(id=>$(id).textContent='0°');
+  Object.keys(poseOverride).forEach(k=>poseOverride[k]=0);
+  setStatus('Pose reset.');
+};
+$('poseSave').onclick=()=>{savedPose={...poseOverride};setStatus('Pose saved - it will blend when you switch animations.');};
+
+/* ─── Limb drawing helper ─── */
+function limb(x1,y1,x2,y2,w,color,outline='#1e2a3d'){
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle=outline;ctx.lineWidth=w+5;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.strokeStyle=color;ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+}
+
+/* ─── Character drawing ─── */
+function drawCharacter(t,ch){
+  const cycle=t*(mode==='run'?10:mode==='walk'?6.2:mode==='dance'?4.2:mode==='stretch'?1.8:mode==='sitdown'?2.2:2.4);
+  const wave=Math.sin(cycle),step=Math.sin(cycle),opp=Math.sin(cycle+Math.PI);
+  let bounce=0,torsoLean=0,armL=0,armR=0,legL=0,legR=0,headTilt=0,squash=1;
+  let elbowL=0,elbowR=0,kneeL=0,kneeR=0;
+
+  if(mode==='pose' || ($('alwaysOverride') && $('alwaysOverride').checked)){
+    armL=poseOverride.armL;armR=poseOverride.armR;
+    legL=poseOverride.legL;legR=poseOverride.legR;
+    headTilt=poseOverride.headTilt;torsoLean=poseOverride.torsoLean;
+    elbowL=poseOverride.elbowL;elbowR=poseOverride.elbowR;
+    kneeL=poseOverride.kneeL;kneeR=poseOverride.kneeR;
+    if(mode==='pose'){
+      // full pose, no animation blend
+    } else {
+      // still do some bounce etc if not full pose, but limbs locked
+      bounce = Math.sin(t*2.3)*2.5;
+    }
+  } else {
+    // blend saved pose toward animation
+    const pBlend=savedPose?Math.max(0,.8-t*.5):0;
+
+    if(mode==='walk'){
+      bounce=Math.abs(step)*5;legL=step*.48;legR=opp*.48;armL=opp*.34;armR=step*.34;torsoLean=.035;
+      elbowL=Math.max(0,opp)*.3;elbowR=Math.max(0,step)*.3;
+      kneeL=Math.max(0,-legL)*.6;kneeR=Math.max(0,-legR)*.6;
+    } else if(mode==='run'){
+      bounce=Math.abs(step)*12;legL=step*.78;legR=opp*.78;armL=opp*.72;armR=step*.72;torsoLean=.13;squash=1-Math.abs(step)*.025;
+      elbowL=Math.max(0,opp)*.7;elbowR=Math.max(0,step)*.7;
+      kneeL=Math.max(0,-legL);kneeR=Math.max(0,-legR);
+    } else if(mode==='dance'){
+      bounce=Math.max(0,wave)*9;torsoLean=wave*.13;armL=-.9+wave*.35;armR=.9-wave*.35;legL=wave*.22;legR=-wave*.22;headTilt=-wave*.09;
+      elbowL=Math.sin(cycle*1.5)*.4;elbowR=Math.sin(cycle*1.5+1)*.4;
+    } else if(mode==='jump'){
+      const j=Math.max(0,Math.sin(t*2.7));bounce=-j*68;squash=1-j*.07+Math.pow(Math.max(0,Math.sin(t*2.7+1.1)),8)*.13;
+      armL=-.8*j;armR=.8*j;legL=.18*j;legR=-.18*j;
+    } else if(mode==='wave'){
+      bounce=Math.sin(t*2.5)*2;armR=-2.25+Math.sin(t*5.2)*.24;armL=.12+Math.sin(t*2.5)*.05;headTilt=.04;
+      elbowR=Math.sin(t*5.2)*.3;
+    } else if(mode==='stretch'){
+      const ph=Math.sin(t*1.8);bounce=ph*3;armL=-1.6+Math.sin(t*.8)*.2;armR=1.6-Math.sin(t*.8)*.2;headTilt=ph*.08;torsoLean=ph*.05;
+    } else if(mode==='sitdown'){
+      legL=1.4;legR=-1.4;kneeL=1.1;kneeR=-1.1;armL=.1+wave*.03;armR=-.1-wave*.03;bounce=18;torsoLean=wave*.03;
+    } else if(mode==='sit-chair'){
+      // sitting pose, assume chair under
+      legL=1.2;legR=-1.2;kneeL=0.9;kneeR=-0.9;armL=0.2;armR=-0.2;bounce=25;torsoLean=0.05;headTilt=0;
+    } else if(mode==='drive'){
+      // driving pose: arms forward, legs bent
+      armL=-0.6;armR=0.6;elbowL=0.8;elbowR=-0.8;legL=0.8;legR=-0.8;kneeL=0.6;kneeR=-0.6;bounce=10;torsoLean=0.1;
+    } else if(mode==='juggle'){
+      bounce=Math.sin(t*4)*4;armL=-1.2+Math.sin(t*6)*.5;armR=1.2-Math.sin(t*6+1)*.5;elbowL=0.4;elbowR=-0.4;legL=0;legR=0;
+    } else if(mode==='cheer'){
+      bounce=Math.sin(t*3)*6;armL=-1.8+Math.sin(t*4)*.3;armR=1.8-Math.sin(t*4)*.3;headTilt=Math.sin(t*3)*.1;torsoLean=Math.sin(t*2)*.05;
+    } else {
+      bounce=Math.sin(t*2.3)*2.5;squash=1+Math.sin(t*2.3)*.008;armL=.08+Math.sin(t*1.7)*.035;armR=-.08-Math.sin(t*1.7)*.035;
+    }
+
+    if(pBlend>0 && savedPose){
+      armL=lerp(armL,savedPose.armL,pBlend);armR=lerp(armR,savedPose.armR,pBlend);
+      legL=lerp(legL,savedPose.legL,pBlend);legR=lerp(legR,savedPose.legR,pBlend);
+      headTilt=lerp(headTilt,savedPose.headTilt,pBlend);torsoLean=lerp(torsoLean,savedPose.torsoLean,pBlend);
+      elbowL=lerp(elbowL,savedPose.elbowL,pBlend);elbowR=lerp(elbowR,savedPose.elbowR,pBlend);
+      kneeL=lerp(kneeL,savedPose.kneeL,pBlend);kneeR=lerp(kneeR,savedPose.kneeR,pBlend);
+    }
+  }
+
   const ground=472+bounce;
-  // Soft contact shadow follows the character's weight.
-  ctx.save();ctx.globalAlpha=Math.max(.08,.2-Math.abs(bounce)*.0015);ctx.fillStyle='#050914';
-  ctx.beginPath();ctx.ellipse(180,478,68-Math.abs(bounce)*.18,10,0,0,Math.PI*2);ctx.fill();ctx.restore();
-  // Legs: upper and lower segments pivot independently at hips and knees.
-  function leg(side,angle){
-    const hipX=180+side*25, hipY=344, upper=52, lower=63;
-    ctx.save();ctx.translate(hipX,hipY);ctx.rotate(angle);
-    limb(0,0,side*3,upper,25,'#354c91','#26386e');
-    ctx.translate(side*3,upper);ctx.rotate(-angle*.22+Math.max(0,Math.sin(cycle*2+(side<0?0:Math.PI)))*.32);
-    limb(0,0,side*2,lower,21,'#354c91','#26386e');
-    ctx.fillStyle='#242d49';ctx.beginPath();ctx.ellipse(side*8,lower+4,20,9,side*.08,0,Math.PI*2);ctx.fill();
+  ctx.save();
+  ctx.globalAlpha=Math.max(.06,.18-Math.abs(bounce)*.0012);
+  ctx.fillStyle='#030610';
+  ctx.beginPath();ctx.ellipse(180,480,65-Math.abs(bounce)*.15,9,0,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  /* ── Legs ── */
+  function drawLeg(side,angle,kneeAngle){
+    const hipX=180+side*24,hipY=344+bounce*.3;
+    const upper=52,lower=63;
+    ctx.save();
+    ctx.translate(hipX,hipY);ctx.rotate(angle);
+    limb(0,0,side*3,upper,24,design.trousers,rgba(design.trim,.8));
+    ctx.translate(side*3,upper);
+    ctx.rotate(kneeAngle||(-angle*.22+Math.max(0,Math.sin(cycle*2+(side<0?0:Math.PI)))*.32));
+    limb(0,0,side*2,lower,20,design.trousers,rgba(design.trim,.8));
+    ctx.fillStyle='#1e2a3d';
+    ctx.beginPath();ctx.ellipse(side*8,lower+5,19,8,side*.08,0,Math.PI*2);ctx.fill();
     ctx.restore();
   }
-  leg(-1,legL);leg(1,legR);
-  // Arms sit behind the torso and swing from the shoulders.
-  function arm(side,angle){
-    ctx.save();ctx.translate(180+side*48,222);ctx.rotate(angle);
-    limb(0,0,side*5,52,19,design.skin,'#c47c5e');
-    ctx.translate(side*5,52);ctx.rotate(-.16+Math.sin(cycle+side)*.08);
-    limb(0,0,side*2,48,17,design.skin,'#c47c5e');
-    ctx.fillStyle=design.skin;ctx.strokeStyle='#c47c5e';ctx.lineWidth=2;
-    ctx.beginPath();ctx.arc(side*2,51,10,0,Math.PI*2);ctx.fill();ctx.stroke();
+  drawLeg(-1,legL,kneeL);drawLeg(1,legR,kneeR);
+
+  /* ── Arms ── */
+  function drawArm(side,angle,elbowAngle){
+    ctx.save();
+    ctx.translate(180+side*47,222+bounce*.12);ctx.rotate(angle);
+    limb(0,0,side*5,52,18,design.skin,rgba(design.skin,.5));
+    ctx.translate(side*5,52);
+    ctx.rotate(elbowAngle||(-.16+Math.sin(cycle+side)*.08));
+    limb(0,0,side*2,47,16,design.skin,rgba(design.skin,.5));
+    ctx.fillStyle=design.skin;ctx.strokeStyle=rgba(design.skin,.5);ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(side*2,50,10,0,Math.PI*2);ctx.fill();ctx.stroke();
     ctx.restore();
   }
-  arm(-1,armL);arm(1,armR);
-  // Torso squash and lean, with a small delayed counter movement.
-  ctx.save();ctx.translate(180,278+bounce*.22);ctx.rotate(torsoLean);const bs=$('bodyStyle').value;ctx.scale((bs==='slim'?.78:bs==='round'?1.2:1)/squash,squash);
+  drawArm(-1,armL,elbowL);drawArm(1,armR,elbowR);
+
+  /* ── Torso ── */
+  ctx.save();ctx.translate(180,278+bounce*.22);ctx.rotate(torsoLean);
+  const bs=$('bodyStyle').value;ctx.scale((bs==='slim'?.78:bs==='round'?1.2:1)/squash,squash);
   ctx.fillStyle=design.outfit;ctx.strokeStyle=design.trim;ctx.lineWidth=5;
   if(ch.type==='female'){
-    ctx.beginPath();ctx.moveTo(-49,-68);ctx.quadraticCurveTo(0,-82,49,-68);ctx.lineTo(34,5);ctx.quadraticCurveTo(0,18,-34,5);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.moveTo(-34,4);ctx.quadraticCurveTo(0,17,34,4);ctx.lineTo(62,82);ctx.quadraticCurveTo(0,101,-62,82);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.strokeStyle=design.trim;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-20,-53);ctx.quadraticCurveTo(0,-34,20,-53);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-48,-68);ctx.quadraticCurveTo(0,-82,48,-68);ctx.lineTo(33,5);ctx.quadraticCurveTo(0,18,-33,5);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-33,4);ctx.quadraticCurveTo(0,17,33,4);ctx.lineTo(60,82);ctx.quadraticCurveTo(0,100,-60,82);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle=design.trim;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-18,-52);ctx.quadraticCurveTo(0,-33,18,-52);ctx.stroke();
   } else {
-    ctx.beginPath();ctx.moveTo(-52,-68);ctx.quadraticCurveTo(0,-83,52,-68);ctx.lineTo(45,76);ctx.quadraticCurveTo(0,96,-45,76);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-52,-68);ctx.quadraticCurveTo(0,-84,52,-68);ctx.lineTo(45,76);ctx.quadraticCurveTo(0,96,-45,76);ctx.closePath();ctx.fill();ctx.stroke();
+    // collar detail
+    ctx.strokeStyle=rgba(design.trim,.8);ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(-18,-60);ctx.lineTo(0,-45);ctx.lineTo(18,-60);ctx.stroke();
   }
   ctx.restore();
-  // Head has a slight follow-through and settles after the body.
+
+  /* ── Head ── */
   ctx.save();ctx.translate(180,124+bounce*.12);ctx.rotate(headTilt+torsoLean*-.35);
-  ctx.fillStyle=design.skin;ctx.strokeStyle='#c47c5e';ctx.lineWidth=4;
-  ctx.beginPath();ctx.arc(0,0,66,0,Math.PI*2);ctx.fill();ctx.stroke();
-  ctx.fillStyle=ch.type==='old'?'#aaa8ad':design.hair;const hs=ch.type==='female'?'long':$('hairStyle').value;
-  if(hs!=='bald'){ctx.beginPath();if(hs==='long'){ctx.moveTo(-65,4);ctx.quadraticCurveTo(-84,-88,-10,-82);ctx.quadraticCurveTo(72,-90,66,-2);ctx.lineTo(61,74);ctx.quadraticCurveTo(47,91,36,65);ctx.lineTo(38,-24);ctx.quadraticCurveTo(0,-48,-38,-22);ctx.lineTo(-40,66);ctx.quadraticCurveTo(-57,91,-63,68);ctx.closePath();}
-  else if(hs==='short'){ctx.moveTo(-62,-8);ctx.quadraticCurveTo(-72,-72,-5,-72);ctx.quadraticCurveTo(65,-74,63,-7);ctx.lineTo(38,-35);ctx.quadraticCurveTo(0,-54,-35,-34);ctx.closePath();}
-  else if(hs==='spiky'){ctx.moveTo(-64,-5);ctx.lineTo(-54,-52);ctx.lineTo(-28,-38);ctx.lineTo(-12,-82);ctx.lineTo(8,-42);ctx.lineTo(34,-76);ctx.lineTo(38,-39);ctx.lineTo(63,-53);ctx.lineTo(65,-4);ctx.quadraticCurveTo(0,-44,-64,-5);}
-  else{ctx.moveTo(-64,-5);ctx.quadraticCurveTo(-75,-82,-3,-77);ctx.quadraticCurveTo(69,-78,66,-4);ctx.quadraticCurveTo(28,-44,7,-39);ctx.quadraticCurveTo(-34,-43,-64,-5);}ctx.fill();}
-  ctx.fillStyle='#29233a';ctx.beginPath();ctx.arc(-23,4,5,0,Math.PI*2);ctx.arc(23,4,5,0,Math.PI*2);ctx.fill();
-  if(ch.type==='female'){ctx.strokeStyle='#29233a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-30,-4);ctx.lineTo(-25,-9);ctx.moveTo(18,-9);ctx.lineTo(23,-4);ctx.stroke();ctx.fillStyle='#d96f83';ctx.beginPath();ctx.arc(-43,22,8,0,Math.PI*2);ctx.arc(43,22,8,0,Math.PI*2);ctx.fill();}
-  ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-17,31);ctx.quadraticCurveTo(0,44,17,30);ctx.stroke();
-  if(ch.type==='old'){ctx.strokeStyle='#9b6b61';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-43,22);ctx.lineTo(-27,25);ctx.moveTo(27,25);ctx.lineTo(43,22);ctx.stroke();ctx.fillStyle='#eee0d5';ctx.beginPath();ctx.arc(-23,4,2,0,Math.PI*2);ctx.arc(23,4,2,0,Math.PI*2);ctx.fill();}
-  if(ch.type==='baby'){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-23,4,8,0,Math.PI*2);ctx.arc(23,4,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#29233a';ctx.beginPath();ctx.arc(-23,4,3,0,Math.PI*2);ctx.arc(23,4,3,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle=design.skin;ctx.strokeStyle=rgba(design.skin,.4);ctx.lineWidth=4;
+  ctx.beginPath();ctx.arc(0,0,65,0,Math.PI*2);ctx.fill();ctx.stroke();
+
+  // Hair
+  ctx.fillStyle=ch.type==='old'?'#aaa8ad':design.hair;
+  const hs=ch.type==='female'?'long':$('hairStyle').value;
+  if(hs!=='bald'){
+    ctx.beginPath();
+    if(hs==='long'){ctx.moveTo(-64,5);ctx.quadraticCurveTo(-84,-87,-10,-81);ctx.quadraticCurveTo(72,-89,65,-2);ctx.lineTo(60,74);ctx.quadraticCurveTo(46,91,35,65);ctx.lineTo(37,-24);ctx.quadraticCurveTo(0,-48,-37,-22);ctx.lineTo(-39,66);ctx.quadraticCurveTo(-56,91,-62,68);ctx.closePath();}
+    else if(hs==='short'){ctx.moveTo(-61,-8);ctx.quadraticCurveTo(-71,-71,-5,-71);ctx.quadraticCurveTo(64,-73,62,-6);ctx.lineTo(37,-35);ctx.quadraticCurveTo(0,-54,-34,-33);ctx.closePath();}
+    else if(hs==='spiky'){ctx.moveTo(-63,-5);ctx.lineTo(-53,-52);ctx.lineTo(-27,-38);ctx.lineTo(-11,-81);ctx.lineTo(9,-42);ctx.lineTo(34,-75);ctx.lineTo(39,-38);ctx.lineTo(63,-52);ctx.lineTo(64,-4);ctx.quadraticCurveTo(0,-44,-63,-5);}
+    else{ctx.moveTo(-63,-4);ctx.quadraticCurveTo(-74,-81,-2,-76);ctx.quadraticCurveTo(68,-77,65,-3);ctx.quadraticCurveTo(27,-43,6,-38);ctx.quadraticCurveTo(-33,-42,-63,-4);}
+    ctx.fill();
+  }
+
+  // Eyes
+  ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,4,5,0,Math.PI*2);ctx.arc(23,4,5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-21,2,2,0,Math.PI*2);ctx.arc(25,2,2,0,Math.PI*2);ctx.fill();
+
+  if(ch.type==='female'){
+    ctx.strokeStyle='#1a1824';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-30,-4);ctx.lineTo(-24,-10);ctx.moveTo(18,-10);ctx.lineTo(24,-4);ctx.stroke();
+    ctx.fillStyle='#d96f83';ctx.beginPath();ctx.arc(-43,22,8,0,Math.PI*2);ctx.arc(43,22,8,0,Math.PI*2);ctx.fill();
+  }
+
+  // Mouth
+  ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-17,31);ctx.quadraticCurveTo(0,45,17,30);ctx.stroke();
+
+  if(ch.type==='old'){
+    ctx.strokeStyle='#9b6b61';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(-43,22);ctx.lineTo(-26,26);ctx.moveTo(26,26);ctx.lineTo(43,22);ctx.stroke();
+    ctx.fillStyle='#ece0d5';ctx.beginPath();ctx.arc(-23,4,2,0,Math.PI*2);ctx.arc(23,4,2,0,Math.PI*2);ctx.fill();
+  }
+  if(ch.type==='baby'){
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-23,4,8,0,Math.PI*2);ctx.arc(23,4,8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,4,3,0,Math.PI*2);ctx.arc(23,4,3,0,Math.PI*2);ctx.fill();
+  }
+
+  // Accessories
   const acc=$('accessory').value;
-  if(acc==='glasses'){ctx.strokeStyle='#28283d';ctx.lineWidth=4;ctx.beginPath();ctx.arc(-23,4,14,0,Math.PI*2);ctx.arc(23,4,14,0,Math.PI*2);ctx.moveTo(-9,4);ctx.lineTo(9,4);ctx.stroke();}
-  if(acc==='cap'){ctx.fillStyle=design.outfit;ctx.beginPath();ctx.arc(0,-28,59,Math.PI,Math.PI*2);ctx.lineTo(72,-20);ctx.quadraticCurveTo(20,-12,-55,-20);ctx.fill();}
-  if(acc==='headphones'){ctx.strokeStyle='#34344f';ctx.lineWidth=10;ctx.beginPath();ctx.arc(0,-2,72,Math.PI,Math.PI*2);ctx.stroke();ctx.fillStyle='#34344f';ctx.fillRect(-75,-8,17,35);ctx.fillRect(58,-8,17,35);}
+  if(acc==='glasses'){
+    ctx.strokeStyle='#28283d';ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(-23,4,15,0,Math.PI*2);ctx.arc(23,4,15,0,Math.PI*2);ctx.moveTo(-8,4);ctx.lineTo(8,4);ctx.stroke();
+  }
+  if(acc==='cap'){
+    ctx.fillStyle=design.outfit;
+    ctx.beginPath();ctx.arc(0,-28,60,Math.PI,Math.PI*2);ctx.lineTo(72,-20);ctx.quadraticCurveTo(20,-12,-56,-20);ctx.fill();
+    ctx.fillStyle=design.trim;ctx.beginPath();ctx.arc(0,-28,60,Math.PI+.1,Math.PI*2-.1);ctx.lineWidth=4;ctx.stroke&&ctx.stroke();
+  }
+  if(acc==='headphones'){
+    ctx.strokeStyle='#2a2a40';ctx.lineWidth=10;ctx.beginPath();ctx.arc(0,-2,73,Math.PI,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#2a2a40';ctx.fillRect(-76,-8,18,36);ctx.fillRect(58,-8,18,36);
+    ctx.fillStyle='#5a5a80';ctx.fillRect(-74,-6,14,32);ctx.fillRect(60,-6,14,32);
+  }
   ctx.restore();
 }
 
-function hexRgb(hex){const n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
-function rgba(hex,a){const [r,g,b]=hexRgb(hex);return `rgba(${r},${g},${b},${a})`}
-function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+/* ─── Background ─── */
 function drawBackground(t){
- const w=canvas.width,h=canvas.height,scene=$('scene').value;
- const presets={aurora:['#17183b','#542b70'],sunset:['#5b214d','#f18b58'],studio:['#101321','#303b65'],ocean:['#062b49','#167b9b'],forest:['#062d2a','#23856c'],space:['#090d24','#29265c'],minimal:['#e8edf5','#aebbd0']};
- let c1=$('bg1').value,c2=$('bg2').value;
- if(!window.bgTouched){[c1,c2]=presets[scene]||presets.aurora;}
- const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- if(bgImage){ctx.save();ctx.globalAlpha=.42;const r=Math.max(w/bgImage.width,h/bgImage.height),iw=bgImage.width*r,ih=bgImage.height*r;ctx.drawImage(bgImage,(w-iw)/2,(h-ih)/2,iw,ih);ctx.restore();}
- const glow=ctx.createRadialGradient(w*.5,h*.28,20,w*.5,h*.28,Math.max(w,h)*.75);glow.addColorStop(0,'rgba(255,255,255,.10)');glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
- const graphic=$('graphics').value;
- if(graphic==='stars'||graphic==='sparkles'||graphic==='particles'){
-  for(let i=0;i<80;i++){let x=(i*173+Math.sin(t*.8+i)*8)%w,y=(i*97+Math.cos(t*.7+i)*7)%h;ctx.globalAlpha=.24+(i%5)*.12;ctx.fillStyle=i%3?'#fff':'#c4b5fd';ctx.beginPath();ctx.arc(x,y,graphic==='sparkles'?1.5+(i%3):1+(i%2),0,Math.PI*2);ctx.fill();if(graphic==='sparkles'&&i%7===0){ctx.fillRect(x-5,y-.7,10,1.4);ctx.fillRect(x-.7,y-5,1.4,10);}}
-  ctx.globalAlpha=1;
- }else if(graphic==='bubbles'){
-  for(let i=0;i<24;i++){let x=(i*137)%w,y=(i*79+t*(8+i%4))%h;ctx.strokeStyle='#ffffff55';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,8+(i%5)*5,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffffff12';ctx.fill();}
- }else if(graphic==='confetti'){
-  for(let i=0;i<75;i++){ctx.save();ctx.translate((i*137)%w,(i*71)%h);ctx.rotate(i*.73+t*.15);ctx.fillStyle=['#ffd166','#f472b6','#38bdf8','#a78bfa','#5eead4'][i%5];ctx.globalAlpha=.72;ctx.fillRect(-3,-8,6,16);ctx.restore();}ctx.globalAlpha=1;
- }else if(graphic==='grid'){
-  ctx.strokeStyle='#c4b5fd20';ctx.lineWidth=1;for(let x=0;x<w;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
-  ctx.strokeStyle='#c4b5fd55';ctx.beginPath();ctx.moveTo(0,455);ctx.lineTo(w,455);ctx.stroke();
- }else if(graphic==='hearts'){
-  ctx.font='25px sans-serif';for(let i=0;i<15;i++){ctx.globalAlpha=.22+(i%3)*.1;ctx.fillStyle='#ff9fca';ctx.fillText('♥',(i*113)%w,(i*67+t*8)%h)}ctx.globalAlpha=1;
- }
- if($('bgEffect').value==='vignette'){const v=ctx.createRadialGradient(w/2,h/2,120,w/2,h/2,560);v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(0,0,0,.52)');ctx.fillStyle=v;ctx.fillRect(0,0,w,h);}
- if($('bgEffect').value==='particles'){for(let i=0;i<30;i++){ctx.fillStyle='#fff9';ctx.beginPath();ctx.arc((i*71+t*18)%w,(i*113)%h,2,0,Math.PI*2);ctx.fill();}}
-}
-function drawCharacters(t){
- characters.forEach((ch,i)=>{
-  const old={...design};Object.assign(design,ch.palette);
-  let ageScale=ch.type==='baby'?.58:ch.type==='young'?.82:1;
-  const charScale=(+$('scale').value/100)*.92*(ch.scale||1)*ageScale;
-  ctx.save();ctx.translate(ch.x-180,(ch.y||0)+8);ctx.scale(charScale,charScale);
-  drawRiggedSample(t+i*.38,ch);ctx.restore();Object.assign(design,old);
- });
-}
-function drawText(t){
- const value=$('overlayText').value.trim();if(!value)return;
- const speed=+$('textSpeed').value,anim=$('textAnim').value,base=+$('textSize').value;
- let x=textPos.x,y=textPos.y,size=base,alpha=1,shown=value;
- const phase=t*speed;
- if(anim==='float')y+=Math.sin(phase*2.2)*10;
- if(anim==='pulse')size=base*(1+.09*Math.sin(phase*3));
- if(anim==='slide'){x-=Math.max(0,1-Math.min(1,phase*1.6))*210;}
- if(anim==='type')shown=value.slice(0,Math.floor(Math.min(value.length,phase*11)));
- ctx.save();ctx.globalAlpha=alpha;
- const font=$('fontStyle').value;ctx.font=`800 ${size}px "${font}", Inter, sans-serif`;
- ctx.textAlign='center';ctx.textBaseline='middle';
- const lines=shown.split('\n'),lineH=size*1.18,maxW=Math.max(...lines.map(line=>ctx.measureText(line).width),0);
- const boxW=Math.min(820,maxW+34),boxH=lines.length*lineH+18;
- if($('textBacking').value!=='none'){ctx.fillStyle=$('textBacking').value==='solid'?'rgba(13,15,26,.88)':'rgba(13,15,26,.48)';roundedRect(ctx,x-boxW/2,y-boxH/2,boxW,boxH,$('textBacking').value==='solid'?8:15);}
- ctx.fillStyle=$('textColor').value;ctx.shadowColor=anim==='glow'?'#a78bff':'rgba(0,0,0,.65)';ctx.shadowBlur=anim==='glow'?22:7;
- lines.forEach((line,i)=>ctx.fillText(line,x,y+(i-(lines.length-1)/2)*lineH,820));
- ctx.restore();
-}
-function render(now){
- const elapsed=playing?Math.max(0,(now-start)/1000*speed):pausedAt;
- ctx.clearRect(0,0,canvas.width,canvas.height);drawBackground(elapsed);drawCharacters(elapsed);drawText(elapsed);
- const seconds=Math.min(duration,elapsed);
- $('timeLabel').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(Math.floor(seconds%60)).padStart(2,'0')} / 00:${String(duration).padStart(2,'0')}`;
- $('scrub').max=duration;$('scrub').value=seconds;
- if(exportCanvas && exportCtx){exportCtx.clearRect(0,0,exportCanvas.width,exportCanvas.height);exportCtx.drawImage(canvas,0,0,exportCanvas.width,exportCanvas.height);}
- requestAnimationFrame(render);
-}
-refreshCharacterList();
-requestAnimationFrame(render);
-function setStatus(s){$('status').textContent=s}
-function syncCharacterControls(){
- const ch=characters[selectedCharacter];if(!ch)return;
- Object.assign(design,ch.palette);
- $('skin').value=ch.palette.skin;$('hair').value=ch.palette.hair;$('outfit').value=ch.palette.outfit;$('trim').value=ch.palette.trim;
- $('characterType').value=ch.type;
- $('characterSelect').value=String(selectedCharacter);
-}
-function refreshCharacterList(){
- $('characterCount').textContent=characters.length+' characters';
- $('characterSelect').innerHTML=characters.map((c,i)=>`<option value="${i}">Character ${i+1}</option>`).join('');
- syncCharacterControls();
-}
-function updateDesign(){const ch=characters[selectedCharacter];if(!ch)return;ch.palette={skin:$('skin').value,hair:$('hair').value,outfit:$('outfit').value,trim:$('trim').value};Object.assign(design,ch.palette);setStatus('Character appearance updated.')}
-['skin','hair','outfit','trim'].forEach(id=>$(id).addEventListener('input',updateDesign));
-['hairStyle','bodyStyle','accessory','graphics','bgEffect','textColor','textBacking','fontStyle','textAnim','textSpeed','textSize','overlayText'].forEach(id=>$(id).addEventListener('input',()=>setStatus('Your changes are shown in the live preview.')));
-$('textSize').addEventListener('input',()=>{$('textSizeValue').textContent=$('textSize').value+' px'});
-$('scale').addEventListener('input',()=>{$('scaleValue').textContent=$('scale').value+'%'});
-$('speed').addEventListener('input',()=>{$('speedValue').textContent=(+$('speed').value).toFixed(1)+'×';speed=+$('speed').value});
-$('movement').addEventListener('change',()=>{mode=$('movement').value;setStatus('Movement changed to '+mode+'.')});
-$('scene').addEventListener('change',()=>{window.bgTouched=false;const p={aurora:['#17183b','#542b70'],sunset:['#5b214d','#f18b58'],studio:['#101321','#303b65'],ocean:['#062b49','#167b9b'],forest:['#062d2a','#23856c'],space:['#090d24','#29265c'],minimal:['#e8edf5','#aebbd0']}[$('scene').value];$('bg1').value=p[0];$('bg2').value=p[1];setStatus('Background scene updated.')});
-['bg1','bg2'].forEach(id=>$(id).addEventListener('input',()=>{window.bgTouched=true;setStatus('Custom gradient updated.')}));
-document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.bg.split('|');$('bg1').value=p[0];$('bg2').value=p[1];window.bgTouched=true;setStatus('Color palette applied.')}));
-$('bgUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{bgImage=im;URL.revokeObjectURL(u);setStatus('Background image added.')};im.src=u});
-$('characterSelect').addEventListener('change',()=>{selectedCharacter=+$('characterSelect').value;syncCharacterControls();setStatus('Character '+(selectedCharacter+1)+' selected.')});
-$('characterType').addEventListener('change',()=>{characters[selectedCharacter].type=$('characterType').value;setStatus('Character type updated.')});
-$('addCharacter').onclick=()=>{const p=palettes[characters.length%palettes.length];const i=characters.length;characters.push({palette:{...p},x:Math.max(90,Math.min(810,450+(i%2?1:-1)*i*85)),y:0,type:'female',scale:1});selectedCharacter=i;refreshCharacterList();setStatus('Character '+(i+1)+' added. Drag them to position.')};
-$('removeCharacter').onclick=()=>{if(characters.length>1){characters.splice(selectedCharacter,1);selectedCharacter=Math.max(0,selectedCharacter-1);refreshCharacterList();setStatus('Selected character removed.')}else setStatus('At least one character must remain.')};
+  const w=canvas.width,h=canvas.height;
+  const presets={
+    aurora:['#17183b','#542b70','#8b60ff','#1a1035'],
+    sunset:['#5b214d','#f18b58','#ff9060','#2a1025'],
+    studio:['#101321','#303b65','#5070ff','#080b18'],
+    ocean:['#062b49','#167b9b','#20a0d0','#041c35'],
+    forest:['#062d2a','#23856c','#50e0a0','#031a18'],
+    space:['#090d24','#29265c','#9070ff','#040618'],
+    minimal:['#e8edf5','#aebbd0','#8090c0','#d0d8e8'],
+    cyberpunk:['#0a0a1a','#1a0a3a','#ff00ff','#050510'],
+    candy:['#ff6eb4','#ffd6e7','#ffaadd','#cc3380'],
+    midnight:['#060818','#0e1428','#2040a0','#030510'],
+  };
+  let c1=$('bg1').value,c2=$('bg2').value,cA=$('bgAccent').value,cF=$('floorColor').value;
+  const scene=$('scene').value;
+  if(!window.bgTouched){[c1,c2,cA,cF]=presets[scene]||presets.aurora;}
 
-function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
-canvas.addEventListener('pointerdown',e=>{
- const p=canvasPoint(e);
- for(let i=characters.length-1;i>=0;i--){
-  const ch=characters[i],ageScale=ch.type==='baby'?.58:ch.type==='young'?.82:1;
-  const hitScale=(+$('scale').value/100)*.92*(ch.scale||1)*ageScale;
-  const cx=ch.x, cy=ch.y||0;
-  if(Math.abs(p.x-cx)<105*hitScale && p.y>cy+8 && p.y<cy+8+500*hitScale){
-   selectedCharacter=i;refreshCharacterList();dragCharacter=i;dragOffset={x:p.x-ch.x,y:p.y-(ch.y||0)};canvas.setPointerCapture(e.pointerId);setStatus('Dragging character '+(i+1)+'.');return;
+  // Base gradient
+  const g=ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,c1);g.addColorStop(1,c2);
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+
+  // Background image
+  if(bgImage){
+    ctx.save();ctx.globalAlpha=.4;
+    const r=Math.max(w/bgImage.width,h/bgImage.height),iw=bgImage.width*r,ih=bgImage.height*r;
+    ctx.drawImage(bgImage,(w-iw)/2,(h-ih)/2,iw,ih);ctx.restore();
   }
- }
- const txt=$('overlayText').value.trim();if(!txt)return;
- const lines=txt.split('\n');ctx.save();ctx.font=`800 ${+$('textSize').value}px "${$('fontStyle').value}", Inter, sans-serif`;const width=Math.max(...lines.map(v=>ctx.measureText(v).width),0)+50;ctx.restore();
- if(Math.abs(p.x-textPos.x)<width/2+20&&Math.abs(p.y-textPos.y)<Math.max(45,lines.length*+$('textSize').value*.7)){dragText=true;canvas.setPointerCapture(e.pointerId)}
+
+  // Central glow / aurora
+  const glow=ctx.createRadialGradient(w*.5,h*.3,10,w*.5,h*.3,Math.max(w,h)*.7);
+  glow.addColorStop(0,rgba(cA,.18));glow.addColorStop(.4,rgba(cA,.06));glow.addColorStop(1,'transparent');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+
+  // Extra aurora swirl for aurora/space scenes
+  if(!window.bgTouched&&(scene==='aurora'||scene==='space'||scene==='midnight')){
+    const a1=ctx.createRadialGradient(w*.15,h*.15,0,w*.15,h*.15,w*.5);
+    a1.addColorStop(0,rgba(cA,.14));a1.addColorStop(1,'transparent');
+    ctx.fillStyle=a1;ctx.fillRect(0,0,w,h);
+    const a2=ctx.createRadialGradient(w*.85,h*.7,0,w*.85,h*.7,w*.45);
+    a2.addColorStop(0,rgba(c1,.22));a2.addColorStop(1,'transparent');
+    ctx.fillStyle=a2;ctx.fillRect(0,0,w,h);
+  }
+
+  // ── Floor ──
+  const floorStyle=$('floorStyle').value;
+  if(floorStyle!=='none'){
+    const fy=Math.round(h*0.822);
+    if(floorStyle==='reflect'){
+      const fg=ctx.createLinearGradient(0,fy,0,h);
+      fg.addColorStop(0,rgba(cF,.8));fg.addColorStop(.4,rgba(cF,.55));fg.addColorStop(1,rgba(cF,.3));
+      ctx.fillStyle=fg;ctx.fillRect(0,fy,w,h-fy);
+      // Reflection shine
+      ctx.save();ctx.globalAlpha=.12;
+      ctx.fillStyle='#fff';ctx.fillRect(0,fy,w,2);ctx.restore();
+    } else if(floorStyle==='flat'){
+      ctx.fillStyle=cF;ctx.fillRect(0,fy,w,h-fy);
+    } else if(floorStyle==='tiles'){
+      ctx.fillStyle=rgba(cF,.7);ctx.fillRect(0,fy,w,h-fy);
+      ctx.strokeStyle=rgba(cA,.25);ctx.lineWidth=1;
+      const ts=55;
+      for(let x=0;x<w;x+=ts){ctx.beginPath();ctx.moveTo(x,fy);ctx.lineTo(x,h);ctx.stroke();}
+      for(let y=fy;y<h;y+=ts/2){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+      // Neon glow lines on tiles
+      ctx.strokeStyle=rgba(cA,.5);ctx.lineWidth=1.5;
+      for(let x=0;x<w;x+=ts*4){ctx.beginPath();ctx.moveTo(x,fy);ctx.lineTo(x,h);ctx.stroke();}
+    }
+  }
+
+  // ── Graphics overlay ──
+  const gr=$('graphics').value;
+  if(gr==='stars'||gr==='sparkles'){
+    for(let i=0;i<90;i++){
+      const x=(i*173+Math.sin(t*.8+i)*8)%w,y=(i*97+Math.cos(t*.7+i)*7)%h;
+      ctx.globalAlpha=.18+(i%5)*.1;
+      ctx.fillStyle=i%3?'#fff':rgba(cA,1);
+      ctx.beginPath();ctx.arc(x,y,gr==='sparkles'?1.4+(i%3):.8+(i%2),0,Math.PI*2);ctx.fill();
+      if(gr==='sparkles'&&i%7===0){
+        ctx.globalAlpha*=.6;ctx.fillRect(x-5,y-.6,10,1.2);ctx.fillRect(x-.6,y-5,1.2,10);
+      }
+    }
+    ctx.globalAlpha=1;
+  } else if(gr==='bubbles'){
+    for(let i=0;i<22;i++){
+      const x=(i*137)%w,y=(i*79+t*(8+i%4))%h;
+      ctx.strokeStyle=rgba(cA,.35);ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(x,y,8+(i%5)*5,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,.05)';ctx.fill();
+      ctx.fillStyle=rgba(cA,.08);ctx.beginPath();ctx.arc(x-3,y-3,4+(i%4)*2,0,Math.PI*2);ctx.fill();
+    }
+  } else if(gr==='confetti'){
+    for(let i=0;i<75;i++){
+      ctx.save();ctx.translate((i*137)%w,(i*71+t*22)%h);ctx.rotate(i*.73+t*.15);
+      ctx.fillStyle=['#ffd166','#f472b6','#38bdf8','#a78bfa','#5eead4','#fb923c'][i%6];
+      ctx.globalAlpha=.75;ctx.fillRect(-3,-8,6,16);ctx.restore();
+    }
+    ctx.globalAlpha=1;
+  } else if(gr==='grid'){
+    ctx.strokeStyle=rgba(cA,.13);ctx.lineWidth=1;
+    for(let x=0;x<w;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    for(let y=0;y<h;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+    ctx.strokeStyle=rgba(cA,.45);ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(0,458);ctx.lineTo(w,458);ctx.stroke();
+  } else if(gr==='hearts'){
+    ctx.font='22px sans-serif';
+    for(let i=0;i<16;i++){ctx.globalAlpha=.18+(i%3)*.08;ctx.fillStyle='#ff9fca';ctx.fillText('♥',(i*113)%w,(i*67+t*9)%h);}
+    ctx.globalAlpha=1;
+  } else if(gr==='raindrops'){
+    ctx.strokeStyle=rgba(cA,.4);ctx.lineWidth=1.5;
+    for(let i=0;i<40;i++){
+      const x=(i*113)%w, y=(i*79+t*120)%h;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3,y+14);ctx.stroke();
+    }
+  } else if(gr==='fireflies'){
+    for(let i=0;i<30;i++){
+      const x=(i*197+Math.sin(t*.5+i*1.3)*40)%w;
+      const y=(i*113+Math.cos(t*.4+i*.8)*30)%h;
+      const glow=ctx.createRadialGradient(x,y,0,x,y,10);
+      glow.addColorStop(0,'rgba(180,255,120,.8)');glow.addColorStop(1,'transparent');
+      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();
+    }
+  } else if(gr==='sakura'){
+    ctx.font='18px sans-serif';
+    const petals=['🌸','🌺','🌼'];
+    for(let i=0;i<20;i++){
+      ctx.save();ctx.globalAlpha=.55;
+      ctx.translate((i*127+t*20)%w,(i*83+t*18)%h);
+      ctx.rotate(i+t*.3);ctx.fillText(petals[i%3],0,0);ctx.restore();
+    }
+  } else if(gr==='meteors'){
+    ctx.save();
+    for(let i=0;i<8;i++){
+      const phase=(t*.4+i*.7)%1;
+      const x=w*(i*.14+phase*.6),y=phase*h*.8;
+      const len=80;
+      const mg=ctx.createLinearGradient(x,y,x-len,y-len*.5);
+      mg.addColorStop(0,rgba(cA,.9));mg.addColorStop(1,'transparent');
+      ctx.strokeStyle=mg;ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-len,y-len*.5);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Backdrop effects ──
+  const eff=$('bgEffect').value;
+  if(eff==='vignette'){
+    const v=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.2,w/2,h/2,Math.max(w,h)*.75);
+    v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(0,0,0,.55)');
+    ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
+  } else if(eff==='particles'){
+    for(let i=0;i<35;i++){
+      ctx.fillStyle=rgba(cA,.55);ctx.beginPath();
+      ctx.arc((i*71+t*22)%w,(i*113)%h,2,0,Math.PI*2);ctx.fill();
+    }
+  } else if(eff==='scanlines'){
+    ctx.save();ctx.globalAlpha=.08;
+    for(let y=0;y<h;y+=4){ctx.fillStyle='#000';ctx.fillRect(0,y,w,2);}
+    ctx.restore();
+  } else if(eff==='fog'){
+    ctx.save();
+    for(let i=0;i<6;i++){
+      const fg2=ctx.createRadialGradient((i*230+t*8)%w,h*.7,0,(i*230+t*8)%w,h*.7,160);
+      fg2.addColorStop(0,'rgba(255,255,255,.04)');fg2.addColorStop(1,'transparent');
+      ctx.fillStyle=fg2;ctx.fillRect(0,0,w,h);
+    }
+    ctx.restore();
+  }
+}
+
+/* ─── All characters ─── */
+function drawCharacters(t,onlyLayerId){
+  characters.forEach((ch,i)=>{
+    if(onlyLayerId && ch.layerId!==onlyLayerId)return;
+    const old={...design};Object.assign(design,ch.palette);
+    const charScale=getCharScale(ch);
+    ctx.save();ctx.translate(ch.x,(ch.y||0)+8);ctx.scale(charScale,charScale);
+    drawCharacter(t+i*.38,ch);ctx.restore();
+    Object.assign(design,old);
+  });
+}
+
+function getCharScale(ch){
+  const ageScale=ch.type==='baby'?.58:ch.type==='young'?.82:1;
+  return (+$('scale').value/100)*.92*(ch.scale||1)*ageScale;
+}
+
+/* ─── Text ─── */
+function drawText(t,onlyLayerId){texts.forEach(item=>{if(!onlyLayerId||item.layerId===onlyLayerId)drawTextItem(t,item);});}
+function drawTextItem(t,item){
+  const value=item.text.trim();if(!value)return;
+  const sp=+item.speed,anim=item.anim,base=+item.size;
+  let x=item.x,y=item.y,size=base,alpha=+item.opacity/100,shown=value;
+  const phase=t*sp;
+  if(anim==='float')y+=Math.sin(phase*2.2)*10;
+  if(anim==='pulse')size=base*(1+.09*Math.sin(phase*3));
+  if(anim==='slide')x-=Math.max(0,1-Math.min(1,phase*1.6))*210;
+  if(anim==='type')shown=value.slice(0,Math.floor(Math.min(value.length,phase*11)));
+  if(anim==='shake'){x+=Math.sin(phase*18)*(3-Math.min(3,t));y+=Math.cos(phase*14)*1.5;}
+  if(anim==='bounce')y+=Math.abs(Math.sin(phase*3))*12;
+  if(anim==='wave')y+=Math.sin(phase*4 + 0)*8; // simple wave
+  if(anim==='glitch'){x+= (Math.random()-0.5)*6; y+=(Math.random()-0.5)*4; alpha*=0.7+Math.random()*0.3;}
+  if(anim==='fade')alpha *= 0.5 + 0.5*Math.sin(phase*2);
+  if(anim==='zoom')size=base*(1 + 0.15*Math.sin(phase*2.5));
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.font=`800 ${size}px "${item.font}", Inter, sans-serif`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const lines=shown.split('\n'),lineH=size*1.18;
+  const maxW=Math.max(...lines.map(l=>ctx.measureText(l).width),0);
+  const boxW=Math.min(canvas.width-60,maxW+36),boxH=lines.length*lineH+20;
+  const backing=item.backing;
+  const bgHex=item.bgColor;
+  if(backing!=='none'){
+    if(backing==='glow-bg'){
+      const bg3=ctx.createRadialGradient(x,y,10,x,y,boxW*.7);
+      bg3.addColorStop(0,rgba(bgHex,.55));bg3.addColorStop(1,'transparent');
+      ctx.fillStyle=bg3;ctx.fillRect(x-boxW,y-boxH,boxW*2,boxH*2);
+    } else {
+      ctx.fillStyle=backing==='solid'?rgba(bgHex,.92):rgba(bgHex,.52);
+      roundedRect(ctx,x-boxW/2,y-boxH/2,boxW,boxH,backing==='solid'?8:16);
+    }
+  }
+  if(anim==='glow'){ctx.shadowColor=rgba(item.color,.9);ctx.shadowBlur=28;}
+  else if(anim==='rainbow'){
+    ctx.shadowColor='transparent';ctx.shadowBlur=0;
+  } else {ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=8;}
+
+  if(anim==='rotate'){
+    ctx.translate(x,y);ctx.rotate(Math.sin(phase)*0.3);ctx.translate(-x,-y);
+  }
+
+  lines.forEach((line,i)=>{
+    if(anim==='rainbow'){
+      const hue=(t*60+i*40)%360;ctx.fillStyle=`hsl(${hue},100%,70%)`;
+    } else {ctx.fillStyle=item.color;}
+    ctx.fillText(line,x,y+(i-(lines.length-1)/2)*lineH,canvas.width-60);
+  });
+  ctx.restore();
+}
+
+/* size of a text block at rest, used for clicking and the selection box */
+function textBoxSize(item){
+  const lines=item.text.trim().split('\n'),size=+item.size;
+  ctx.save();ctx.font=`800 ${size}px "${item.font}", Inter, sans-serif`;
+  const maxW=Math.max(...lines.map(l=>ctx.measureText(l).width),0);ctx.restore();
+  return{w:Math.min(canvas.width-60,maxW+36),h:lines.length*size*1.18+20};
+}
+
+/* ─── Overlay (editor aids only - never exported) ─── */
+/* canvas units per on-screen pixel */
+function screenUnit(){return canvas.width/(canvas.getBoundingClientRect().width||canvas.width);}
+
+function clearOverlay(){
+  if(overlay.width!==canvas.width||overlay.height!==canvas.height){overlay.width=canvas.width;overlay.height=canvas.height;}
+  octx.clearRect(0,0,overlay.width,overlay.height);
+}
+
+function drawTextSelection(){
+  const item=texts[selectedText];
+  if(!item||!item.text.trim()||(texts.length<2&&dragText<0))return;
+  const b=textBoxSize(item),u=screenUnit();
+  octx.save();octx.strokeStyle='#8b7cff';octx.lineWidth=1.5*u;octx.setLineDash([5*u,4*u]);
+  octx.strokeRect(item.x-b.w/2,item.y-b.h/2,b.w,b.h);octx.restore();
+}
+
+function drawGuides(){
+  if(!dragGuide)return;
+  const u=screenUnit(),w=canvas.width,h=canvas.height,{x,y,snapX,snapY}=dragGuide;
+  const line=(x1,y1,x2,y2,on)=>{
+    octx.beginPath();octx.moveTo(x1,y1);octx.lineTo(x2,y2);
+    octx.setLineDash(on?[]:[6*u,5*u]);
+    octx.strokeStyle='rgba(0,0,0,.45)';octx.lineWidth=(on?4:3)*u;octx.stroke();
+    octx.strokeStyle=on?'#ff3fd0':'rgba(255,255,255,.65)';octx.lineWidth=(on?2:1)*u;octx.stroke();
+  };
+  octx.save();
+  line(w/2,0,w/2,h,snapX);
+  line(0,h/2,w,h/2,snapY);
+  /* marker on the centre of the item being dragged */
+  const mark=snapX&&snapY?'#3dffa0':(snapX||snapY)?'#ff3fd0':'#ffffff';
+  octx.setLineDash([]);
+  [['rgba(0,0,0,.6)',4],[mark,2]].forEach(([color,width])=>{
+    octx.strokeStyle=color;octx.lineWidth=width*u;
+    octx.beginPath();octx.arc(x,y,7*u,0,Math.PI*2);
+    octx.moveTo(x-12*u,y);octx.lineTo(x+12*u,y);octx.moveTo(x,y-12*u);octx.lineTo(x,y+12*u);octx.stroke();
+  });
+  octx.restore();
+}
+
+/* ─── Render loop ─── */
+function render(now){
+  let elapsed=playing?Math.max(0,(now-start)/1000*speed):pausedAt;
+  let sceneTime=elapsed,clockTotal=duration;
+  if(storyboardFrames.length){
+    clockTotal=storyboardFrames.reduce((sum,f)=>sum+(+f.duration||3),0);
+    if(playing&&elapsed>=clockTotal){
+      elapsed=clockTotal;pausedAt=clockTotal;playing=false;$('play').textContent='▶ Play';
+    }
+    elapsed=Math.min(clockTotal,elapsed);
+    let cursor=0,frameIndex=storyboardFrames.length-1,frameStart=0;
+    for(let i=0;i<storyboardFrames.length;i++){
+      const end=cursor+(+storyboardFrames[i].duration||3);
+      if(elapsed<end||i===storyboardFrames.length-1){frameIndex=i;frameStart=cursor;break;}
+      cursor=end;
+    }
+    if(frameIndex!==activeStoryFrame){
+      activeStoryFrame=frameIndex;
+      storyFrameLock=true;
+      applyState(storyboardFrames[frameIndex].state);
+      storyFrameLock=false;
+      renderStoryFrames();
+    }
+    sceneTime=Math.max(0,elapsed-frameStart);
+  }
+  ctx.clearRect(0,0,canvas.width,canvas.height);clearOverlay();
+  drawBackground(sceneTime);
+  sceneLayerOrder.forEach(key=>{
+    const p=layerParts(key);
+    if(p.kind==='object')drawObjects(sceneTime,p.id);
+    else if(p.kind==='character')drawCharacters(sceneTime,p.id);
+    else if(p.kind==='text')drawText(sceneTime,p.id);
+  });
+  drawTextSelection();drawGuides();
+  const seconds=Math.min(clockTotal,elapsed);
+  const mm=String(Math.floor(seconds/60)).padStart(2,'0'),ss=String(Math.floor(seconds%60)).padStart(2,'0');
+  const tm=String(Math.floor(clockTotal/60)).padStart(2,'0'),ts=String(Math.floor(clockTotal%60)).padStart(2,'0');
+  $('timeLabel').textContent=`${mm}:${ss} / ${tm}:${ts}`;
+  $('scrub').max=clockTotal;$('scrub').value=seconds;
+  if(exportCanvas&&exportCtx){exportCtx.clearRect(0,0,exportCanvas.width,exportCanvas.height);exportCtx.drawImage(canvas,0,0,exportCanvas.width,exportCanvas.height);}
+  requestAnimationFrame(render);
+}
+
+/* ─── Character management ─── */
+function refreshCharacterList(){
+  const count=characters.length;
+  $('characterCount').textContent=count+(count===1?' character':' characters');
+  $('characterSelect').innerHTML=count?characters.map((c,i)=>`<option value="${i}">Character ${i+1}</option>`).join(''):'<option>No characters</option>';
+  syncCharacterControls();
+}
+function syncCharacterControls(){
+  const ch=characters[selectedCharacter];
+  ['skin','hair','outfit','trousers','trim'].forEach(id=>{$(id).disabled=$(id+'Hex').disabled=!ch;});
+  ['characterSelect','characterType','hairStyle','bodyStyle','accessory','scale','removeCharacter'].forEach(id=>{$(id).disabled=!ch;});
+  if(!ch)return;
+  Object.assign(design,ch.palette);
+  ['skin','hair','outfit','trousers','trim'].forEach(id=>{
+    $(id).value=ch.palette[id];
+    $(id+'Hex').value=ch.palette[id].toUpperCase();
+  });
+  $('characterType').value=ch.type;
+  $('characterSelect').value=String(selectedCharacter);
+}
+refreshCharacterList();ensureLayerIds();refreshUnifiedLayers();requestAnimationFrame(render);
+
+/* ─── Event listeners ─── */
+function setStatus(s){$('status').textContent=s}
+$('characterSelect').addEventListener('change',()=>{selectedCharacter=+$('characterSelect').value;syncCharacterControls();ensureLayerIds();selectedSceneLayer='character:'+characters[selectedCharacter].layerId;refreshUnifiedLayers();setStatus('Character '+(selectedCharacter+1)+' selected.')});
+$('characterType').addEventListener('change',()=>{if(!characters[selectedCharacter])return;characters[selectedCharacter].type=$('characterType').value;setStatus('Character type updated.')});
+$('addCharacter').onclick=()=>{
+  const p=palettes[characters.length%palettes.length],i=characters.length;
+  const cx=canvas.width/2;characters.push({layerId:'layer-'+(layerIdCounter++),palette:{...p},x:Math.max(90,Math.min(canvas.width-90,cx+(i%2?1:-1)*i*90)),y:0,type:'female',scale:1});
+  selectedCharacter=i;refreshCharacterList();ensureLayerIds();selectedSceneLayer='character:'+characters[i].layerId;refreshUnifiedLayers();setStatus('Character '+(i+1)+' added.');
+};
+function removeCharacterAt(i){
+  if(i<0||i>=characters.length)return;
+  characters.splice(i,1);
+  if(selectedCharacter>i||selectedCharacter>=characters.length)selectedCharacter=Math.max(0,selectedCharacter-1);
+  refreshCharacterList();
+  afterDelete('Character removed.');
+}
+$('removeCharacter').onclick=()=>removeCharacterAt(selectedCharacter);
+
+/* ─── Text management ─── */
+function refreshTextList(){
+  const list=$('textList');list.innerHTML='';
+  if(!texts.length)list.innerHTML='<div class="help">No text on the stage. Add one below.</div>';
+  texts.forEach((item,i)=>{
+    const row=document.createElement('div');
+    row.className='snap-item';row.dataset.text=i;
+    row.style.cssText='padding:6px 8px;margin-bottom:4px;cursor:pointer;'+(i===selectedText?'border-color:#8b7cff':'');
+    const label=document.createElement('span');
+    label.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px';
+    const del=document.createElement('button');
+    del.type='button';del.className='btn sm';del.textContent='✕';del.style.cssText='padding:2px 6px';
+    del.onclick=e=>{e.stopPropagation();removeText(i);};
+    row.onclick=()=>{selectText(i);ensureLayerIds();selectedSceneLayer='text:'+texts[i].layerId;refreshUnifiedLayers();setStatus('Text '+(i+1)+' selected.');};
+    row.append(label,del);list.appendChild(row);
+  });
+  updateTextLabels();
+}
+function updateTextLabels(){
+  $('textList').querySelectorAll('[data-text]').forEach(row=>{
+    const i=+row.dataset.text;
+    row.firstElementChild.textContent=(i+1)+'. '+(texts[i].text.trim().replace(/\s+/g,' ')||'(empty)');
+    row.querySelector('button').setAttribute('aria-label','Delete text '+(i+1));
+  });
+}
+function syncTextControls(){
+  const item=texts[selectedText];
+  Object.entries(TEXT_FIELDS).forEach(([key,id])=>{
+    $(id).disabled=!item;
+    $(id).value=item?item[key]:(key==='text'?'':TEXT_DEFAULTS[key]);
+  });
+  ['textColor','textBgColor'].forEach(id=>{$(id+'Hex').value=$(id).value.toUpperCase();$(id+'Hex').disabled=!item;});
+  $('textSizeValue').textContent=$('textSize').value+' px';
+  $('textOpacityValue').textContent=$('textOpacity').value+'%';
+  $('textSpeedValue').textContent=(+$('textSpeed').value).toFixed(1)+'×';
+}
+function selectText(i){selectedText=i;refreshTextList();syncTextControls();}
+function removeText(i){
+  texts.splice(i,1);
+  if(selectedText>i||selectedText>=texts.length)selectedText--;
+  if(selectedText<0&&texts.length)selectedText=0;
+  selectText(selectedText);
+  afterDelete('Text removed.');
+}
+$('addText').onclick=()=>{
+  /* a new text copies the selected style and goes in the first free row */
+  const style=texts[selectedText]||TEXT_DEFAULTS;
+  const rows=[.157,.3,.44,.58,.72,.86].map(f=>Math.round(canvas.height*f));
+  const y=rows.find(r=>texts.every(o=>Math.abs(o.y-r)>45))??rows[texts.length%rows.length];
+  texts.push({...style,layerId:'layer-'+(layerIdCounter++),text:'New text',x:canvas.width/2,y});
+  selectText(texts.length-1);ensureLayerIds();selectedSceneLayer='text:'+texts[texts.length-1].layerId;refreshUnifiedLayers();markDirty();
+  $('overlayText').focus({preventScroll:true});$('overlayText').select();
+  setStatus('Text '+texts.length+' added. Type to change it, then drag it into place.');
+};
+/* the style controls edit whichever text is selected */
+Object.entries(TEXT_FIELDS).forEach(([key,id])=>{
+  const apply=()=>{
+    const item=texts[selectedText];if(!item)return;
+    item[key]=$(id).value;
+    if(key==='text')updateTextLabels();
+  };
+  $(id).addEventListener('input',apply);
+  const hex=$(id+'Hex');
+  if(hex)hex.addEventListener('input',()=>{apply();markDirty();});
 });
-canvas.addEventListener('pointermove',e=>{if(dragCharacter>=0){const p=canvasPoint(e);characters[dragCharacter].x=Math.max(55,Math.min(845,p.x-dragOffset.x));characters[dragCharacter].y=Math.max(-120,Math.min(90,p.y-dragOffset.y));}else if(dragText){textPos=canvasPoint(e)}});
-function stopDragging(){dragText=false;dragCharacter=-1}
-canvas.addEventListener('pointerup',stopDragging);canvas.addEventListener('pointercancel',stopDragging);
-$('duration').addEventListener('input',()=>{duration=+$('duration').value;$('durationValue').textContent=duration+' seconds';$('scrub').max=duration;setStatus('Scene length set to '+duration+' seconds.')});
-$('play').onclick=()=>{if(playing){pausedAt=(performance.now()-start)/1000*speed;playing=false;$('play').textContent='▶ Play'}else{start=performance.now()-pausedAt*1000/speed;playing=true;$('play').textContent='Ⅱ Pause'}};
-$('restart').onclick=()=>{pausedAt=0;start=performance.now();playing=true;$('play').textContent='Ⅱ Pause';setStatus('Scene restarted.')};
-$('scrub').addEventListener('input',()=>{pausedAt=+$('scrub').value;playing=false;$('play').textContent='▶ Play';start=performance.now()-pausedAt*1000/speed});
-$('reset').onclick=()=>{mode='idle';$('movement').value='idle';$('overlayText').value='YOUR STORY STARTS HERE';textPos={x:450,y:88};$('textAnim').value='none';$('scene').value='aurora';$('bg1').value='#17183b';$('bg2').value='#542b70';window.bgTouched=false;characters=[{palette:{...palettes[0]},x:450,y:0,type:'male',scale:1}];selectedCharacter=0;refreshCharacterList();$('graphics').value='sparkles';$('bgEffect').value='glow';setStatus('Scene reset to the MotionLab starting design.')};
+selectText(selectedText);
+
+/* ─── Centre alignment ─── */
+/* visual middle of each item, relative to its stored x/y */
+const OBJECT_CENTRES={chair:[0,-5],table:[0,12],car:[0,-6.5],dog:[4.5,5.5],cat:[3,4.5],tree:[0,2.5]};
+function objCentreOffset(o){const[x,y]=OBJECT_CENTRES[o.type]||[0,0],s=o.scale||1;return{x:x*s,y:y*s};}
+function charCentreOffset(ch){const s=getCharScale(ch);return{x:180*s,y:8+260*s};}
+/* pull a centre point onto the page's centre lines when it is within 8 screen px */
+function snapToCentre(x,y){
+  const reach=8*screenUnit(),mx=canvas.width/2,my=canvas.height/2;
+  const snapX=Math.abs(x-mx)<=reach,snapY=Math.abs(y-my)<=reach;
+  dragGuide={x:snapX?mx:x,y:snapY?my:y,snapX,snapY};
+  setStatus(snapX&&snapY?'◎ Centered on the page.':snapX?'Centered horizontally.':snapY?'Centered vertically.':'Dragging - move near the center lines to snap.');
+  return dragGuide;
+}
+
+/* ─── Canvas interaction ─── */
+function canvasPoint(e){
+  const r=canvas.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*canvas.width/r.width, y:(e.clientY-r.top)*canvas.height/r.height};
+}
+
+/* object resize state */
+let resizingObject=-1,resizeStartDist=0,resizeStartScale=1;
+/* pinch state for characters */
+let pinchStartDist=0,pinchCharIdx=-1,pinchStartScale=1;
+/* active pointers map for multi-touch */
+const activePointers={};
+
+function objHitSize(o){
+  /* half-size of the drawn shape for hit testing */
+  if(o.type==='car')return{w:80,h:55};
+  if(o.type==='table')return{w:60,h:40};
+  if(o.type==='chair')return{w:40,h:60};
+  if(o.type==='tree')return{w:35,h:55};
+  if(o.type==='image')return{w:(o.imgW||80)*(o.scale||1)/2+10,h:(o.imgH||80)*(o.scale||1)/2+10};
+  return{w:50,h:50};
+}
+
+canvas.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  document.activeElement?.blur?.();
+  canvas.setPointerCapture(e.pointerId);
+  activePointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  const ptrs=Object.values(activePointers);
+
+  /* ── two-finger pinch: resize selected object ── */
+  if(ptrs.length===2 && selectedObject>=0){
+    const dx=ptrs[0].x-ptrs[1].x,dy=ptrs[0].y-ptrs[1].y;
+    resizeStartDist=Math.hypot(dx,dy);
+    resizeStartScale=objects[selectedObject].scale||1;
+    resizingObject=selectedObject;
+    return;
+  }
+
+  const p=canvasPoint(e);
+
+  /* ── resize handle corner (selected object) ── */
+  if(selectedObject>=0){
+    const o=objects[selectedObject];
+    const hs=objHitSize(o);
+    const hx=o.x+hs.w*( o.scale||1)*0.9;
+    const hy=o.y+hs.h*( o.scale||1)*0.9;
+    if(Math.abs(p.x-hx)<18&&Math.abs(p.y-hy)<18){
+      resizingObject=selectedObject;
+      resizeStartDist=Math.hypot(p.x-o.x,p.y-o.y)||1;
+      resizeStartScale=o.scale||1;
+      return;
+    }
+  }
+
+  /* ── text drag (text is drawn on top, so it is picked first) ── */
+  for(let i=texts.length-1;i>=0;i--){
+    const item=texts[i];if(!item.text.trim())continue;
+    const b=textBoxSize(item);
+    if(Math.abs(p.x-item.x)<b.w/2+8&&Math.abs(p.y-item.y)<b.h/2+8){
+      dragText=i;textDragOffset={x:p.x-item.x,y:p.y-item.y};selectText(i);ensureLayerIds();selectedSceneLayer='text:'+item.layerId;refreshUnifiedLayers();
+      setStatus('Dragging text '+(i+1)+'.');return;
+    }
+  }
+
+  /* ── objects drag ── */
+  for(let i=objects.length-1;i>=0;i--){
+    const o=objects[i],s=o.scale||1;
+    const hs=objHitSize(o);
+    if(Math.abs(p.x-o.x)<hs.w*s+10&&Math.abs(p.y-o.y)<hs.h*s+10){
+      selectedObject=i;dragObject=i;objDragOffset={x:p.x-o.x,y:p.y-o.y};
+      ensureLayerIds();selectedSceneLayer='object:'+o.layerId;refreshObjectList();refreshUnifiedLayers();setStatus('Dragging '+o.type+' - pinch or drag corner ◢ to resize');return;
+    }
+  }
+
+  /* ── characters drag ── */
+  for(let i=characters.length-1;i>=0;i--){
+    const ch=characters[i];
+    const ageScale=ch.type==='baby'?.58:ch.type==='young'?.82:1;
+    const charScale=(+$('scale').value/100)*.92*(ch.scale||1)*ageScale;
+    /* Character is drawn with local origin at (ch.x, ch.y+8) and body centered around local x=180 */
+    const originX = ch.x;
+    const originY = (ch.y||0) + 8;
+    const bodyCx = originX + 180 * charScale;
+    /* Generous bounding box so any part of the character (head, body, arms, legs) is easy to grab */
+    const halfW = Math.max(90, 130 * charScale);
+    const topY  = originY + 10 * charScale;   // above head / hair
+    const botY  = originY + 540 * charScale;  // below feet
+    if(Math.abs(p.x - bodyCx) < halfW && p.y >= topY && p.y <= botY){
+      selectedCharacter=i;refreshCharacterList();ensureLayerIds();selectedSceneLayer='character:'+ch.layerId;refreshUnifiedLayers();
+      dragCharacter=i;dragOffset={x:p.x-ch.x,y:p.y-(ch.y||0)};
+      setStatus('Dragging character '+(i+1)+' - move anywhere on canvas');return;
+    }
+  }
+
+},{passive:false});
+
+canvas.addEventListener('pointermove',e=>{
+  e.preventDefault();
+  activePointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  const ptrs=Object.values(activePointers);
+
+  if(resizingObject>=0||ptrs.length>1)dragGuide=null;
+
+  /* two-finger pinch resize */
+  if(ptrs.length===2&&resizingObject>=0){
+    const dx=ptrs[0].x-ptrs[1].x,dy=ptrs[0].y-ptrs[1].y;
+    const dist=Math.hypot(dx,dy);
+    objects[resizingObject].scale=Math.max(0.2,Math.min(6,resizeStartScale*(dist/resizeStartDist)));
+    refreshObjectList();return;
+  }
+
+  const p=canvasPoint(e);
+
+  /* corner-handle resize */
+  if(resizingObject>=0&&ptrs.length<2){
+    const o=objects[resizingObject];
+    const dist=Math.hypot(p.x-o.x,p.y-o.y)||1;
+    o.scale=Math.max(0.2,Math.min(6,resizeStartScale*(dist/resizeStartDist)));
+    refreshObjectList();return;
+  }
+
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  if(ptrs.length>1)return;
+  if(dragText>=0){
+    const item=texts[dragText];
+    const c=snapToCentre(clamp(p.x-textDragOffset.x,0,canvas.width),clamp(p.y-textDragOffset.y,0,canvas.height));
+    item.x=c.x;item.y=c.y;dragMoved=true;
+  } else if(dragObject>=0){
+    /* free movement anywhere on canvas */
+    const o=objects[dragObject],off=objCentreOffset(o);
+    const c=snapToCentre(
+      clamp(p.x-objDragOffset.x,10,canvas.width-10)+off.x,
+      clamp(p.y-objDragOffset.y,10,canvas.height-10)+off.y);
+    o.x=c.x-off.x;o.y=c.y-off.y;dragMoved=true;
+  } else if(dragCharacter>=0){
+    /* fully free - no Y clamp - drag anywhere */
+    const ch=characters[dragCharacter],off=charCentreOffset(ch);
+    const c=snapToCentre(clamp(p.x-dragOffset.x+off.x,10,canvas.width-10),p.y-dragOffset.y+off.y);
+    ch.x=c.x-off.x;ch.y=c.y-off.y;dragMoved=true;
+  }
+},{passive:false});
+
+function stopDrag(e){
+  delete activePointers[e.pointerId];
+  const ptrs=Object.values(activePointers);
+  if(ptrs.length===0){
+    dragText=-1;dragCharacter=-1;dragObject=-1;resizingObject=-1;
+    dragGuide=null;
+    if(dragMoved){dragMoved=false;markDirty();}
+    if(typeof syncObjControls==='function')syncObjControls();
+  }
+}
+canvas.addEventListener('pointerup',stopDrag);
+canvas.addEventListener('pointercancel',stopDrag);
+
+/* ─── UI controls ─── */
+$('movement').addEventListener('change',()=>{mode=$('movement').value;setStatus('Movement: '+mode)});
+$('speed').addEventListener('input',()=>{$('speedValue').textContent=(+$('speed').value).toFixed(1)+'×';speed=+$('speed').value});
+$('scale').addEventListener('input',()=>$('scaleValue').textContent=$('scale').value+'%');
+$('duration').addEventListener('input',()=>{duration=+$('duration').value;$('durationValue').textContent=duration+' s';$('scrub').max=duration});
+$('textSize').addEventListener('input',()=>$('textSizeValue').textContent=$('textSize').value+' px');
+$('textOpacity').addEventListener('input',()=>$('textOpacityValue').textContent=$('textOpacity').value+'%');
+$('textSpeed').addEventListener('input',()=>$('textSpeedValue').textContent=(+$('textSpeed').value).toFixed(1)+'×');
+$('scene').addEventListener('change',()=>{window.bgTouched=false;setStatus('Scene updated.');});
+['bg1','bg2','bgAccent','floorColor'].forEach(id=>$(id).addEventListener('input',()=>{window.bgTouched=true;}));
+document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>{
+  const p=b.dataset.bg.split('|');
+  $('bg1').value=p[0];$('bg1Hex').value=p[0].toUpperCase();
+  $('bg2').value=p[1];$('bg2Hex').value=p[1].toUpperCase();
+  if(p[2]){$('bgAccent').value=p[2];$('bgAccentHex').value=p[2].toUpperCase();}
+  if(p[3]){$('floorColor').value=p[3];$('floorColorHex').value=p[3].toUpperCase();}
+  window.bgTouched=true;setStatus('Color palette applied.');
+}));
+$('bgUpload').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const nameEl=$('bgImageName');
+  if(nameEl){nameEl.textContent=f.name;nameEl.classList.add('has-file');}
+  const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{bgImage=im;URL.revokeObjectURL(u);$('bgImageRemove').hidden=false;setStatus('Background image loaded.');};
+  im.src=u;
+});
+function clearBgImage(){
+  bgImage=null;$('bgUpload').value='';$('bgImageRemove').hidden=true;
+  $('bgImageName').textContent='No file chosen';$('bgImageName').classList.remove('has-file');
+}
+$('bgImageRemove').onclick=()=>{clearBgImage();setStatus('Background image removed.');};
+['hairStyle','bodyStyle','accessory','graphics','bgEffect','floorStyle','textBacking','fontStyle','textAnim','overlayText'].forEach(id=>{
+  const el=$(id);if(el)el.addEventListener('input',()=>setStatus('Preview updated.'));
+});
+
+
+/* ─── Frame-by-frame storyboard ─── */
+const STORY_FRAME_MIN=0.5, STORY_FRAME_MAX=10, STORY_TOTAL_MAX=60;
+function clampStoryDuration(value, max=STORY_FRAME_MAX){
+  const n=Number(value);
+  return Math.max(STORY_FRAME_MIN,Math.min(max,Number.isFinite(n)?n:3));
+}
+function storyTotalDuration(){
+  return storyboardFrames.reduce((sum,f)=>sum+(+f.duration||3),0);
+}
+function remainingStoryDuration(exceptIndex=-1){
+  return STORY_TOTAL_MAX-storyboardFrames.reduce((sum,f,i)=>sum+(i===exceptIndex?0:(+f.duration||3)),0);
+}
+function normaliseStoryboard(frames){
+  let remaining=STORY_TOTAL_MAX;
+  return (Array.isArray(frames)?frames:[]).reduce((out,f)=>{
+    if(remaining<STORY_FRAME_MIN)return out;
+    const requested=clampStoryDuration(f.duration,STORY_FRAME_MAX);
+    const accepted=Math.min(requested,remaining);
+    if(accepted<STORY_FRAME_MIN)return out;
+    out.push({...f,duration:accepted});
+    remaining-=accepted;
+    return out;
+  },[]);
+}
+function cloneFrameState(){
+  const state=collectState(false);
+  state.characters=characters.map(c=>({...c,palette:{...c.palette}}));
+  state.objects=objects.map(o=>({...o}));
+  state.texts=texts.map(t=>({...t}));
+  state.poseOverride={...poseOverride};
+  return state;
+}
+function renderStoryFrames(){
+  const strip=$('storyFrameStrip');
+  if(!storyboardFrames.length){
+    strip.innerHTML='<div class="storyboard-empty">No frames yet. Build a scene, then click “Add frame”. Change the characters, poses, text or background and add another frame.</div>';
+  }else{
+    strip.innerHTML=storyboardFrames.map((f,i)=>`<button type="button" class="story-frame ${i===activeStoryFrame?'active':''}" data-story-frame="${i}"><b>FRAME ${String(i+1).padStart(2,'0')}</b><small>${(+f.duration||3).toFixed(1)} sec</small></button>`).join('');
+    strip.querySelectorAll('[data-story-frame]').forEach(btn=>btn.addEventListener('click',()=>selectStoryFrame(+btn.dataset.storyFrame)));
+  }
+  $('storyTotal').textContent=`${storyboardFrames.length} frames · ${storyTotalDuration().toFixed(1)} / 60 s`;
+  const add=$('addStoryFrame');
+  if(add){add.disabled=remainingStoryDuration()<STORY_FRAME_MIN;add.title=add.disabled?'Storyboard has reached the 60-second limit':'Add a storyboard frame';}
+}
+function selectStoryFrame(index){
+  if(index<0||index>=storyboardFrames.length)return;
+  playing=false;$('play').textContent='▶ Play';
+  let offset=0;for(let i=0;i<index;i++)offset+=(+storyboardFrames[i].duration||3);
+  pausedAt=offset;start=performance.now()-pausedAt*1000/speed;
+  activeStoryFrame=-1;
+  applyState(storyboardFrames[index].state);
+  activeStoryFrame=index;
+  $('storyFrameDuration').value=storyboardFrames[index].duration||3;
+  renderStoryFrames();
+  setStatus(`Frame ${index+1} selected. Edit the scene, then click Update or Add frame.`);
+}
+function addStoryFrame(){
+  const room=remainingStoryDuration();
+  if(room<STORY_FRAME_MIN){setStatus('The storyboard has reached its 60-second maximum. Shorten or delete a frame to add another.');return;}
+  const frameDuration=clampStoryDuration($('storyFrameDuration').value,Math.min(STORY_FRAME_MAX,room));
+  const frame={name:`Frame ${storyboardFrames.length+1}`,duration:frameDuration,state:cloneFrameState()};
+  const insertAt=activeStoryFrame>=0?activeStoryFrame+1:storyboardFrames.length;
+  storyboardFrames.splice(insertAt,0,frame);
+  activeStoryFrame=-1;
+  renderStoryFrames();selectStoryFrame(insertAt);markDirty();
+  setStatus(`Frame ${insertAt+1} added (${frameDuration.toFixed(1)} s).`);
+}
+$('addStoryFrame').onclick=addStoryFrame;
+$('updateStoryFrame').onclick=()=>{
+  if(activeStoryFrame<0||!storyboardFrames[activeStoryFrame]){setStatus('Select a frame first, or add your first frame.');return;}
+  const room=remainingStoryDuration(activeStoryFrame);
+  const maxAllowed=Math.min(STORY_FRAME_MAX,room);
+  if(maxAllowed<STORY_FRAME_MIN){setStatus('No duration remains. Shorten or delete another frame first.');return;}
+  const frame=storyboardFrames[activeStoryFrame];
+  frame.duration=clampStoryDuration($('storyFrameDuration').value,maxAllowed);
+  frame.state=cloneFrameState();
+  $('storyFrameDuration').value=frame.duration;
+  renderStoryFrames();markDirty();setStatus(`Frame ${activeStoryFrame+1} updated.`);
+};
+$('duplicateStoryFrame').onclick=()=>{
+  if(activeStoryFrame<0||!storyboardFrames[activeStoryFrame]){setStatus('Select a frame to duplicate.');return;}
+  const f=storyboardFrames[activeStoryFrame],room=remainingStoryDuration();
+  if(room<STORY_FRAME_MIN){setStatus('The storyboard has reached its 60-second maximum. Shorten or delete a frame before duplicating.');return;}
+  const copy={name:`Frame ${storyboardFrames.length+1}`,duration:Math.min(f.duration,room),state:{...f.state,
+    characters:f.state.characters.map(c=>({...c,palette:{...c.palette}})),
+    objects:f.state.objects.map(o=>({...o})),texts:f.state.texts.map(t=>({...t})),
+    poseOverride:{...f.state.poseOverride}}};
+  storyboardFrames.splice(activeStoryFrame+1,0,copy);
+  const next=activeStoryFrame+1;activeStoryFrame=-1;renderStoryFrames();selectStoryFrame(next);markDirty();
+  setStatus('Frame duplicated.');
+};
+$('deleteStoryFrame').onclick=()=>{
+  if(activeStoryFrame<0||!storyboardFrames[activeStoryFrame]){setStatus('Select a frame to delete.');return;}
+  const removed=activeStoryFrame;storyboardFrames.splice(removed,1);activeStoryFrame=-1;
+  renderStoryFrames();
+  if(storyboardFrames.length)selectStoryFrame(Math.min(removed,storyboardFrames.length-1));
+  else{pausedAt=0;playing=false;$('play').textContent='▶ Play';}
+  markDirty();setStatus('Frame deleted.');
+};
+$('storyFrameDuration').addEventListener('change',()=>{
+  if(activeStoryFrame<0||!storyboardFrames[activeStoryFrame])return;
+  const room=remainingStoryDuration(activeStoryFrame);
+  const maxAllowed=Math.min(STORY_FRAME_MAX,room);
+  const frame=storyboardFrames[activeStoryFrame];
+  frame.duration=clampStoryDuration($('storyFrameDuration').value,maxAllowed);
+  $('storyFrameDuration').value=frame.duration;
+  renderStoryFrames();markDirty();
+});
+renderStoryFrames();
+
+/* ─── Playback ─── */
+$('play').onclick=()=>{
+  if(playing){pausedAt=(performance.now()-start)/1000*speed;playing=false;$('play').textContent='▶ Play';}
+  else{start=performance.now()-pausedAt*1000/speed;playing=true;$('play').textContent='Ⅱ Pause';}
+};
+$('restart').onclick=()=>{pausedAt=0;activeStoryFrame=-1;start=performance.now();playing=true;$('play').textContent='Ⅱ Pause';setStatus('Restarted.')};
+$('scrub').addEventListener('input',()=>{pausedAt=+$('scrub').value;playing=false;$('play').textContent='▶ Play';start=performance.now()-pausedAt*1000/speed;});
+
+/* ─── Reset ─── */
+$('reset').onclick=()=>{
+  mode='idle';$('movement').value='idle';texts=[{...TEXT_DEFAULTS,x:canvas.width/2,y:Math.round(canvas.height*.157)}];selectText(0);
+  $('scene').value='aurora';$('bg1').value='#17183b';$('bg1Hex').value='#17183B';$('bg2').value='#542b70';$('bg2Hex').value='#542B70';
+  $('bgAccent').value='#8b60ff';$('bgAccentHex').value='#8B60FF';$('floorColor').value='#1a1035';$('floorColorHex').value='#1A1035';
+  window.bgTouched=false;clearBgImage();
+  const bgName=$('bgImageName');if(bgName){bgName.textContent='No file chosen';bgName.classList.remove('has-file');}
+  const objName=$('objImageName');if(objName){objName.textContent='No file chosen';objName.classList.remove('has-file');}
+  $('bgUpload').value='';$('objImageUpload').value='';
+  characters=[{palette:{...palettes[0]},x:canvas.width/2,y:0,type:'male',scale:1}];
+  selectedCharacter=0;refreshCharacterList();
+  objects=[];selectedObject=-1;refreshObjectList();
+  $('graphics').value='sparkles';$('bgEffect').value='glow';$('floorStyle').value='reflect';
+  Object.keys(poseOverride).forEach(k=>poseOverride[k]=0);
+  savedPose=null;
+  ensureLayerIds();refreshUnifiedLayers();markDirty();
+  setStatus('Scene reset to defaults.');
+};
+
+/* ─── Export ─── */
 $('export').onclick=()=>{
-  const exportButton=$('export');
-  if(!canvas.captureStream || !window.MediaRecorder){
-    setStatus('Video export is not supported in this browser. Please try a current desktop Chrome or Edge.');
-    return;
-  }
-  if(recorder && recorder.state==='recording'){
-    setStatus('An export is already in progress. Please wait for it to finish.');
-    return;
-  }
-  const [outW,outH]=$('resolution').value.split('x').map(Number);
-  const fps=+$('frameRate').value;
-  const requested=$('exportFormat').value;
-  const candidates=requested==='webm'
-    ? ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm']
-    : requested==='mp4'
-      ? ['video/mp4;codecs=h264','video/mp4']
-      : ['video/mp4;codecs=h264','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
-  const mime=candidates.find(type=>MediaRecorder.isTypeSupported(type));
-  if(!mime){
-    setStatus('This browser cannot record the selected format. Choose Best available or WebM.');
-    return;
-  }
+  const btn=$('export');
+  if(!canvas.captureStream||!window.MediaRecorder){setStatus('Video export not supported. Please use Chrome or Edge.');return;}
+  if(recorder&&recorder.state==='recording'){setStatus('Export already in progress.');return;}
+  const[outW,outH]=$('resolution').value.split('x').map(Number);
+  duration=storyboardFrames.length?storyTotalDuration():duration;
+  if(!Number.isFinite(duration)||duration<=0||duration>STORY_TOTAL_MAX){setStatus('Export is limited to 60 seconds. Shorten the storyboard or scene before exporting.');return;}
+  const fps=+$('frameRate').value,req=$('exportFormat').value;
+  const cands=req==='webm'?['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm']:req==='mp4'?['video/mp4;codecs=h264','video/mp4']:['video/mp4;codecs=h264','video/mp4','video/webm;codecs=vp9','video/webm'];
+  const mime=cands.find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mime){setStatus('Browser cannot encode this format. Try WebM.');return;}
   try{
-    exportCanvas=document.createElement('canvas');
-    exportCanvas.width=outW; exportCanvas.height=outH;
+    exportCanvas=document.createElement('canvas');exportCanvas.width=outW;exportCanvas.height=outH;
     exportCtx=exportCanvas.getContext('2d',{alpha:false});
-    if(!exportCtx) throw new Error('Could not create the export canvas.');
-    exportCtx.fillStyle='#101116'; exportCtx.fillRect(0,0,outW,outH);
+    exportCtx.fillStyle='#0d0f18';exportCtx.fillRect(0,0,outW,outH);
     exportCtx.drawImage(canvas,0,0,outW,outH);
-    const stream=exportCanvas.captureStream(fps);
-    chunks=[];
-    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.min(35000000,Math.max(2500000,Math.round(outW*outH*fps*0.12)))});
-    recorder.ondataavailable=e=>{if(e.data && e.data.size)chunks.push(e.data)};
-    recorder.onerror=e=>{
-      stream.getTracks().forEach(track=>track.stop());
-      exportCanvas=null;exportCtx=null;
-      exportButton.disabled=false;exportButton.textContent='↓ Export video';
-      setStatus('Recording error: '+(e.error?.message || 'The browser could not finish the video.'));
-    };
+    const stream=exportCanvas.captureStream(fps);chunks=[];
+    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.min(35000000,Math.max(2500000,Math.round(outW*outH*fps*.12)))});
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     recorder.onstop=()=>{
-      stream.getTracks().forEach(track=>track.stop());
-      exportCanvas=null;exportCtx=null;
-      exportButton.disabled=false;exportButton.textContent='↓ Export video';
-      if(!chunks.length){setStatus('The browser produced an empty recording. Try WebM or a lower resolution.');return;}
+      stream.getTracks().forEach(t=>t.stop());exportCanvas=null;exportCtx=null;
+      btn.disabled=false;btn.textContent='↓ Export video';
+      if(!chunks.length){setStatus('Empty recording. Try WebM or lower resolution.');return;}
       const ext=mime.includes('mp4')?'mp4':'webm';
       const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),link=$('downloadVideo');
       if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);
-      link.href=url;link.dataset.url=url;
-      link.download='motionlab-scene-'+outW+'x'+outH+'.'+ext;
-      link.textContent='↓ Download '+ext.toUpperCase()+' video ('+outW+' × '+outH+')';
+      link.href=url;link.dataset.url=url;link.download='motionlab-'+outW+'x'+outH+'.'+ext;
+      link.textContent='↓ Download '+ext.toUpperCase()+' ('+outW+' × '+outH+')';
       link.hidden=false;link.style.display='inline-block';
-      setStatus('Export complete: '+outW+' × '+outH+' at '+fps+' FPS. Click the download link to save your video.');
+      setStatus('Export done! Click the download link to save your video.');
     };
-    pausedAt=0;start=performance.now();playing=true;$('play').textContent='Ⅱ Pause';
-    exportButton.disabled=true;exportButton.textContent='Recording…';
-    $('downloadVideo').hidden=true;$('downloadVideo').style.display='none';
-    recorder.start(1000);
-    setStatus('Recording '+outW+' × '+outH+' at '+fps+' FPS for '+duration+' seconds…');
-    window.setTimeout(()=>{if(recorder && recorder.state==='recording')recorder.stop();},Math.max(1000,duration*1000));
-  }catch(err){
-    exportCanvas=null;exportCtx=null;
-    exportButton.disabled=false;exportButton.textContent='↓ Export video';
-    setStatus('Export failed: '+(err?.message || String(err)));
-  }
+    recorder.onerror=e=>{stream.getTracks().forEach(t=>t.stop());exportCanvas=null;exportCtx=null;btn.disabled=false;btn.textContent='↓ Export video';setStatus('Recording error: '+(e.error?.message||'Unknown'));};
+    pausedAt=0;activeStoryFrame=-1;start=performance.now();playing=true;$('play').textContent='Ⅱ Pause';
+    btn.disabled=true;btn.textContent='⏺ Recording…';$('downloadVideo').hidden=true;
+    recorder.start(1000);setStatus('Recording '+outW+'×'+outH+' at '+fps+' FPS for '+duration+' s…');
+    window.setTimeout(()=>{if(recorder&&recorder.state==='recording')recorder.stop();},Math.max(1000,duration*1000));
+  }catch(err){exportCanvas=null;exportCtx=null;btn.disabled=false;btn.textContent='↓ Export video';setStatus('Export failed: '+(err?.message||String(err)));}
 };
-</script></body></html>
+
+/* ════════════════════════════════════════════
+   LOCAL STORAGE  -  Autosave + Snapshots
+   ════════════════════════════════════════════ */
+const LS_AUTO  = 'motionlab_autosave';
+const LS_SNAPS = 'motionlab_snapshots';
+let _dirty     = false;
+let _saveTimer = null;
+
+/* ── Collect full scene state ── */
+function collectState(includeStoryboard=true){
+  ensureLayerIds();
+  return {
+    projectName : $('projectName').value,
+    characters  : JSON.parse(JSON.stringify(characters)),
+    objects     : objects.map(o=>({...o})),
+    selectedCharacter,
+    poseOverride: {...poseOverride},
+    mode,
+    movement    : $('movement').value,
+    speed       : $('speed').value,
+    duration    : $('duration').value,
+    scene       : $('scene').value,
+    bg1         : $('bg1').value,
+    bg2         : $('bg2').value,
+    bgAccent    : $('bgAccent').value,
+    floorColor  : $('floorColor').value,
+    bgTouched   : !!window.bgTouched,
+    graphics    : $('graphics').value,
+    bgEffect    : $('bgEffect').value,
+    floorStyle  : $('floorStyle').value,
+    texts       : texts.map(t=>({...t})),
+    selectedText,
+    sceneLayerOrder : [...sceneLayerOrder],
+    selectedSceneLayer,
+    hairStyle   : $('hairStyle').value,
+    bodyStyle   : $('bodyStyle').value,
+    accessory   : $('accessory').value,
+    scale       : $('scale').value,
+    characterType:$('characterType').value,
+    storyboardFrames:includeStoryboard?storyboardFrames.map(f=>({name:f.name,duration:f.duration,state:f.state})):undefined,
+  };
+}
+
+/* ── Apply state to all controls ── */
+function applyState(s){
+  if(!s) return;
+  if(Array.isArray(s.storyboardFrames)){storyboardFrames=normaliseStoryboard(s.storyboardFrames);activeStoryFrame=-1;if(typeof renderStoryFrames==='function')renderStoryFrames();}
+  if(s.projectName) $('projectName').value = s.projectName;
+  if(Array.isArray(s.characters)){ characters = s.characters.map(c=>({...c,palette:{...c.palette}})); selectedCharacter = Math.max(0,Math.min(characters.length-1,s.selectedCharacter||0)); }
+  if(s.objects){ objects = s.objects.filter(o=>o.type!=='image'||o.img instanceof HTMLImageElement).map(o=>({...o})); selectedObject = -1; refreshObjectList(); }
+  if(Array.isArray(s.sceneLayerOrder))sceneLayerOrder=[...s.sceneLayerOrder];
+  if(s.selectedSceneLayer)selectedSceneLayer=s.selectedSceneLayer;
+  if(s.poseOverride) Object.assign(poseOverride, s.poseOverride);
+  if(s.mode)      { mode=s.mode; $('movement').value=s.movement||s.mode; }
+  if(s.speed)     { $('speed').value=s.speed; speed=+s.speed; $('speedValue').textContent=(+s.speed).toFixed(1)+'x'; }
+  if(s.duration)  { $('duration').value=s.duration; duration=+s.duration; $('durationValue').textContent=s.duration+' s'; $('scrub').max=s.duration; }
+  if(s.scene)       $('scene').value=s.scene;
+  if(s.bg1)       { $('bg1').value=s.bg1;       $('bg1Hex').value=s.bg1.toUpperCase(); }
+  if(s.bg2)       { $('bg2').value=s.bg2;       $('bg2Hex').value=s.bg2.toUpperCase(); }
+  if(s.bgAccent)  { $('bgAccent').value=s.bgAccent; $('bgAccentHex').value=s.bgAccent.toUpperCase(); }
+  if(s.floorColor){ $('floorColor').value=s.floorColor; $('floorColorHex').value=s.floorColor.toUpperCase(); }
+  window.bgTouched=!!s.bgTouched;
+  if(s.graphics)    $('graphics').value=s.graphics;
+  if(s.bgEffect)    $('bgEffect').value=s.bgEffect;
+  if(s.floorStyle)  $('floorStyle').value=s.floorStyle;
+  if(Array.isArray(s.texts)){
+    texts=s.texts.map(t=>({...TEXT_DEFAULTS,...t}));
+  } else if(s.overlayText!==undefined){
+    /* saves made before multiple text layers held a single text */
+    const old={...TEXT_DEFAULTS,...(s.textPos||{})};
+    Object.entries(TEXT_FIELDS).forEach(([key,id])=>{if(s[id]!==undefined)old[key]=String(s[id]);});
+    texts=[old];
+  }
+  selectText(texts.length?Math.max(0,Math.min(texts.length-1,s.selectedText||0)):-1);
+  ensureLayerIds();refreshUnifiedLayers();
+  if(s.hairStyle)   $('hairStyle').value=s.hairStyle;
+  if(s.bodyStyle)   $('bodyStyle').value=s.bodyStyle;
+  if(s.accessory)   $('accessory').value=s.accessory;
+  if(s.scale)     { $('scale').value=s.scale; $('scaleValue').textContent=s.scale+'%'; }
+  if(s.characterType) $('characterType').value=s.characterType;
+  /* sync limb sliders */
+  const toDeg=r=>Math.round(r*180/Math.PI);
+  [['armLControl','armL','armLVal'],['armRControl','armR','armRVal'],
+   ['legLControl','legL','legLVal'],['legRControl','legR','legRVal'],
+   ['headTiltControl','headTilt','headTiltVal'],['torsoLeanControl','torsoLean','torsoLeanVal'],
+   ['elbowLControl','elbowL','elbowLVal'],['elbowRControl','elbowR','elbowRVal'],
+   ['kneeLControl','kneeL','kneeLVal'],['kneeRControl','kneeR','kneeRVal']
+  ].forEach(([slId,prop,valId])=>{
+    $(slId).value=toDeg(poseOverride[prop]||0);
+    $(valId).textContent=toDeg(poseOverride[prop]||0)+'°';
+  });
+  refreshCharacterList();
+  ensureLayerIds();refreshUnifiedLayers();
+}
+
+/* ── Mark dirty ── */
+function markDirty(){
+  _dirty=true;
+  $('autosaveDot').className='autosave-dot dirty';
+  $('autosaveDot').textContent='Unsaved changes';
+  clearTimeout(_saveTimer);
+  _saveTimer=setTimeout(doAutosave,1800);
+}
+
+/* ── Autosave ── */
+function doAutosave(){
+  try{
+    localStorage.setItem(LS_AUTO,JSON.stringify(collectState()));
+    _dirty=false;
+    $('autosaveDot').className='autosave-dot';
+    const now=new Date(),hm=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+    $('autosaveDot').textContent='Auto-saved '+hm;
+  }catch(e){ $('autosaveDot').textContent='Save failed (storage full?)'; }
+}
+
+/* ── Load autosave on startup ── */
+(function loadAutosave(){
+  try{
+    const raw=localStorage.getItem(LS_AUTO);
+    if(!raw)return;
+    applyState(JSON.parse(raw));
+    setStatus('Project restored from last session. Use "New project" to start fresh.');
+    $('autosaveDot').textContent='Restored';
+  }catch(e){}
+})();
+
+/* ── Hook every control to markDirty ── */
+['skin','hair','outfit','trousers','trim','characterType','hairStyle','bodyStyle','accessory','scale',
+ 'scene','bg1','bg2','bgAccent','floorColor','graphics','bgEffect','floorStyle',
+ 'overlayText','fontStyle','textAnim','textColor','textBgColor','textSize','textOpacity','textBacking','textSpeed',
+ 'movement','speed','duration','projectName',
+ 'armLControl','armRControl','legLControl','legRControl',
+ 'headTiltControl','torsoLeanControl','elbowLControl','elbowRControl','kneeLControl','kneeRControl'
+].forEach(id=>{ const el=$(id); if(el) el.addEventListener('input',markDirty); });
+$('addCharacter').addEventListener('click',markDirty);
+$('removeCharacter').addEventListener('click',markDirty);
+/* also autosave when dragging stops */
+canvas.addEventListener('pointerup',()=>{ if(_dirty) clearTimeout(_saveTimer),_saveTimer=setTimeout(doAutosave,2000); });
+
+/* ════════════════════════════════════════
+   CANVAS ORIENTATION SWITCHER
+   ════════════════════════════════════════ */
+
+let currentOrientation = 'landscape';
+
+function setOrientation(ori){
+  currentOrientation = ori;
+  const stage = document.querySelector('.stage');
+  const lBtn = $('oriLandscape'), pBtn = $('oriPortrait');
+  const hint = $('oriHint');
+  const res  = $('resolution');
+  const oldHeight = canvas.height;
+
+  if(ori === 'portrait'){
+    stage.classList.add('portrait');
+    // set canvas internal dimensions to portrait
+    canvas.width  = 560;
+    canvas.height = 900;
+    // update active button styles
+    lBtn.classList.remove('active');
+    pBtn.classList.add('active');
+    // switch resolution dropdown to portrait options
+    res.value = '720x1280';
+    hint.innerHTML = '📱 <strong>Portrait 720×1280</strong> - optimised for mobile, Reels & TikTok. Resolution dropdown shows portrait sizes.';
+  } else {
+    stage.classList.remove('portrait');
+    canvas.width  = 900;
+    canvas.height = 560;
+    lBtn.classList.add('active');
+    pBtn.classList.remove('active');
+    res.value = '1280x720';
+    hint.innerHTML = '🖥️ <strong>Landscape 1280×720</strong> - standard PC/YouTube format.';
+  }
+
+  // Reset character and text positions to fit new canvas
+  const cx = canvas.width / 2;
+  characters.forEach(c => { c.x = cx; });
+  texts.forEach(t => { t.x = canvas.width / 2; t.y = Math.round(t.y / oldHeight * canvas.height); });
+  markDirty();
+  setStatus('Canvas switched to ' + (ori === 'portrait' ? 'Portrait (720×1280)' : 'Landscape (1280×720)') + '.');
+}
+
+/* ════════════════════════════════════════
+   MODERN MODAL + TOAST SYSTEM
+   ════════════════════════════════════════ */
+
+/* ── Toast helper ── */
+function showToast(icon, text, duration=3200){
+  const tc=$('toastContainer');
+  const t=document.createElement('div');
+  t.className='toast';
+  t.innerHTML=`<span class="toast-icon">${icon}</span><span class="toast-text">${text}</span><div class="toast-bar"></div>`;
+  tc.appendChild(t);
+  setTimeout(()=>{
+    t.classList.add('leaving');
+    setTimeout(()=>t.remove(),250);
+  }, duration);
+}
+
+/* ── Modal open/close helpers ── */
+function openModal(id){
+  const bd=$(id);bd.classList.remove('hidden');
+  const m=bd.querySelector('.modal');
+  if(m){m.classList.remove('closing');}
+  document.addEventListener('keydown',_escHandler);
+}
+function closeModal(id){
+  const bd=$(id);
+  const m=bd.querySelector('.modal');
+  if(m){
+    m.classList.add('closing');
+    setTimeout(()=>{ bd.classList.add('hidden'); m.classList.remove('closing'); },180);
+  } else { bd.classList.add('hidden'); }
+  document.removeEventListener('keydown',_escHandler);
+}
+function _escHandler(e){ if(e.key==='Escape'){ ['snapModal','saveSnapModal','newProjectModal'].forEach(closeModal); } }
+
+/* backdrop click closes */
+['snapModal','saveSnapModal','newProjectModal'].forEach(id=>{
+  $(id).addEventListener('click',e=>{ if(e.target===$(id)) closeModal(id); });
+});
+
+/* ════ SNAPSHOTS ════ */
+function getSnaps(){ try{ return JSON.parse(localStorage.getItem(LS_SNAPS)||'[]'); }catch(e){ return []; } }
+function saveSnaps(arr){ try{ localStorage.setItem(LS_SNAPS,JSON.stringify(arr)); }catch(e){ showToast('⚠️','Storage full - could not save.'); } }
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderSnapList(){
+  const snaps=getSnaps(), list=$('snapList');
+  if(!snaps.length){
+    list.innerHTML=`<div class="snap-empty"><div class="snap-empty-icon">🗂️</div><p>No snapshots yet.<br>Click <strong style="color:#a090ff">Save snapshot</strong> to store a checkpoint.</p></div>`;
+    return;
+  }
+  list.innerHTML=snaps.map((s,i)=>`
+    <div class="snap-item">
+      <span class="snap-item-icon">📄</span>
+      <div class="snap-item-info">
+        <span class="snap-name">${escHtml(s.name)}</span>
+        <span class="snap-time">${s.time||''}</span>
+      </div>
+      <div class="snap-item-actions">
+        <button class="btn sm primary" onclick="window._loadSnap(${i})">↩ Load</button>
+        <button class="btn sm" onclick="window._deleteSnap(${i})" style="border-color:#ff607055;color:#ff9080">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+window._loadSnap=function(i){
+  const snaps=getSnaps();if(!snaps[i])return;
+  applyState(snaps[i].state);
+  closeModal('snapModal');
+  showToast('✅','Snapshot <strong>"'+escHtml(snaps[i].name)+'"</strong> loaded.');
+  doAutosave();
+};
+window._deleteSnap=function(i){
+  const snaps=getSnaps();
+  const name=snaps[i]?.name||'Snapshot';
+  snaps.splice(i,1);saveSnaps(snaps);renderSnapList();
+  showToast('🗑️','"'+escHtml(name)+'" deleted.');
+};
+
+/* ── Save snapshot: open name modal instead of prompt() ── */
+$('btnSaveSnap').onclick=()=>{
+  const def=($('projectName').value.trim()||'Untitled')+' - snap';
+  $('saveSnapInput').value=def;
+  openModal('saveSnapModal');
+  setTimeout(()=>{ $('saveSnapInput').select(); },120);
+};
+
+function doSaveSnap(){
+  const raw=$('saveSnapInput').value.trim();
+  const def=($('projectName').value.trim()||'Untitled')+' - snap';
+  const name=raw||def;
+  const snaps=getSnaps(),now=new Date();
+  const time=now.toLocaleDateString()+' '+now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  snaps.push({name,time,state:collectState()});
+  saveSnaps(snaps);doAutosave();
+  closeModal('saveSnapModal');
+  showToast('💾','Snapshot <strong>"'+escHtml(name)+'"</strong> saved!');
+  setStatus('Snapshot "'+name+'" saved.');
+}
+$('saveSnapConfirm').onclick=doSaveSnap;
+$('saveSnapCancel').onclick=()=>closeModal('saveSnapModal');
+$('saveSnapClose').onclick=()=>closeModal('saveSnapModal');
+$('saveSnapInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); doSaveSnap(); } });
+
+/* ── Snapshots panel ── */
+$('btnLoadSnap').onclick=()=>{ renderSnapList(); openModal('snapModal'); };
+$('snapModalClose').onclick=()=>closeModal('snapModal');
+$('snapModalClosBtn').onclick=()=>closeModal('snapModal');
+
+/* ════ EXPORT / IMPORT PROJECT (JSON) ════ */
+const PROJECT_FORMAT='motionlab-project', PROJECT_VERSION=1;
+
+function imgToDataUrl(im){
+  const c=document.createElement('canvas');
+  c.width=im.naturalWidth||im.width; c.height=im.naturalHeight||im.height;
+  c.getContext('2d').drawImage(im,0,0);
+  return c.toDataURL('image/png');
+}
+function loadImgFromUrl(url){
+  return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error('bad image')); im.src=url; });
+}
+
+function exportProject(){
+  try{
+    const state=collectState();
+    /* uploaded images are not JSON-serialisable: embed them as data URLs */
+    const serialiseObjects=list=>(list||[]).map(o=>{
+      const c={...o}; delete c.img;
+      if(o.type==='image') c.imgData=o.img?imgToDataUrl(o.img):null;
+      return c;
+    });
+    state.objects=serialiseObjects(objects);
+    (state.storyboardFrames||[]).forEach(frame=>{
+      if(frame.state) frame.state.objects=serialiseObjects(frame.state.objects||[]);
+    });
+    const project={format:PROJECT_FORMAT,version:PROJECT_VERSION,exportedAt:new Date().toISOString(),state};
+    const blob=new Blob([JSON.stringify(project)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const slug=($('projectName').value||'project').replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,40)||'project';
+    const a=document.createElement('a');
+    a.href=url; a.download='motion-'+slug+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    showToast('⬇','Project exported as <strong>'+escHtml(a.download)+'</strong>.');
+    setStatus('Project exported as JSON.');
+  }catch(e){
+    showToast('⚠️','Export failed.');
+    setStatus('Export failed: '+(e&&e.message||e));
+  }
+}
+
+async function importProjectFile(file){
+  if(!file) return;
+  try{
+    const data=JSON.parse(await file.text());
+    const state=(data&&data.state&&typeof data.state==='object')?data.state:data;
+    const known=['characters','objects','texts','projectName','scene','movement'];
+    if(!state||typeof state!=='object'||Array.isArray(state)||!known.some(k=>k in state)) throw new Error('Not a project file');
+
+    /* rebuild embedded images before applying */
+    const rebuildObjects=async list=>{
+      const rebuilt=[];
+      for(const o of (list||[])){
+        if(o&&o.type==='image'){
+          if(!o.imgData) continue;
+          try{ const img=await loadImgFromUrl(o.imgData); const c={...o,img}; delete c.imgData; rebuilt.push(c); }catch(e){}
+        } else if(o) rebuilt.push(o);
+      }
+      return rebuilt;
+    };
+    if(Array.isArray(state.objects)) state.objects=await rebuildObjects(state.objects);
+    if(Array.isArray(state.storyboardFrames)){
+      for(const frame of state.storyboardFrames){
+        if(frame.state&&Array.isArray(frame.state.objects)) frame.state.objects=await rebuildObjects(frame.state.objects);
+      }
+    }
+
+    /* keep the current work safe as a snapshot before replacing it */
+    try{
+      const snaps=getSnaps(),now=new Date();
+      snaps.push({name:($('projectName').value.trim()||'Untitled')+' - before import',
+        time:now.toLocaleDateString()+' '+now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0'),
+        state:collectState()});
+      localStorage.setItem(LS_SNAPS,JSON.stringify(snaps));
+    }catch(e){}
+
+    applyState(state);
+    doAutosave();
+    showToast('⬆','Project <strong>"'+escHtml($('projectName').value||file.name)+'"</strong> imported. Your previous work is in Snapshots.');
+    setStatus('Project imported from '+file.name+'.');
+  }catch(e){
+    showToast('⚠️','That file is not a valid project file.');
+    setStatus('Import failed: please choose a .json file exported from this app.');
+  }
+}
+
+$('btnExportJson').onclick=exportProject;
+$('btnImportJson').onclick=()=>$('importJsonInput').click();
+$('importJsonInput').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];
+  e.target.value='';
+  importProjectFile(f);
+});
+
+/* ════ NEW PROJECT ════ */
+$('btnNewProject').onclick=()=>openModal('newProjectModal');
+$('newProjectCancel').onclick=()=>closeModal('newProjectModal');
+$('newProjectCloseX').onclick=()=>closeModal('newProjectModal');
+$('newProjectConfirm').onclick=()=>{
+  closeModal('newProjectModal');
+  setTimeout(()=>{
+    $('reset').click();
+    clearTimeout(_saveTimer);
+    $('projectName').value='My Scene';
+    localStorage.removeItem(LS_AUTO);
+    _dirty=false;
+    $('autosaveDot').className='autosave-dot';
+    $('autosaveDot').textContent='New project';
+    showToast('✨','New project started. Snapshots are still available.');
+    setStatus('New project started. Your snapshots are still available from the Snapshots menu.');
+  },200);
+};
+</script>
+</body>
+</html>

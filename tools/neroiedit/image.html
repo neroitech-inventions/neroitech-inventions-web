@@ -190,6 +190,47 @@
     }
     #userImage:active { cursor: grabbing; }
     #userImage.selected { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* Image animations */
+    #userImage.img-bounce { animation: imgBounce 1.8s ease infinite; }
+    #userImage.img-float { animation: imgFloat 3.5s ease-in-out infinite; }
+    #userImage.img-pulse { animation: imgPulse 2.2s ease-in-out infinite; }
+    #userImage.img-spin { animation: imgSpin 8s linear infinite; }
+    #userImage.img-shake { animation: imgShake 0.55s ease-in-out infinite; }
+    #userImage.img-swing { animation: imgSwing 2.5s ease-in-out infinite; }
+    #userImage.img-zoom { animation: imgZoom 3s ease-in-out infinite; }
+    #userImage.img-slide { animation: imgSlide 3s ease-in-out infinite; }
+    #userImage.img-heartbeat { animation: imgHeart 1.4s ease-in-out infinite; }
+    @keyframes imgBounce { 0%,100%{transform:translateY(0)} 30%{transform:translateY(-14px)} 50%{transform:translateY(0)} 70%{transform:translateY(-6px)} }
+    @keyframes imgFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes imgPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+    @keyframes imgSpin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    @keyframes imgShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+    @keyframes imgSwing { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+    @keyframes imgZoom { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+    @keyframes imgSlide { 0%,100%{transform:translateX(0)} 50%{transform:translateX(12px)} }
+    @keyframes imgHeart { 0%,100%{transform:scale(1)} 15%{transform:scale(1.1)} 30%{transform:scale(1)} 45%{transform:scale(1.06)} }
+    /* Image effects */
+    #userImage.img-glow { filter: drop-shadow(0 0 12px rgba(167,139,250,0.85)) drop-shadow(0 0 24px rgba(244,114,182,0.45)); }
+    #userImage.img-soft-glow { filter: drop-shadow(0 0 18px rgba(255,255,255,0.35)); }
+    #userImage.img-shadow { filter: drop-shadow(6px 10px 16px rgba(0,0,0,0.55)); }
+    #userImage.img-neon-ring { box-shadow: 0 0 0 3px #a78bfa, 0 0 18px #a78bfa, 0 0 36px rgba(167,139,250,0.5); border-radius: 6px; }
+    #userImage.img-blur-pulse { animation: imgBlurPulse 3s ease-in-out infinite; }
+    #userImage.img-hue { animation: imgHue 6s linear infinite; }
+    #userImage.img-grayscale { filter: grayscale(1); }
+    #userImage.img-sepia { filter: sepia(0.85); }
+    #userImage.img-invert { filter: invert(1); }
+    @keyframes imgBlurPulse { 0%,100%{filter:blur(0)} 50%{filter:blur(2.5px)} }
+    @keyframes imgHue { from{filter:hue-rotate(0deg)} to{filter:hue-rotate(360deg)} }
+    /* Combined anim + effect when both use animation property - prefer anim, keep filter via separate class */
+    #userImage.img-bounce.img-blur-pulse,
+    #userImage.img-float.img-blur-pulse,
+    #userImage.img-pulse.img-blur-pulse,
+    #userImage.img-spin.img-blur-pulse,
+    #userImage.img-shake.img-blur-pulse,
+    #userImage.img-swing.img-blur-pulse,
+    #userImage.img-zoom.img-blur-pulse,
+    #userImage.img-slide.img-blur-pulse,
+    #userImage.img-heartbeat.img-blur-pulse { animation: imgBounce 1.8s ease infinite; filter: none; }
 
     #wordArt {
       position: absolute;
@@ -412,12 +453,57 @@
     }
     #wordArt.free-pos.anim-flip { animation: flipFree 4s ease-in-out infinite; }
 
-    #designLayers { position:absolute; inset:0; z-index:12; pointer-events:none; }
+    #designLayers { position:absolute; inset:0; z-index:auto; pointer-events:none; }
     .design-item { position:absolute; pointer-events:auto; cursor:move; user-select:none; touch-action:none;
       display:grid; place-items:center; min-width:28px; min-height:28px; box-sizing:border-box; }
     .design-item.selected { outline:2px dashed var(--accent); outline-offset:3px; }
     .design-item .resize-knob { position:absolute; width:11px; height:11px; right:-6px; bottom:-6px;
       border-radius:50%; background:#fff; border:2px solid #8b5cf6; cursor:nwse-resize; }
+    .design-item.text-layer {
+      white-space:pre-wrap; text-align:center; line-height:1.15; font-weight:700;
+      padding:4px 6px; width:auto !important; height:auto !important; max-width:90%;
+    }
+    .design-item.anim-bounce { animation: diBounce 1.8s ease infinite; }
+    .design-item.anim-float { animation: diFloat 3.5s ease-in-out infinite; }
+    .design-item.anim-pulse { animation: diPulse 2.2s ease-in-out infinite; }
+    .design-item.anim-spin { animation: diSpin 8s linear infinite; }
+    .design-item.anim-shake { animation: diShake 0.55s ease-in-out infinite; }
+    .design-item.anim-swing { animation: diSwing 2.5s ease-in-out infinite; }
+    .design-item.anim-zoom { animation: diZoom 3s ease-in-out infinite; }
+    .design-item.anim-slide { animation: diSlide 3s ease-in-out infinite; }
+    .design-item.anim-glow { animation: diGlow 2.5s ease-in-out infinite; }
+    .design-item.anim-heartbeat { animation: diHeart 1.4s ease-in-out infinite; }
+    @keyframes diBounce { 0%,100%{transform:translateY(0)} 30%{transform:translateY(-14px)} 50%{transform:translateY(0)} 70%{transform:translateY(-6px)} }
+    @keyframes diFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes diPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+    @keyframes diSpin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    @keyframes diShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+    @keyframes diSwing { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+    @keyframes diZoom { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+    @keyframes diSlide { 0%,100%{transform:translateX(0)} 50%{transform:translateX(10px)} }
+    @keyframes diGlow { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.35)} }
+    @keyframes diHeart { 0%,100%{transform:scale(1)} 15%{transform:scale(1.12)} 30%{transform:scale(1)} 45%{transform:scale(1.08)} }
+    .design-item.style-neon { text-shadow: 0 0 7px #fff, 0 0 14px #a78bfa, 0 0 28px #a78bfa; }
+    .design-item.style-outline { color: transparent !important; -webkit-text-stroke: 2px #a78bfa; }
+    .design-item.style-soft { text-shadow: 0 0 22px rgba(244,114,182,0.7); }
+    .design-item.style-white { color: #fff !important; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+    .design-item.style-black { color: #111 !important; }
+    .design-item.style-matrix { color: #4ade80 !important; text-shadow: 0 0 10px #22c55e; }
+    .design-item.style-cyber { color: #22d3ee !important; text-shadow: 0 0 8px #06b6d4; }
+    .design-item.style-blood { color: #fecaca !important; text-shadow: 0 0 12px #ef4444; }
+    .design-item.style-retro { color: #f472b6 !important; text-shadow: 3px 3px 0 #7c3aed; }
+    .design-item.style-gradient, .design-item.style-fire, .design-item.style-ice,
+    .design-item.style-chrome, .design-item.style-gold, .design-item.style-sunset {
+      background: linear-gradient(90deg, #a78bfa, #f472b6, #38bdf8);
+      -webkit-background-clip: text; background-clip: text; color: transparent !important;
+    }
+    .design-item.style-fire { background: linear-gradient(180deg, #fef08a, #f97316, #dc2626); -webkit-background-clip: text; background-clip: text; }
+    .design-item.style-ice { background: linear-gradient(180deg, #e0f2fe, #38bdf8, #0284c7); -webkit-background-clip: text; background-clip: text; }
+    .design-item.style-chrome { background: linear-gradient(180deg, #f8fafc, #94a3b8, #e2e8f0, #64748b); -webkit-background-clip: text; background-clip: text; }
+    .design-item.style-gold { background: linear-gradient(180deg, #fef9c3, #fbbf24, #b45309); -webkit-background-clip: text; background-clip: text; }
+    .design-item.style-sunset { background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6); -webkit-background-clip: text; background-clip: text; }
+    .guide-line.always-on { display:block !important; opacity:0.28; }
+    .guide-line.always-on.show { opacity:1; }
     .editor-tools { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
     .editor-tools select { width:auto; flex:1; min-width:90px; }
     .editor-tools button { flex:1; min-width:48px; }
@@ -544,6 +630,10 @@ input:focus,select:focus,textarea:focus {
 }
 .sidebar .editor-tools select { width:100%; min-width:0; min-height:34px; }
 .sidebar .editor-tools .btn { white-space:nowrap; min-width:0; }
+#sendLayerBackwardBtn:disabled,#bringLayerForwardBtn:disabled,
+#sendLayerToBackBtn:disabled,#bringLayerToFrontBtn:disabled {
+  opacity:.38; cursor:not-allowed; transform:none;
+}
 #undoBtn,#redoBtn { min-width:78px; }
 .powered { padding-top:16px; }
 .mobile-panel-head,.mobile-tools-trigger { display:none; }
@@ -681,7 +771,13 @@ input:focus,select:focus,textarea:focus {
 .nero-powered strong{color:#d8c9ff;letter-spacing:.04em}
 @media(max-width:540px){.nero-mode-switch a{padding:7px 10px;font-size:11px}}
 
-</style>
+
+    /* Counter effect: canvas overlay replaces the DOM text while the counter is on */
+    #wordArt.counter-on { opacity: 0 !important; }
+    input[type="date"] { width: 100%; background: #16161f; border: 1px solid var(--border); border-radius: 7px; color: var(--text); padding: 6px 8px; font-family: inherit; font-size: 0.8rem; outline: none; color-scheme: dark; }
+    .ctr-check { display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 0.74rem; color: var(--text); cursor: pointer; margin: 0; }
+    .ctr-check input { width: auto; }
+  </style>
 </head>
 <body>
   <div class="app">
@@ -707,7 +803,7 @@ input:focus,select:focus,textarea:focus {
       <div class="control-group">
         <label style="display:flex;align-items:center;justify-content:space-between">Your Text
           <span style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0">
-            <input id="showTextToggle" type="checkbox" checked style="width:auto;accent-color:#a78bfa"> Hide
+            <input id="showTextToggle" type="checkbox" checked style="width:auto;accent-color:#a78bfa"> Show
             <button class="btn btn-ghost btn-sm" type="button" id="removeTextBtn">Delete</button>             <button class="btn btn-ghost btn-sm active" type="button" data-view="preview">Preview</button>
           </span>
         </label>
@@ -794,10 +890,72 @@ input:focus,select:focus,textarea:focus {
         </div>
         <div class="control-group">
           <label>Text Size</label>
-          <input type="range" id="sizeRange" min="30" max="160" value="90" style="width:100%;accent-color:#a78bfa;margin-top:5px;">
+          <div style="display:flex;gap:6px;align-items:center;margin-top:5px;">
+            <input type="range" id="sizeRange" min="20" max="600" value="90" style="flex:1;min-width:0;accent-color:#a78bfa;">
+            <input type="number" id="sizeNum" min="20" max="600" value="90" style="width:58px;flex:none;padding:5px 6px;">
+          </div>
         </div>
       </div>
 
+
+      <div class="section-title">Counter · Number / Date</div>
+      <label class="ctr-check" style="font-size:.78rem"><input type="checkbox" id="ctrOn"> Enable counter effect</label>
+      <div class="hint">Put <b>{counter}</b> in your text, e.g. "Day {counter}". Without it, the counter becomes the whole text.</div>
+      <div class="row">
+        <div class="control-group"><label>Type</label>
+          <select id="ctrMode"><option value="number">Number</option><option value="date">Date</option></select></div>
+        <div class="control-group"><label>Effect</label>
+          <select id="ctrEffect">
+            <option value="roll">Roll (odometer)</option>
+            <option value="slide">Slide</option>
+            <option value="fly">Fly in</option>
+            <option value="drop">Drop + bounce</option>
+            <option value="flip">Flip</option>
+            <option value="zoom">Zoom</option>
+            <option value="spin">Spin</option>
+            <option value="fade">Fade</option>
+            <option value="tick">Tick (instant)</option>
+          </select></div>
+      </div>
+      <div class="row" id="ctrNumRow">
+        <div class="control-group"><label>Start value</label><input type="number" id="ctrFrom" value="0"></div>
+        <div class="control-group"><label>End value</label><input type="number" id="ctrTo" value="1000000"></div>
+      </div>
+      <div class="row" id="ctrDateRow" style="display:none">
+        <div class="control-group"><label>Start date</label><input type="date" id="ctrDateFrom" value="2020-01-01"></div>
+        <div class="control-group"><label>End date</label><input type="date" id="ctrDateTo" value="2026-12-31"></div>
+      </div>
+      <div class="row">
+        <div class="control-group"><label>Count time (s)</label><input type="number" id="ctrDur" value="4" min="0.2" max="55" step="0.5"></div>
+        <div class="control-group"><label>Start delay (s)</label><input type="number" id="ctrDelay" value="0.3" min="0" max="30" step="0.1"></div>
+      </div>
+      <div class="row">
+        <div class="control-group"><label>Easing</label>
+          <select id="ctrEase">
+            <option value="out" selected>Fast to slow</option>
+            <option value="linear">Linear</option>
+            <option value="inout">Slow · fast · slow</option>
+            <option value="back">Overshoot</option>
+          </select></div>
+        <div class="control-group" id="ctrDecBox"><label>Decimals</label><input type="number" id="ctrDec" value="0" min="0" max="6"></div>
+        <div class="control-group" id="ctrFmtBox" style="display:none"><label>Date format</label>
+          <select id="ctrDateFmt">
+            <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+            <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+            <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+            <option value="DD MMM YYYY">DD MMM YYYY</option>
+            <option value="MMM YYYY">MMM YYYY</option>
+            <option value="YYYY">YYYY</option>
+          </select></div>
+      </div>
+      <div class="row" id="ctrOptRow">
+        <label class="ctr-check"><input type="checkbox" id="ctrSep" checked> 1,000 separators</label>
+        <label class="ctr-check"><input type="checkbox" id="ctrPad"> Leading zeros</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm" id="ctrInsert" type="button">Insert Counter</button>
+        <button class="btn btn-ghost btn-sm" id="ctrReplay" type="button">▶ Replay</button>
+      </div>
 
       <div class="section-title">Text Motion · Enter / Exit</div>
       <div class="row">
@@ -978,22 +1136,259 @@ input:focus,select:focus,textarea:focus {
         </div>
       </div>
 
-      <div class="row">
-        <button class="btn btn-ghost btn-sm" id="centerImgBtn">Center Img</button>
-        <button class="btn btn-ghost btn-sm" id="removeImgBtn">Remove</button>
+      <div class="row" style="margin-top:6px">
+        <div class="control-group">
+          <label>Image animation</label>
+          <select id="imgAnim">
+            <option value="none">None</option>
+            <option value="img-bounce">Bounce</option>
+            <option value="img-float">Float</option>
+            <option value="img-pulse">Pulse</option>
+            <option value="img-spin">Spin</option>
+            <option value="img-shake">Shake</option>
+            <option value="img-swing">Swing</option>
+            <option value="img-zoom">Zoom</option>
+            <option value="img-slide">Slide</option>
+            <option value="img-heartbeat">Heartbeat</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Image effect</label>
+          <select id="imgEffect">
+            <option value="none">None</option>
+            <option value="img-glow">Glow</option>
+            <option value="img-soft-glow">Soft glow</option>
+            <option value="img-shadow">Drop shadow</option>
+            <option value="img-neon-ring">Neon ring</option>
+            <option value="img-blur-pulse">Blur pulse</option>
+            <option value="img-hue">Hue shift</option>
+            <option value="img-grayscale">Grayscale</option>
+            <option value="img-sepia">Sepia</option>
+            <option value="img-invert">Invert</option>
+          </select>
+        </div>
       </div>
-      <div class="hint">Drag the image on the canvas to position it</div>
+
+      <div class="row" style="margin-top:6px">
+        <div class="control-group">
+          <label>Image playback</label>
+          <select id="imgMotionMode">
+            <option value="none">None</option>
+            <option value="enter">Enter only</option>
+            <option value="exit">Exit only</option>
+            <option value="both" selected>Enter + Exit</option>
+            <option value="loop">Loop</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Enter effect</label>
+          <select id="imgEnterEffect">
+            <option value="fade">Fade</option>
+            <option value="slide-up">Slide up</option>
+            <option value="slide-down">Slide down</option>
+            <option value="slide-left">Slide left</option>
+            <option value="slide-right">Slide right</option>
+            <option value="zoom">Zoom</option>
+            <option value="pop">Pop</option>
+            <option value="blur">Blur</option>
+            <option value="rotate">Rotate</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <div class="control-group">
+          <label>Exit effect</label>
+          <select id="imgExitEffect">
+            <option value="fade">Fade</option>
+            <option value="slide-up">Slide up</option>
+            <option value="slide-down">Slide down</option>
+            <option value="slide-left">Slide left</option>
+            <option value="slide-right">Slide right</option>
+            <option value="zoom">Zoom</option>
+            <option value="pop">Pop</option>
+            <option value="blur">Blur</option>
+            <option value="rotate">Rotate</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Motion speed (s)</label>
+          <input type="number" id="imgMotionDur" min="0.2" max="10" step="0.1" value="1.2">
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn btn-ghost btn-sm" id="centerImgBtn">Center</button>
+        <button class="btn btn-ghost btn-sm" id="removeImgBtn">Remove</button>
+        <button class="btn btn-ghost btn-sm" id="imgReplayMotion" type="button">↻ Replay</button>
+      </div>
+      <div class="hint">Drag the image on the canvas. Animation, effects, and enter/exit motion can be combined.</div>
 
       <div class="section-title">Design Elements</div>
       <div class="editor-tools" aria-label="Design element tools">
+        <button class="btn btn-ghost btn-sm" id="addTextLayerBtn" type="button">＋ Text</button>
         <select id="iconChoice" aria-label="Choose icon"><option>★</option><option>♥</option><option>✦</option><option>⚡</option><option>☀</option><option>☾</option><option>✿</option><option>🔥</option><option>☁</option><option>➜</option><option>✓</option><option>✚</option><option>❖</option><option>🎨</option><option>🎯</option><option>💎</option></select>
         <button class="btn btn-ghost btn-sm" id="addIconBtn" type="button">＋ Icon</button>
         <select id="shapeChoice" aria-label="Choose shape"><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="triangle">Triangle</option><option value="line">Line</option></select>
         <button class="btn btn-ghost btn-sm" id="addShapeBtn" type="button">＋ Shape</button>
         <input id="layerColor" type="color" value="#a78bfa" title="Selected layer color" style="width:34px;height:30px;background:transparent;border:0">
-        <button class="btn btn-ghost btn-sm" id="deleteLayerBtn" type="button">Delete layer</button>
+        <button class="btn btn-ghost btn-sm" id="deleteLayerBtn" type="button">🗑 Delete selected</button>
       </div>
-      <div class="hint">Add and manage icons or shapes on the canvas</div>
+      <div class="section-title" style="margin-top:8px">Scene Layer Order</div>
+      <div id="sceneLayerList" role="listbox" aria-label="All scene layers" style="max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:4px;margin:6px 0"></div>
+      <div class="editor-tools" aria-label="Scene stacking order">
+        <button class="btn btn-ghost btn-sm" id="sendLayerBackwardBtn" type="button">↓ Send backward</button>
+        <button class="btn btn-ghost btn-sm" id="bringLayerForwardBtn" type="button">↑ Bring forward</button>
+        <button class="btn btn-ghost btn-sm" id="sendLayerToBackBtn" type="button">⇊ Send to back</button>
+        <button class="btn btn-ghost btn-sm" id="bringLayerToFrontBtn" type="button">⇈ Bring to front</button>
+      </div>
+      <div class="hint" id="layerOrderHint">Select any scene item — main text, uploaded image, text layer, icon or shape — to change its stacking order.</div>
+      <div id="textLayerControls" style="display:none;margin-top:6px">
+        <label>Layer text</label>
+        <input type="text" id="layerTextInput" placeholder="Extra text…" maxlength="80">
+        <div class="row" style="margin-top:6px">
+          <div>
+            <label>Font</label>
+            <select id="layerFont">
+              <option value="font-space">Space Grotesk</option>
+              <option value="font-orbitron">Orbitron</option>
+              <option value="font-bebas">Bebas Neue</option>
+              <option value="font-anton">Anton</option>
+              <option value="font-oswald">Oswald</option>
+              <option value="font-archivo">Archivo Black</option>
+              <option value="font-russo">Russo One</option>
+              <option value="font-teko">Teko</option>
+              <option value="font-blackops">Black Ops One</option>
+              <option value="font-audiowide">Audiowide</option>
+              <option value="font-alfa">Alfa Slab</option>
+              <option value="font-playfair">Playfair</option>
+              <option value="font-abril">Abril Fatface</option>
+              <option value="font-cinzel">Cinzel</option>
+              <option value="font-pacifico">Pacifico</option>
+              <option value="font-script">Great Vibes</option>
+              <option value="font-lobster">Lobster</option>
+              <option value="font-dancing">Dancing Script</option>
+              <option value="font-righteous">Righteous</option>
+              <option value="font-monoton">Monoton</option>
+              <option value="font-bangers">Bangers</option>
+              <option value="font-marker">Permanent Marker</option>
+              <option value="font-shadows">Shadows Into Light</option>
+              <option value="font-fredoka">Fredoka</option>
+              <option value="font-comfortaa">Comfortaa</option>
+              <option value="font-pixel">Pixel</option>
+            </select>
+          </div>
+          <div>
+            <label>Style</label>
+            <select id="layerStyle">
+              <option value="style-solid">Solid color</option>
+              <option value="style-neon">Neon</option>
+              <option value="style-gradient">Rainbow</option>
+              <option value="style-fire">Fire</option>
+              <option value="style-ice">Ice</option>
+              <option value="style-chrome">Chrome</option>
+              <option value="style-gold">Gold</option>
+              <option value="style-sunset">Sunset</option>
+              <option value="style-matrix">Matrix</option>
+              <option value="style-cyber">Cyber</option>
+              <option value="style-blood">Blood</option>
+              <option value="style-retro">Retro</option>
+              <option value="style-outline">Outline</option>
+              <option value="style-soft">Soft Glow</option>
+              <option value="style-white">White</option>
+              <option value="style-black">Black</option>
+            </select>
+          </div>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <div>
+            <label>Color</label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="color" id="layerTextColor" value="#f472b6" style="width:36px;height:32px;padding:2px;background:#16161f;border:1px solid var(--border);border-radius:7px">
+              <input type="text" id="layerTextColorHex" value="#F472B6" maxlength="7" spellcheck="false" style="flex:1;font-family:monospace;text-transform:uppercase">
+            </div>
+          </div>
+          <div>
+            <label>Size (px)</label>
+            <input type="number" id="layerFontSize" min="12" max="160" value="36">
+          </div>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <div>
+            <label>Animation</label>
+            <select id="layerAnim">
+              <option value="none">None</option>
+              <option value="anim-bounce">Bounce</option>
+              <option value="anim-float">Float</option>
+              <option value="anim-pulse">Pulse</option>
+              <option value="anim-spin">Spin</option>
+              <option value="anim-shake">Shake</option>
+              <option value="anim-swing">Swing</option>
+              <option value="anim-zoom">Zoom</option>
+              <option value="anim-slide">Slide</option>
+              <option value="anim-glow">Glow</option>
+              <option value="anim-heartbeat">Heartbeat</option>
+            </select>
+          </div>
+          <div>
+            <label>Weight</label>
+            <input type="number" id="layerWeight" min="100" max="900" step="100" value="700">
+          </div>
+        </div>
+      </div>
+      <div id="layerMotionControls" style="display:none;margin-top:8px">
+        <label style="margin-bottom:4px">Selected layer · enter / exit</label>
+        <div class="row">
+          <div>
+            <label>Playback</label>
+            <select id="layerMotionMode">
+              <option value="none">None</option>
+              <option value="enter">Enter only</option>
+              <option value="exit">Exit only</option>
+              <option value="both">Enter + Exit</option>
+              <option value="loop">Loop</option>
+            </select>
+          </div>
+          <div>
+            <label>Enter</label>
+            <select id="layerEnterEffect">
+              <option value="fade">Fade</option>
+              <option value="slide-up">Slide up</option>
+              <option value="slide-down">Slide down</option>
+              <option value="slide-left">Slide left</option>
+              <option value="slide-right">Slide right</option>
+              <option value="zoom">Zoom</option>
+              <option value="pop">Pop</option>
+              <option value="blur">Blur</option>
+              <option value="rotate">Rotate</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <div>
+            <label>Exit</label>
+            <select id="layerExitEffect">
+              <option value="fade">Fade</option>
+              <option value="slide-up">Slide up</option>
+              <option value="slide-down">Slide down</option>
+              <option value="slide-left">Slide left</option>
+              <option value="slide-right">Slide right</option>
+              <option value="zoom">Zoom</option>
+              <option value="pop">Pop</option>
+              <option value="blur">Blur</option>
+              <option value="rotate">Rotate</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+          <div>
+            <label>Duration (s)</label>
+            <input type="number" id="layerMotionDur" min="0.2" max="10" step="0.1" value="1.2">
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="layerReplayMotion" type="button" style="margin-top:6px">↻ Replay layer motion</button>
+      </div>
+      <div class="hint">Add multiple text layers, icons or shapes. Drag with guide lines to position.</div>
 
       <div class="section-title">Canvas & Export</div>
 
@@ -1038,6 +1433,15 @@ input:focus,select:focus,textarea:focus {
         </select>
       </div>
 
+      <div class="control-group" style="margin-bottom:6px">
+        <label>Device / format</label>
+        <div class="pos-btns" id="formatSwitch">
+          <button class="btn btn-ghost btn-sm active" type="button" data-format="pc" title="1280 × 720 landscape">PC · 1280×720</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-format="mobile" title="720 × 1280 portrait">Mobile · 720×1280</button>
+        </div>
+        <div class="hint" id="formatHint">🖥️ Landscape 16:9 - standard PC / YouTube</div>
+      </div>
+
       <div class="row">
         <div class="control-group">
           <label>Width (px)</label>
@@ -1056,6 +1460,14 @@ input:focus,select:focus,textarea:focus {
         <button class="btn btn-ghost" id="randomBtn">Random</button>
       </div>
       <button class="btn btn-primary" id="downloadBtn" style="margin-top:6px;">Download PNG</button>
+
+      <div class="section-title">Project file</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="exportProjectBtn" title="Save this project to your device as a JSON file">Export JSON</button>
+        <button class="btn btn-ghost" id="importProjectBtn" title="Load a project from a JSON file">Import JSON</button>
+      </div>
+      <input type="file" id="importProjectInput" accept=".json,application/json" hidden>
+      <div class="hint">Includes text, styles, motion, layers, image and custom font.</div>
 
       <div class="section-title">Video (MP4)</div>
       <div class="row">
@@ -1233,6 +1645,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const replayMotionBtn = document.getElementById('replayMotionBtn');
     const bgSelect = document.getElementById('bgSelect');
     const sizeRange = document.getElementById('sizeRange');
+    const sizeNum = document.getElementById('sizeNum');
     const wordArt = document.getElementById('wordArt');
     const stage = document.getElementById('stage');
     const userImage = document.getElementById('userImage');
@@ -1341,7 +1754,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const SNAP = 6; // px threshold in preview space
 
     function hideGuides() {
-      [guideV, guideH, guideObjV, guideObjH].forEach(g => g.classList.remove('show'));
+      [guideV, guideH, guideObjV, guideObjH].forEach(g => {
+        g.classList.remove('show', 'always-on');
+      });
       guideBadge.classList.remove('show');
     }
 
@@ -1462,9 +1877,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (snapX !== null) movingEl.style.left = snapX + 'px';
       if (snapY !== null) movingEl.style.top = snapY + 'px';
 
-      // Canvas center guides
+      // Canvas center guides - always visible while dragging, bright when snapped
       guideV.style.left = midX + 'px';
       guideH.style.top = midY + 'px';
+      guideV.classList.add('always-on');
+      guideH.classList.add('always-on');
       guideV.classList.toggle('show', showV);
       guideH.classList.toggle('show', showH);
       guideObjV.classList.toggle('show', showObjV);
@@ -1494,51 +1911,246 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const redoBtn = document.getElementById('redoBtn');
     let designItems = [], selectedDesignId = null, history = [], historyIndex = -1, nextDesignId = 1;
     const iconChoices = ['★','♥','✦','⚡','☀','☾','✿','🔥','☁','➜','✓','✚','❖','🎨','🎯','💎'];
+    let sceneLayerOrder = [];
+    let selectedSceneLayer = null;
+    let mainTextSlot = null;
+    function liveSceneLayerKeys(){
+      const keys=[];
+      if(imgDataUrl && userImage.style.display!=='none') keys.push('uploadedImage');
+      if(showTextToggle.checked && wordArt.style.display!=='none') keys.push('mainText');
+      designItems.forEach(it=>keys.push('design:'+it.id));
+      return keys;
+    }
+    function ensureSceneLayerOrder(){
+      const live=liveSceneLayerKeys(), set=new Set(live);
+      const at=sceneLayerOrder.indexOf('mainText');
+      if(at>=0&&!set.has('mainText'))mainTextSlot=at;
+      sceneLayerOrder=sceneLayerOrder.filter(k=>set.has(k));
+      if(set.has('mainText')&&!sceneLayerOrder.includes('mainText')&&mainTextSlot!=null)sceneLayerOrder.splice(mainTextSlot,0,'mainText');
+      live.forEach(k=>{if(!sceneLayerOrder.includes(k))sceneLayerOrder.push(k);});
+      if(!selectedSceneLayer || !set.has(selectedSceneLayer)) selectedSceneLayer=sceneLayerOrder[sceneLayerOrder.length-1]||null;
+    }
+    function sceneLayerLabel(key){
+      if(key==='mainText') return 'Main WordArt text'+(wordArt.style.display==='none'?' (hidden)':'');
+      if(key==='uploadedImage') return 'Uploaded image';
+      const id=Number(key.split(':')[1]),it=designItems.find(x=>x.id===id);
+      if(!it) return 'Design layer';
+      const n=designItems.indexOf(it)+1;
+      if(it.type==='text') return 'Text: '+((it.text||'').slice(0,24)||'(empty)');
+      if(it.type==='icon') return 'Icon: '+(it.glyph||'');
+      return it.type.charAt(0).toUpperCase()+it.type.slice(1)+' '+n;
+    }
+    function selectSceneLayer(key){
+      ensureSceneLayerOrder();
+      if(!sceneLayerOrder.includes(key)) return;
+      selectedSceneLayer=key;
+      if(key.startsWith('design:')){
+        selectedDesignId=Number(key.split(':')[1]);
+        renderDesignItems();
+      } else {
+        selectedDesignId=null;
+        designLayers.querySelectorAll('.design-item').forEach(el=>el.classList.remove('selected'));
+        wordArt.classList.toggle('selected',key==='mainText');
+        userImage.classList.toggle('selected',key==='uploadedImage');
+        syncTextLayerControls();
+      }
+      refreshSceneLayerPanel();
+    }
+    function applySceneLayerZ(){
+      ensureSceneLayerOrder();
+      sceneLayerOrder.forEach((key,index)=>{
+        const z=10+index*2;
+        if(key==='mainText') wordArt.style.zIndex=String(z);
+        else if(key==='uploadedImage') userImage.style.zIndex=String(z);
+        else {
+          const id=key.slice(7),el=designLayers.querySelector('.design-item[data-id="'+id+'"]');
+          if(el) el.style.zIndex=String(z);
+        }
+      });
+      // Background remains the fixed bottom layer; guides remain above all artwork.
+    }
+    function refreshSceneLayerPanel(){
+      ensureSceneLayerOrder();
+      const list=document.getElementById('sceneLayerList'); if(!list)return;
+      list.innerHTML='';
+      [...sceneLayerOrder].reverse().forEach(key=>{
+        const row=document.createElement('button');row.type='button';
+        row.className='btn btn-ghost btn-sm';
+        row.style.cssText='width:100%;display:flex;justify-content:space-between;text-align:left;gap:8px;'+(key===selectedSceneLayer?'border-color:#8b7cff;background:rgba(139,124,255,.16);color:#fff':'');
+        const name=document.createElement('span');name.textContent=sceneLayerLabel(key);
+        const pos=document.createElement('small');pos.textContent=key===sceneLayerOrder[sceneLayerOrder.length-1]?'Front':key===sceneLayerOrder[0]?'Back':'Layer';
+        row.append(name,pos);row.setAttribute('role','option');row.setAttribute('aria-selected',String(key===selectedSceneLayer));
+        row.onclick=()=>selectSceneLayer(key);list.appendChild(row);
+      });
+      const idx=sceneLayerOrder.indexOf(selectedSceneLayer), valid=idx>=0;
+      const del=document.getElementById('deleteLayerBtn'); if(del)del.disabled=!valid;
+      const back=document.getElementById('sendLayerBackwardBtn'),front=document.getElementById('bringLayerForwardBtn');
+      const backAll=document.getElementById('sendLayerToBackBtn'),frontAll=document.getElementById('bringLayerToFrontBtn');
+      if(back)back.disabled=!valid||idx===0;
+      if(backAll)backAll.disabled=!valid||idx===0;
+      if(front)front.disabled=!valid||idx===sceneLayerOrder.length-1;
+      if(frontAll)frontAll.disabled=!valid||idx===sceneLayerOrder.length-1;
+      const hint=document.getElementById('layerOrderHint');
+      if(hint)hint.textContent=valid?'Selected: '+sceneLayerLabel(selectedSceneLayer)+' · top item is in front.':'Add or select a scene item.';
+      applySceneLayerZ();
+    }
+    function moveSelectedSceneLayer(to){
+      ensureSceneLayerOrder();
+      const from=sceneLayerOrder.indexOf(selectedSceneLayer);if(from<0)return;
+      to=Math.max(0,Math.min(sceneLayerOrder.length-1,to));if(from===to)return;
+      const [key]=sceneLayerOrder.splice(from,1);sceneLayerOrder.splice(to,0,key);
+      selectedSceneLayer=key;
+      applySceneLayerZ();refreshSceneLayerPanel();pushEditorHistory();scheduleSave();
+    }
+
     function editorSnapshot() {
       return JSON.stringify({items:designItems, showText:showTextToggle.checked, text:textInput.value,
-        textDisplay:wordArt.style.display, next:nextDesignId});
+        ctr:ctrGet(), next:nextDesignId, sceneLayerOrder, selectedSceneLayer});
     }
     function pushEditorHistory() {
       const snap=editorSnapshot();
       if(history[historyIndex]===snap) return;
       history=history.slice(0,historyIndex+1); history.push(snap);
       if(history.length>80) history.shift();
-      historyIndex=history.length-1; updateHistoryButtons();
+      historyIndex=history.length-1; updateHistoryButtons(); scheduleSave();
+    }
+    function resetEditorHistory(){ history=[editorSnapshot()]; historyIndex=0; updateHistoryButtons(); }
+    function deleteMainText(){
+      pushEditorHistory();
+      textInput.value=''; document.getElementById('ctrOn').checked=false;
+      updateText(); refreshSceneLayerPanel(); pushEditorHistory();
+    }
+    function deleteSelectedLayer(){
+      ensureSceneLayerOrder();
+      const key=selectedSceneLayer; if(!key) return;
+      if(key==='mainText') deleteMainText();
+      else if(key==='uploadedImage') removeImgBtn.click();
+      else {
+        pushEditorHistory();
+        designItems=designItems.filter(x=>'design:'+x.id!==key);selectedDesignId=null;renderDesignItems();pushEditorHistory();
+      }
     }
     function updateHistoryButtons(){ undoBtn.disabled=historyIndex<=0; redoBtn.disabled=historyIndex>=history.length-1;
       undoBtn.style.opacity=undoBtn.disabled?'.45':'1'; redoBtn.style.opacity=redoBtn.disabled?'.45':'1'; }
     function restoreEditorSnapshot(snap) {
-      const st=JSON.parse(snap); designItems=st.items||[]; nextDesignId=st.next||1;
-      showTextToggle.checked=st.showText; textInput.value=st.text; wordArt.style.display=st.textDisplay||'';
-      updateText(); renderDesignItems(); updateHistoryButtons();
+      const st=JSON.parse(snap); designItems=st.items||[]; nextDesignId=st.next||1; sceneLayerOrder=st.sceneLayerOrder||[]; selectedSceneLayer=st.selectedSceneLayer||null;
+      showTextToggle.checked=st.showText; textInput.value=st.text; ctrSet(st.ctr);
+      selectedDesignId=(selectedSceneLayer||'').startsWith('design:')?Number(selectedSceneLayer.slice(7)):null;
+      updateText(); renderDesignItems(); refreshSceneLayerPanel(); updateHistoryButtons(); scheduleSave();
     }
     function undoEditor(){ if(historyIndex>0){historyIndex--;restoreEditorSnapshot(history[historyIndex]);} }
     function redoEditor(){ if(historyIndex<history.length-1){historyIndex++;restoreEditorSnapshot(history[historyIndex]);} }
     function selectDesignItem(id){ selectedDesignId=id; renderDesignItems(); }
+    function moveSelectedDesignLayer(targetIndex){ moveSelectedSceneLayer(targetIndex); }
+    function refreshLayerOrderControls(){ refreshSceneLayerPanel(); }
+    document.getElementById('sendLayerBackwardBtn')?.addEventListener('click',()=>{
+      const i=sceneLayerOrder.indexOf(selectedSceneLayer); if(i>0) moveSelectedSceneLayer(i-1);
+    });
+    document.getElementById('bringLayerForwardBtn')?.addEventListener('click',()=>{
+      const i=sceneLayerOrder.indexOf(selectedSceneLayer); if(i>=0&&i<sceneLayerOrder.length-1) moveSelectedSceneLayer(i+1);
+    });
+    document.getElementById('sendLayerToBackBtn')?.addEventListener('click',()=>moveSelectedSceneLayer(0));
+    document.getElementById('bringLayerToFrontBtn')?.addEventListener('click',()=>moveSelectedSceneLayer(sceneLayerOrder.length-1));
+    const LAYER_FONT_CSS = {
+      'font-space':"'Space Grotesk', sans-serif",
+      'font-orbitron':"'Orbitron', sans-serif",
+      'font-bebas':"'Bebas Neue', sans-serif",
+      'font-anton':"'Anton', sans-serif",
+      'font-oswald':"'Oswald', sans-serif",
+      'font-archivo':"'Archivo Black', sans-serif",
+      'font-russo':"'Russo One', sans-serif",
+      'font-teko':"'Teko', sans-serif",
+      'font-blackops':"'Black Ops One', cursive",
+      'font-audiowide':"'Audiowide', cursive",
+      'font-alfa':"'Alfa Slab One', serif",
+      'font-playfair':"'Playfair Display', serif",
+      'font-abril':"'Abril Fatface', serif",
+      'font-cinzel':"'Cinzel', serif",
+      'font-pacifico':"'Pacifico', cursive",
+      'font-script':"'Great Vibes', cursive",
+      'font-lobster':"'Lobster', cursive",
+      'font-dancing':"'Dancing Script', cursive",
+      'font-righteous':"'Righteous', sans-serif",
+      'font-monoton':"'Monoton', cursive",
+      'font-bangers':"'Bangers', cursive",
+      'font-marker':"'Permanent Marker', cursive",
+      'font-shadows':"'Shadows Into Light', cursive",
+      'font-fredoka':"'Fredoka', sans-serif",
+      'font-comfortaa':"'Comfortaa', sans-serif",
+      'font-pixel':"'Press Start 2P', system-ui"
+    };
+    function syncTextLayerControls(){
+      const panel=document.getElementById('textLayerControls');
+      const motionPanel=document.getElementById('layerMotionControls');
+      if(!panel) return;
+      const it=designItems.find(x=>x.id===selectedDesignId);
+      if(it && it.type==='text'){
+        panel.style.display='block';
+        document.getElementById('layerTextInput').value=it.text||'';
+        document.getElementById('layerAnim').value=it.anim||'none';
+        document.getElementById('layerFontSize').value=it.fontSize||36;
+        document.getElementById('layerFont').value=it.font||'font-space';
+        document.getElementById('layerStyle').value=it.style||'style-solid';
+        document.getElementById('layerTextColor').value=it.color||'#f472b6';
+        document.getElementById('layerTextColorHex').value=(it.color||'#f472b6').toUpperCase();
+        document.getElementById('layerWeight').value=it.weight||700;
+        document.getElementById('layerColor').value=it.color||'#f472b6';
+      } else {
+        panel.style.display='none';
+      }
+      if(motionPanel){
+        if(it){
+          motionPanel.style.display='block';
+          document.getElementById('layerMotionMode').value=it.motionMode||'none';
+          document.getElementById('layerEnterEffect').value=it.enterEffect||'fade';
+          document.getElementById('layerExitEffect').value=it.exitEffect||'fade';
+          document.getElementById('layerMotionDur').value=it.motionDur||1.2;
+        } else {
+          motionPanel.style.display='none';
+        }
+      }
+    }
     function renderDesignItems(){
       designLayers.innerHTML='';
       designItems.forEach(item=>{
-        const el=document.createElement('div'); el.className='design-item'+(item.id===selectedDesignId?' selected':'');
+        const el=document.createElement('div');
+        let cls='design-item'+(item.id===selectedDesignId?' selected':'');
+        if(item.type==='text'){
+          cls+=' text-layer';
+          if(item.font) cls+=' '+item.font;
+          if(item.style && item.style!=='style-solid') cls+=' '+item.style;
+        }
+        if(item.anim && item.anim!=='none') cls+=' '+item.anim;
+        el.className=cls;
         el.dataset.id=item.id; el.style.left=item.x+'%'; el.style.top=item.y+'%';
-        el.style.width=item.w+'px'; el.style.height=item.h+'px'; el.style.color=item.color;
-        el.style.fontSize=item.fontSize+'px'; el.style.opacity=item.opacity;
-        if(item.type==='rect') {el.style.background=item.color;el.style.borderRadius='4px';}
-        else if(item.type==='circle'){el.style.background=item.color;el.style.borderRadius='50%';}
-        else if(item.type==='triangle'){el.style.width='0';el.style.height='0';el.style.minWidth='0';el.style.minHeight='0';
-          el.style.borderLeft=(item.w/2)+'px solid transparent';el.style.borderRight=(item.w/2)+'px solid transparent';
-          el.style.borderBottom=item.h+'px solid '+item.color;}
-        else if(item.type==='line'){el.style.height='4px';el.style.minHeight='0';el.style.background=item.color;}
-        else {el.textContent=item.glyph;el.style.fontFamily='system-ui, sans-serif';el.style.lineHeight='1';}
-        if(item.id===selectedDesignId){const knob=document.createElement('span');knob.className='resize-knob';el.appendChild(knob);}
+        el.style.color=item.color; el.style.opacity=item.opacity;
+        if(item.type==='text'){
+          el.textContent=item.text||'';
+          el.style.fontSize=(item.fontSize||36)+'px';
+          el.style.fontFamily=LAYER_FONT_CSS[item.font]||item.fontFamily||"'Space Grotesk', sans-serif";
+          el.style.fontWeight=item.weight||700;
+          el.style.width='auto'; el.style.height='auto';
+        } else {
+          el.style.width=item.w+'px'; el.style.height=item.h+'px';
+          el.style.fontSize=item.fontSize+'px';
+          if(item.type==='rect') {el.style.background=item.color;el.style.borderRadius='4px';}
+          else if(item.type==='circle'){el.style.background=item.color;el.style.borderRadius='50%';}
+          else if(item.type==='triangle'){el.style.width='0';el.style.height='0';el.style.minWidth='0';el.style.minHeight='0';
+            el.style.borderLeft=(item.w/2)+'px solid transparent';el.style.borderRight=(item.w/2)+'px solid transparent';
+            el.style.borderBottom=item.h+'px solid '+item.color;}
+          else if(item.type==='line'){el.style.height='4px';el.style.minHeight='0';el.style.background=item.color;}
+          else {el.textContent=item.glyph;el.style.fontFamily='system-ui, sans-serif';el.style.lineHeight='1';}
+        }
+        if(item.id===selectedDesignId && item.type!=='text'){const knob=document.createElement('span');knob.className='resize-knob';el.appendChild(knob);}
         el.addEventListener('pointerdown',e=>{
-          // Do not call renderDesignItems() here: replacing the element during
-          // pointerdown detaches it and breaks pointer capture, so dragging stops.
           e.stopPropagation();
           e.preventDefault();
           selectedDesignId=item.id;
+          selectedSceneLayer='design:'+item.id;
           designLayers.querySelectorAll('.design-item').forEach(node=>node.classList.toggle('selected',node===el));
+          syncTextLayerControls();
           let knob=el.querySelector('.resize-knob');
-          if(!knob){knob=document.createElement('span');knob.className='resize-knob';el.appendChild(knob);}
+          if(!knob && item.type!=='text'){knob=document.createElement('span');knob.className='resize-knob';el.appendChild(knob);}
           const box=designLayers.getBoundingClientRect();
           const startX=e.clientX,startY=e.clientY;
           const resizing=e.target.classList.contains('resize-knob');
@@ -1546,7 +2158,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
           try { el.setPointerCapture(e.pointerId); } catch (_) {}
           const move=ev=>{
             const dx=ev.clientX-startX,dy=ev.clientY-startY;
-            if(resizing){
+            if(resizing && item.type!=='text'){
               item.w=Math.max(24,start.w+dx);
               item.h=Math.max(24,start.h+dy);
             } else {
@@ -1558,15 +2170,20 @@ If you want to offset all timestamps of a track such that the first one is zero,
               el.style.borderLeft=(item.w/2)+'px solid transparent';
               el.style.borderRight=(item.w/2)+'px solid transparent';
               el.style.borderBottom=item.h+'px solid '+item.color;
-            } else {
+            } else if(item.type!=='text'){
               el.style.width=item.w+'px';el.style.height=item.h+'px';
             }
+            // guide lines while dragging design layers
+            const other = (userImage.style.display !== 'none') ? userImage : wordArt;
+            showGuidesFor(el, other);
           };
           const finish=()=>{
             el.removeEventListener('pointermove',move);
             el.removeEventListener('pointerup',finish);
             el.removeEventListener('pointercancel',finish);
+            hideGuides();
             pushEditorHistory();
+    ensureSceneLayerOrder();refreshSceneLayerPanel();
           };
           el.addEventListener('pointermove',move);
           el.addEventListener('pointerup',finish);
@@ -1574,29 +2191,264 @@ If you want to offset all timestamps of a track such that the first one is zero,
         });
         designLayers.appendChild(el);
       });
+      syncTextLayerControls();
+      if(selectedDesignId!=null)selectedSceneLayer='design:'+selectedDesignId;
+      refreshLayerOrderControls();
     }
     function addDesignItem(type,glyph){
       const item={id:nextDesignId++,type,glyph:glyph||'',x:42,y:40,w:type==='icon'?70:110,h:type==='icon'?70:80,
-        color:'#a78bfa',fontSize:58,opacity:1};
+        color:'#a78bfa',fontSize:58,opacity:1,anim:'none',
+        motionMode:'none',enterEffect:'fade',exitEffect:'fade',motionDur:1.2};
       designItems.push(item); selectedDesignId=item.id; renderDesignItems(); pushEditorHistory();
     }
+    function addTextLayer(){
+      const t=(textInput.value||'NEW TEXT').slice(0,40);
+      const item={id:nextDesignId++,type:'text',text:t,x:30,y:55,w:200,h:60,
+        color:'#f472b6',fontSize:36,opacity:1,anim:'anim-bounce',
+        font:'font-space', style:'style-solid', weight:700,
+        fontFamily:"'Space Grotesk', sans-serif",
+        motionMode:'none',enterEffect:'fade',exitEffect:'fade',motionDur:1.2};
+      designItems.push(item); selectedDesignId=item.id; renderDesignItems(); pushEditorHistory();
+    }
+    document.getElementById('addTextLayerBtn')?.addEventListener('click',addTextLayer);
     document.getElementById('addIconBtn')?.addEventListener('click',()=>addDesignItem('icon',document.getElementById('iconChoice').value));
     document.getElementById('addShapeBtn')?.addEventListener('click',()=>addDesignItem(document.getElementById('shapeChoice').value));
-    document.getElementById('deleteLayerBtn')?.addEventListener('click',()=>{designItems=designItems.filter(x=>x.id!==selectedDesignId);selectedDesignId=null;renderDesignItems();pushEditorHistory();});
-    document.getElementById('layerColor')?.addEventListener('input',e=>{const it=designItems.find(x=>x.id===selectedDesignId);if(it){it.color=e.target.value;renderDesignItems();}});
+    document.getElementById('deleteLayerBtn')?.addEventListener('click',deleteSelectedLayer);
+    document.getElementById('layerColor')?.addEventListener('input',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it) return;
+      it.color=e.target.value;
+      if(it.type==='text'){
+        const hex=document.getElementById('layerTextColorHex');
+        const col=document.getElementById('layerTextColor');
+        if(hex) hex.value=e.target.value.toUpperCase();
+        if(col) col.value=e.target.value;
+      }
+      renderDesignItems();
+    });
     document.getElementById('layerColor')?.addEventListener('change',pushEditorHistory);
-    showTextToggle.addEventListener('change',()=>{wordArt.style.display=showTextToggle.checked?'':'none';pushEditorHistory();});
-    removeTextBtn.addEventListener('click',()=>{showTextToggle.checked=false;wordArt.style.display='none';pushEditorHistory();});
+    document.getElementById('layerTextInput')?.addEventListener('input',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
+      it.text=e.target.value; renderDesignItems();
+    });
+    document.getElementById('layerTextInput')?.addEventListener('change',pushEditorHistory);
+    document.getElementById('layerAnim')?.addEventListener('change',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it) return;
+      it.anim=e.target.value; renderDesignItems(); pushEditorHistory();
+    });
+    document.getElementById('layerFontSize')?.addEventListener('input',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
+      it.fontSize=Math.max(12,Math.min(160,+e.target.value||36)); renderDesignItems();
+    });
+    document.getElementById('layerFontSize')?.addEventListener('change',pushEditorHistory);
+    document.getElementById('layerFont')?.addEventListener('change',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
+      it.font=e.target.value;
+      it.fontFamily=LAYER_FONT_CSS[it.font]||it.fontFamily;
+      renderDesignItems(); pushEditorHistory();
+    });
+    document.getElementById('layerStyle')?.addEventListener('change',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
+      it.style=e.target.value; renderDesignItems(); pushEditorHistory();
+    });
+    document.getElementById('layerTextColor')?.addEventListener('input',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
+      it.color=e.target.value;
+      document.getElementById('layerTextColorHex').value=e.target.value.toUpperCase();
+      document.getElementById('layerColor').value=e.target.value;
+      renderDesignItems();
+    });
+    document.getElementById('layerTextColor')?.addEventListener('change',pushEditorHistory);
+    document.getElementById('layerTextColorHex')?.addEventListener('change',e=>{
+      let v=(e.target.value||'').trim(); if(v[0]!=='#') v='#'+v;
+      if(!/^#[0-9a-fA-F]{6}$/.test(v)) return;
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
+      it.color=v.toLowerCase();
+      document.getElementById('layerTextColor').value=it.color;
+      document.getElementById('layerColor').value=it.color;
+      e.target.value=v.toUpperCase();
+      renderDesignItems(); pushEditorHistory();
+    });
+    document.getElementById('layerWeight')?.addEventListener('input',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
+      it.weight=Math.max(100,Math.min(900,+e.target.value||700)); renderDesignItems();
+    });
+    document.getElementById('layerWeight')?.addEventListener('change',pushEditorHistory);
+    function updateSelectedLayerMotion(key, val){
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it) return;
+      it[key]=val; restartMotionPreview(); pushEditorHistory();
+    }
+    document.getElementById('layerMotionMode')?.addEventListener('change',e=>updateSelectedLayerMotion('motionMode',e.target.value));
+    document.getElementById('layerEnterEffect')?.addEventListener('change',e=>updateSelectedLayerMotion('enterEffect',e.target.value));
+    document.getElementById('layerExitEffect')?.addEventListener('change',e=>updateSelectedLayerMotion('exitEffect',e.target.value));
+    document.getElementById('layerMotionDur')?.addEventListener('change',e=>updateSelectedLayerMotion('motionDur',+e.target.value||1.2));
+    document.getElementById('layerReplayMotion')?.addEventListener('click',()=>restartMotionPreview());
+    showTextToggle.addEventListener('change',()=>{updateText();refreshSceneLayerPanel();pushEditorHistory();});
+    removeTextBtn.addEventListener('click',deleteMainText);
+    /* clicking the stage leaves any text box, so the Delete key acts on the clicked item */
+    stage.addEventListener('pointerdown',()=>document.activeElement?.blur?.(),true);
     undoBtn.addEventListener('click',undoEditor); redoBtn.addEventListener('click',redoEditor);
     document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redoEditor():undoEditor();}
       else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redoEditor();}
-      else if((e.key==='Delete'||e.key==='Backspace')&&selectedDesignId&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
-        designItems=designItems.filter(x=>x.id!==selectedDesignId);selectedDesignId=null;renderDesignItems();pushEditorHistory();}});
+      else if((e.key==='Delete'||e.key==='Backspace')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey
+        &&!e.target.closest?.('input,textarea,select,[contenteditable]')&&!document.querySelector('.is-open')){
+        e.preventDefault();deleteSelectedLayer();}});
     stage.addEventListener('pointerdown',e=>{if(e.target===stage||e.target===designLayers){selectedDesignId=null;renderDesignItems();}});
-    function drawDesignItems(ctx,sr,kx,ky){
-      designItems.forEach(it=>{const x=it.x/100*sr.width*kx,y=it.y/100*sr.height*ky,w=it.w*kx,h=it.h*ky;
-        ctx.save();ctx.globalAlpha=it.opacity;ctx.fillStyle=it.color;
-        if(it.type==='rect')ctx.fillRect(x,y,w,h);
+    // Map layer / image CSS anim class names → ANIMS keys used for canvas export
+    function layerAnimKey(anim) {
+      if (!anim || anim === 'none') return 'anim-none';
+      if (ANIMS[anim]) return anim;
+      // design layers sometimes store free-pos class names like 'anim-bounce'
+      const map = {
+        'img-bounce': 'anim-bounce', 'img-float': 'anim-float', 'img-pulse': 'anim-pulse',
+        'img-spin': 'anim-spin', 'img-shake': 'anim-shake', 'img-swing': 'anim-swing',
+        'img-zoom': 'anim-zoom', 'img-slide': 'anim-slide', 'img-heartbeat': 'anim-heartbeat'
+      };
+      return map[anim] || anim;
+    }
+
+    function combineAnimMotion(t, animKey, motionCfg) {
+      const a = (t != null && animKey && animKey !== 'anim-none' && typeof animState === 'function')
+        ? animState(animKey, t)
+        : { tx: 0, ty: 0, scale: 1, rot: 0, blur: 0, bright: 1, hue: 0 };
+      let m = { opacity: 1, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0 };
+      if (t != null && motionCfg && motionCfg.mode && motionCfg.mode !== 'none') {
+        m = motionStateFrom(t, motionCfg);
+      }
+      return {
+        opacity: m.opacity,
+        tx: (a.tx || 0) + (m.tx || 0),
+        ty: (a.ty || 0) + (m.ty || 0),
+        scale: (a.scale == null ? 1 : a.scale) * (m.scale == null ? 1 : m.scale),
+        rot: (a.rot || 0) + (m.rot || 0),
+        blur: (a.blur || 0) + (m.blur || 0),
+        bright: a.bright == null ? 1 : a.bright,
+        hue: a.hue || 0
+      };
+    }
+
+    function imageEffectFilter(effect, s, kx) {
+      const parts = [];
+      if (s.blur) parts.push(`blur(${s.blur * kx}px)`);
+      if (s.bright && s.bright !== 1) parts.push(`brightness(${s.bright})`);
+      if (s.hue) parts.push(`hue-rotate(${s.hue}deg)`);
+      switch (effect) {
+        case 'img-glow': parts.push('drop-shadow(0 0 12px rgba(167,139,250,0.85))'); break;
+        case 'img-soft-glow': parts.push('drop-shadow(0 0 18px rgba(255,255,255,0.35))'); break;
+        case 'img-shadow': parts.push('drop-shadow(6px 10px 16px rgba(0,0,0,0.55))'); break;
+        case 'img-grayscale': parts.push('grayscale(1)'); break;
+        case 'img-sepia': parts.push('sepia(0.85)'); break;
+        case 'img-invert': parts.push('invert(1)'); break;
+        case 'img-blur-pulse':
+          // continuous blur is already in animState when using anim-blur; fallback soft pulse
+          if (!s.blur) {
+            const p = (t => { const d = 3; const u = (((t % d) + d) % d) / d; return u < 0.5 ? u * 2 : 2 - u * 2; })(s._t || 0);
+            parts.push(`blur(${2.5 * p * kx}px)`);
+          }
+          break;
+        case 'img-hue':
+          if (!s.hue) parts.push(`hue-rotate(${((s._t || 0) * 60) % 360}deg)`);
+          break;
+        default: break;
+      }
+      return parts.length ? parts.join(' ') : 'none';
+    }
+
+    function drawDesignItems(ctx,sr,kx,ky,t,onlyId){
+      designItems.forEach(it=>{
+        if(onlyId!=null && String(it.id)!==String(onlyId))return;
+        let x=it.x/100*sr.width*kx, y=it.y/100*sr.height*ky, w=it.w*kx, h=it.h*ky;
+        const animKey = layerAnimKey(it.anim);
+        const s = combineAnimMotion(t, animKey, {
+          mode: it.motionMode || 'none',
+          enter: it.enterEffect || 'fade',
+          exit: it.exitEffect || 'fade',
+          dur: it.motionDur || 1.2,
+          hold: 1,
+          delay: 0
+        });
+        ctx.save();
+        ctx.globalAlpha = (it.opacity == null ? 1 : it.opacity) * s.opacity;
+        const filters = [];
+        if (s.blur) filters.push(`blur(${s.blur * kx}px)`);
+        if (s.bright && s.bright !== 1) filters.push(`brightness(${s.bright})`);
+        if (s.hue) filters.push(`hue-rotate(${s.hue}deg)`);
+        if (filters.length) ctx.filter = filters.join(' ');
+        const pivotX = it.type === 'text' ? x : x + w / 2;
+        const pivotY = it.type === 'text' ? y : y + h / 2;
+        if (s.tx || s.ty || s.scale !== 1 || s.rot) {
+          ctx.translate(pivotX + s.tx * kx, pivotY + s.ty * ky);
+          ctx.rotate((s.rot || 0) * Math.PI / 180);
+          ctx.scale(s.scale || 1, s.scale || 1);
+          ctx.translate(-pivotX, -pivotY);
+        }
+        ctx.fillStyle = it.color;
+        if(it.type==='text'){
+          const text = it.text || '';
+          const fs = (it.fontSize || 36) * kx;
+          const ff = (typeof LAYER_FONT_CSS !== 'undefined' && LAYER_FONT_CSS[it.font]) || it.fontFamily || 'Space Grotesk, sans-serif';
+          const wt = it.weight || 700;
+          ctx.font = `${wt} ${fs}px ${ff}`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          const metrics = ctx.measureText(text);
+          const tw = metrics.width;
+          const th = fs * 1.2;
+          const styleKey = it.style || 'style-solid';
+          const spec = (typeof TEXT_STYLES !== 'undefined' && TEXT_STYLES[styleKey]) || null;
+
+          // build fill style (solid color, gradient, or custom)
+          let fill = it.color || '#f472b6';
+          if (styleKey === 'style-solid' || styleKey === 'style-custom-solid') {
+            fill = it.color || '#f472b6';
+          } else if (spec && spec.fill) {
+            fill = spec.fill;
+          } else if (spec && spec.grad) {
+            const g = spec.grad.dir === 'v'
+              ? ctx.createLinearGradient(x, y, x, y + th)
+              : ctx.createLinearGradient(x, y, x + Math.max(tw, 1), y);
+            spec.grad.stops.forEach(([p, c]) => g.addColorStop(p, c));
+            fill = g;
+          } else if (styleKey === 'style-custom-gradient') {
+            const g = ctx.createLinearGradient(x, y, x + Math.max(tw, 1), y);
+            g.addColorStop(0, it.grad1 || it.color || '#a78bfa');
+            g.addColorStop(1, it.grad2 || '#f472b6');
+            fill = g;
+          }
+
+          // shadows (drawn back-to-front)
+          if (spec && spec.shadows && spec.shadows.length) {
+            for (let i = spec.shadows.length - 1; i >= 0; i--) {
+              const [ox, oy, blur, col] = spec.shadows[i];
+              ctx.save();
+              ctx.shadowColor = col;
+              ctx.shadowBlur = blur * kx;
+              ctx.shadowOffsetX = ox * kx;
+              ctx.shadowOffsetY = oy * ky;
+              ctx.fillStyle = fill;
+              ctx.fillText(text, x, y);
+              ctx.restore();
+            }
+          }
+
+          // outline stroke style
+          if (spec && spec.stroke) {
+            ctx.strokeStyle = spec.stroke;
+            ctx.lineWidth = (spec.strokeWidth || 2) * kx;
+            ctx.lineJoin = 'round';
+            ctx.strokeText(text, x, y);
+          }
+
+          // main fill on top
+          ctx.shadowColor = 'transparent';
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 0;
+          ctx.fillStyle = fill;
+          if (!(spec && spec.stroke && !spec.fill && !spec.grad)) {
+            ctx.fillText(text, x, y);
+          }
+        }
+        else if(it.type==='rect')ctx.fillRect(x,y,w,h);
         else if(it.type==='circle'){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill();}
         else if(it.type==='triangle'){ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();}
         else if(it.type==='line'){ctx.fillRect(x,y+h/2-2*kx,w,4*kx);}
@@ -1604,7 +2456,55 @@ If you want to offset all timestamps of a track such that the first one is zero,
         ctx.restore();
       });
     }
-    pushEditorHistory();
+
+    async function drawUserImageAt(ctx, sr, kx, ky, t, cachedImg) {
+      if (!imgDataUrl || userImage.style.display === 'none') return;
+      const img = cachedImg || await loadImg(imgDataUrl);
+      const r = userImage.getBoundingClientRect();
+      // Use rest position without CSS animation offsets
+      let x = parseFloat(userImage.style.left);
+      let y = parseFloat(userImage.style.top);
+      if ((userImage.style.left || '').includes('%')) x = (x / 100) * sr.width;
+      if ((userImage.style.top || '').includes('%')) y = (y / 100) * sr.height;
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        x = r.left - sr.left;
+        y = r.top - sr.top;
+      }
+      x *= kx; y *= ky;
+      const iw = r.width * kx, ih = r.height * ky;
+      const op = parseInt(imgOpacity.value);
+      const animKey = layerAnimKey(imgAnim ? imgAnim.value : 'none');
+      const s = combineAnimMotion(t, animKey, {
+        mode: imgMotionMode ? imgMotionMode.value : 'none',
+        enter: imgEnterEffect ? imgEnterEffect.value : 'fade',
+        exit: imgExitEffect ? imgExitEffect.value : 'fade',
+        dur: imgMotionDur ? imgMotionDur.value : 1.2,
+        hold: 1,
+        delay: 0
+      });
+      s._t = t || 0;
+      const effect = imgEffect ? imgEffect.value : 'none';
+      ctx.save();
+      ctx.globalAlpha = (Number.isFinite(op) ? Math.min(1, Math.max(0, op / 100)) : 1) * s.opacity;
+      const filt = imageEffectFilter(effect, s, kx);
+      if (filt !== 'none') ctx.filter = filt;
+      const cx = x + iw / 2, cy = y + ih / 2;
+      if (s.tx || s.ty || s.scale !== 1 || s.rot) {
+        ctx.translate(cx + s.tx * kx, cy + s.ty * ky);
+        ctx.rotate((s.rot || 0) * Math.PI / 180);
+        ctx.scale(s.scale || 1, s.scale || 1);
+        ctx.translate(-cx, -cy);
+      }
+      if (effect === 'img-neon-ring') {
+        ctx.shadowColor = '#a78bfa';
+        ctx.shadowBlur = 18 * kx;
+      }
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, iw, ih, 3 * kx); else ctx.rect(x, y, iw, ih);
+      ctx.clip();
+      ctx.drawImage(img, x, y, iw, ih);
+      ctx.restore();
+    }
 
     function normHex(v) {
       v = (v || '').trim();
@@ -1759,16 +2659,19 @@ If you want to offset all timestamps of a track such that the first one is zero,
       weightVal.textContent = weightRange.value;
       const r = WEIGHT_RANGES[font];
       if (font === 'font-custom') weightHint.textContent = 'Works if your imported font is variable or includes this weight';
-      else if (r) weightHint.textContent = 'This font supports ' + r[0] + '–' + r[1];
+      else if (r) weightHint.textContent = 'This font supports ' + r[0] + '-' + r[1];
       else weightHint.textContent = 'Single-weight font: 600+ is simulated bold, lower shows regular';
     }
 
     function updateText() {
       restartMotionPreview();
-      const text = textInput.value || 'YOUR TEXT';
+      const text = textInput.value;
+      const display = showTextToggle.checked && (ctrOn() || text.trim()) ? '' : 'none';
+      if (wordArt.style.display !== display) { wordArt.style.display = display; refreshSceneLayerPanel(); }
       const font = fontSelect.value;
       const anim = animSelect.value;
       const size = sizeRange.value;
+      if (document.activeElement !== sizeNum) sizeNum.value = size;
       const mode = textColorMode ? textColorMode.value : 'style';
 
       let style = styleSelect.value;
@@ -1795,7 +2698,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
       wordArt.style.fontWeight = weightRange.value;
       updateWeightUI(font);
 
-      if (anim === 'anim-wave') {
+      if (ctrOn()) {
+        const lay = ctrLayout(), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        wordArt.innerHTML = esc(lay.pre) + lay.fin.split('').map(ch => `<span>${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('') + esc(lay.post);
+      } else if (anim === 'anim-wave') {
         wordArt.innerHTML = text.split('').map((ch, i) =>
           `<span style="animation-delay:${i * 0.05}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
         ).join('');
@@ -1832,21 +2738,36 @@ If you want to offset all timestamps of a track such that the first one is zero,
         thumb.style.display = 'block';
         userImage.src = imgDataUrl;
         userImage.style.display = 'block';
+        ensureSceneLayerOrder();selectedSceneLayer='uploadedImage';refreshSceneLayerPanel();
         userImage.classList.add('selected');
         userImage.style.width = imgScale.value + '%';
         userImage.style.left = '28%';
         userImage.style.top = '22%';
         userImage.style.opacity = imgOpacity.value / 100;
+        if (typeof updateImageTransform === 'function') updateImageTransform();
         updateStage();
       };
       reader.readAsDataURL(file);
     }
 
+    const imgAnim = document.getElementById('imgAnim');
+    const imgEffect = document.getElementById('imgEffect');
+    const IMG_ANIM_CLASSES = ['img-bounce','img-float','img-pulse','img-spin','img-shake','img-swing','img-zoom','img-slide','img-heartbeat'];
+    const IMG_EFFECT_CLASSES = ['img-glow','img-soft-glow','img-shadow','img-neon-ring','img-blur-pulse','img-hue','img-grayscale','img-sepia','img-invert'];
+
     function updateImageTransform() {
       if (!imgDataUrl) return;
       userImage.style.width = imgScale.value + '%';
       userImage.style.opacity = imgOpacity.value / 100;
+      // strip previous anim/effect classes, keep selected
+      [...IMG_ANIM_CLASSES, ...IMG_EFFECT_CLASSES].forEach(c => userImage.classList.remove(c));
+      const a = imgAnim ? imgAnim.value : 'none';
+      const e = imgEffect ? imgEffect.value : 'none';
+      if (a && a !== 'none') userImage.classList.add(a);
+      if (e && e !== 'none') userImage.classList.add(e);
     }
+    imgAnim?.addEventListener('change', () => { updateImageTransform(); scheduleSave(); });
+    imgEffect?.addEventListener('change', () => { updateImageTransform(); scheduleSave(); });
 
     // ----- Text dragging -----
     wordArt.addEventListener('pointerdown', (e) => {
@@ -1892,7 +2813,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
     });
 
     // ----- Image dragging -----
+    wordArt.addEventListener('pointerdown',()=>selectSceneLayer('mainText'));
     userImage.addEventListener('pointerdown', (e) => {
+      selectSceneLayer('uploadedImage');
       if (!imgDataUrl) return;
       draggingImg = true;
       userImage.classList.add('selected');
@@ -1944,9 +2867,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
     });
 
     removeImgBtn.addEventListener('click', () => {
+      imageInput.value = '';
       imgDataUrl = null;
+      ensureSceneLayerOrder();refreshSceneLayerPanel();
       userImage.style.display = 'none';
       userImage.src = '';
+      [...IMG_ANIM_CLASSES, ...IMG_EFFECT_CLASSES].forEach(c => userImage.classList.remove(c));
+      if (imgAnim) imgAnim.value = 'none';
+      if (imgEffect) imgEffect.value = 'none';
       thumb.style.display = 'none';
       thumb.src = '';
       if (bgSelect.value === 'bg-image') {
@@ -2151,13 +3079,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const easeOutBack = v => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
 
     // Returns a normalized transition state. The same state drives the live preview and MP4 renderer.
-    function motionState(t) {
-      const mode = motionMode ? motionMode.value : 'both';
-      const enter = enterEffect ? enterEffect.value : 'fade';
-      const exit = exitEffect ? exitEffect.value : 'fade';
-      const dur = Math.max(0.2, Math.min(10, parseFloat(motionDuration?.value) || 1.2));
-      const hold = Math.max(0, Math.min(30, parseFloat(motionHold?.value) || 0));
-      const delay = Math.max(0, Math.min(10, parseFloat(motionDelay?.value) || 0));
+    function motionStateFrom(t, cfg) {
+      const mode = cfg.mode || 'both';
+      if (mode === 'none') return { opacity: 1, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0, reveal: 1, cursor: false, done: true };
+      const enter = cfg.enter || 'fade';
+      const exit = cfg.exit || 'fade';
+      const dur = Math.max(0.2, Math.min(10, parseFloat(cfg.dur) || 1.2));
+      const hold = Math.max(0, Math.min(30, parseFloat(cfg.hold) || 0));
+      const delay = Math.max(0, Math.min(10, parseFloat(cfg.delay) || 0));
       const hasEnter = mode !== 'exit';
       const hasExit = mode === 'exit' || mode === 'both' || mode === 'loop';
       const cycle = (hasEnter ? dur : 0) + hold + (hasExit ? dur : 0);
@@ -2221,12 +3150,41 @@ If you want to offset all timestamps of a track such that the first one is zero,
       }
       return s;
     }
+    function motionState(t) {
+      return motionStateFrom(t, {
+        mode: motionMode ? motionMode.value : 'both',
+        enter: enterEffect ? enterEffect.value : 'fade',
+        exit: exitEffect ? exitEffect.value : 'fade',
+        dur: motionDuration?.value,
+        hold: motionHold?.value,
+        delay: motionDelay?.value
+      });
+    }
+
+    function applyMotionToEl(el, s, baseOpacity) {
+      if (!el) return;
+      const bo = baseOpacity == null ? 1 : baseOpacity;
+      el.style.opacity = String(s.opacity * bo);
+      el.style.translate = `${s.tx}px ${s.ty}px`;
+      el.style.scale = String(s.scale);
+      el.style.rotate = `${s.rot}deg`;
+      // keep existing filter effects if any (blur motion overrides temporarily)
+      if (s.blur) el.style.filter = `blur(${s.blur}px)`;
+    }
 
     let motionPreviewStart = performance.now();
     let motionRaf = 0;
+    const imgMotionMode = document.getElementById('imgMotionMode');
+    const imgEnterEffect = document.getElementById('imgEnterEffect');
+    const imgExitEffect = document.getElementById('imgExitEffect');
+    const imgMotionDur = document.getElementById('imgMotionDur');
+    const imgReplayMotion = document.getElementById('imgReplayMotion');
+
     function applyMotionPreview(now) {
       const t = (now - motionPreviewStart) / 1000;
+      // main text
       const s = motionState(t);
+      if (window.__ctrFreeze) { motionRaf = requestAnimationFrame(applyMotionPreview); return; }
       wordArt.style.opacity = String(s.opacity);
       wordArt.style.translate = `${s.tx}px ${s.ty}px`;
       wordArt.style.scale = String(s.scale);
@@ -2234,6 +3192,41 @@ If you want to offset all timestamps of a track such that the first one is zero,
       wordArt.style.filter = s.blur ? `blur(${s.blur}px)` : '';
       wordArt.style.clipPath = s.reveal < 0.999 ? `inset(0 ${(1 - s.reveal) * 100}% 0 0)` : '';
       wordArt.dataset.motionCursor = s.cursor ? '1' : '0';
+
+      // uploaded image
+      if (imgDataUrl && userImage.style.display !== 'none') {
+        const imMode = imgMotionMode ? imgMotionMode.value : 'none';
+        if (imMode && imMode !== 'none') {
+          const is = motionStateFrom(t, {
+            mode: imMode,
+            enter: imgEnterEffect ? imgEnterEffect.value : 'fade',
+            exit: imgExitEffect ? imgExitEffect.value : 'fade',
+            dur: imgMotionDur ? imgMotionDur.value : 1.2,
+            hold: 1,
+            delay: 0
+          });
+          const baseOp = (parseFloat(imgOpacity.value) || 100) / 100;
+          applyMotionToEl(userImage, is, baseOp);
+        }
+      }
+
+      // design layers with motion
+      designLayers.querySelectorAll('.design-item[data-id]').forEach(el => {
+        const id = el.dataset.id;
+        const it = designItems.find(x => String(x.id) === String(id));
+        if (!it || !it.motionMode || it.motionMode === 'none') return;
+        const ls = motionStateFrom(t, {
+          mode: it.motionMode,
+          enter: it.enterEffect || 'fade',
+          exit: it.exitEffect || 'fade',
+          dur: it.motionDur || 1.2,
+          hold: 1,
+          delay: 0
+        });
+        applyMotionToEl(el, ls, it.opacity == null ? 1 : it.opacity);
+      });
+
+      try { ctrPreviewFrame(t); } catch (e) { console.warn(e); }
       motionRaf = requestAnimationFrame(applyMotionPreview);
     }
     function restartMotionPreview() {
@@ -2241,6 +3234,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (!motionRaf) motionRaf = requestAnimationFrame(applyMotionPreview);
     }
     restartMotionPreview();
+    imgReplayMotion?.addEventListener('click', restartMotionPreview);
+    [imgMotionMode, imgEnterEffect, imgExitEffect, imgMotionDur].forEach(el => {
+      el?.addEventListener('change', () => { restartMotionPreview(); scheduleSave(); });
+      el?.addEventListener('input', () => { restartMotionPreview(); scheduleSave(); });
+    });
     // dur = seconds per loop; kf = [position 0..1, {animated props}]; px values are in preview pixels
     const ANIMS = {
       'anim-none':           { dur: 1 },
@@ -2338,7 +3336,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
       box.cy = (box.y0 + box.y1) / 2;
 
       return {
-        fontStr, letterSpacing, hasMetrics, lineItems, charItems, spec, box, kx,
+        fontStr, letterSpacing, hasMetrics, lineItems, charItems, spec, box, kx, fontPx,
+        ctr: ctrOn() ? ctrLayout() : null,
         rainbow: mode === 'style' && styleSelect.value === 'style-gradient',
         filterStyle: mode === 'style' && ['style-fire', 'style-ice', 'style-gold'].includes(styleSelect.value)
       };
@@ -2363,6 +3362,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (rot) ctx.rotate(rot);
       ctx.scale(sx, sy);
       ctx.translate(-b.cx, -b.cy);
+      if (st.cursor && (st.ct || 0) % 0.5 < 0.35) {
+        // typewriter cursor: a bar riding the reveal edge, in the text's own colour
+        const sp = P.spec, cw = Math.max(2 * k, P.fontPx * 0.07), ch = Math.min(b.y1 - b.y0, P.fontPx * 1.05);
+        const cx0 = b.x0 + (b.x1 - b.x0) * (st.reveal == null ? 1 : st.reveal);
+        ctx.fillStyle = sp.fill || sp.stroke || (sp.grad ? sp.grad.stops[Math.floor(sp.grad.stops.length / 2)][1] : '#fff');
+        ctx.fillRect(cx0 - cw / 2, b.cy - ch / 2, cw, ch);
+      }
       if (st.reveal != null && st.reveal < 0.999) {
         ctx.beginPath();
         ctx.rect(b.x0 - 2, b.y0 - 80 * k, Math.max(0, (b.x1 - b.x0 + 4) * st.reveal), (b.y1 - b.y0) + 160 * k);
@@ -2386,10 +3392,37 @@ If you want to offset all timestamps of a track such that the first one is zero,
         fill = g;
       }
 
-      const items = (st.wave && P.charItems.length)
-        ? P.charItems.map(c => ({ t: c.t, x: c.x, y: c.y + waveOffset(st.t, c.idx) * k }))
+      const useChars = P.charItems.length && (st.wave || (st.ctr && P.ctr));
+      let items = useChars
+        ? P.charItems.map(c => ({ t: c.t, x: c.x, y: c.y + (st.wave ? waveOffset(st.t, c.idx) * k : 0), idx: c.idx }))
         : P.lineItems;
-      const paint = (fn) => items.forEach(it => fn(it.t, it.x, it.y));
+      if (st.ctr && P.ctr) {
+        const fp = P.fontPx;
+        items = items.map(it => {
+          const j = it.idx - P.ctr.slotBase;
+          if (!(j >= 0 && j < P.ctr.L) || !st.ctr.slots[j]) return it;
+          const w = ctx.measureText(it.t).width, sw = Math.max(w, 0.5 * fp), cx = it.x + w / 2;
+          const top = P.hasMetrics ? it.y - 0.92 * fp : it.y - 0.7 * fp;
+          return { ops: st.ctr.slots[j], cx, y: it.y, clip: st.ctr.clip ? [cx - sw * 0.6, top, sw * 1.2, 1.3 * fp] : null };
+        });
+      }
+      const paint = (fn) => items.forEach(it => {
+        if (!it.ops) { fn(it.t, it.x, it.y); return; }
+        ctx.save();
+        if (it.clip) { ctx.beginPath(); ctx.rect(it.clip[0], it.clip[1], it.clip[2], it.clip[3]); ctx.clip(); }
+        it.ops.forEach(o => {
+          if (o.a <= 0.003 || Math.abs(o.sx * o.sy) < 1e-3) return;
+          ctx.save();
+          ctx.globalAlpha *= o.a;
+          ctx.translate(it.cx + o.dx * P.fontPx, it.y + o.dy * P.fontPx);
+          if (o.rot) ctx.rotate(o.rot * Math.PI / 180);
+          ctx.scale(o.sx, o.sy);
+          ctx.textAlign = 'center';
+          fn(o.ch, 0, 0);
+          ctx.restore();
+        });
+        ctx.restore();
+      });
 
       if (spec.stroke) {
         ctx.strokeStyle = spec.stroke;
@@ -2429,7 +3462,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
     async function drawText(ctx, sr, kx, ky) {
       const P = await prepareText(ctx, sr, kx, ky);
-      if (P) renderText(ctx, P, NEUTRAL_STATE);
+      if (P) renderText(ctx, P, P.ctr ? { ...NEUTRAL_STATE, ctr: counterState(1e9) } : NEUTRAL_STATE);
     }
 
     downloadBtn.addEventListener('click', async () => {
@@ -2456,9 +3489,12 @@ If you want to offset all timestamps of a track such that the first one is zero,
         const ky = h / sr.height;
 
         await drawBackground(ctx, w, h, kx);
-        await drawUserImage(ctx, sr, kx, ky);
-        if (showTextToggle.checked) await drawText(ctx, sr, kx, ky);
-        drawDesignItems(ctx, sr, kx, ky);
+        ensureSceneLayerOrder();
+        for (const key of sceneLayerOrder) {
+          if (key === 'uploadedImage') await drawUserImage(ctx, sr, kx, ky);
+          else if (key === 'mainText' && showTextToggle.checked) await drawText(ctx, sr, kx, ky);
+          else if (key.startsWith('design:')) drawDesignItems(ctx, sr, kx, ky, 0, key.slice(7));
+        }
 
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('The browser could not create an image this large. Try a smaller size.');
@@ -2507,8 +3543,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
       const motionLoop = mode === 'loop' ? md * 2 + mh : 0;
       const loopDuration = Math.max(d.dur, motionLoop || 0);
       let dur = Math.min(60, Math.max(1, parseFloat(vidDur.value) || 5));
+      if (ctrOn()) dur = Math.min(60, Math.max(dur, ctrTotal() + 1));
       let loops = 0, loopLen = 0;
-      if (vidSnap.checked && (key !== 'anim-none' || mode === 'loop')) {
+      if (vidSnap.checked && !ctrOn() && (key !== 'anim-none' || mode === 'loop')) {
         loops = Math.max(1, Math.round(dur / loopDuration));
         while (loops > 1 && loops * loopDuration > 60) loops--;
         loopLen = loops * loopDuration;
@@ -2570,7 +3607,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
         }
         if (!cfg) throw new Error(`This browser can't encode ${w}×${h} H.264 video. Try a smaller size such as 1920×1080.`);
 
-        // static layers (background + image) are drawn once
+        // static background drawn once; image + design layers redrawn each frame (for motion)
         try { await document.fonts.ready; } catch (e) {}
         const base = document.createElement('canvas');
         base.width = w; base.height = h;
@@ -2579,12 +3616,17 @@ If you want to offset all timestamps of a track such that the first one is zero,
         bctx.imageSmoothingQuality = 'high';
         const sr = stage.getBoundingClientRect();
         const kx = w / sr.width, ky = h / sr.height;
+        ensureSceneLayerOrder();
+        const exportLayerOrder = [...sceneLayerOrder];
 
         let P = null;
+        let cachedUserImg = null;
         wordArt.classList.add('exporting'); // freeze animations so the text can be measured at rest
         try {
           await drawBackground(bctx, w, h, kx);
-          await drawUserImage(bctx, sr, kx, ky);
+          if (imgDataUrl && userImage.style.display !== 'none') {
+            try { cachedUserImg = await loadImg(imgDataUrl); } catch (e) {}
+          }
           P = await prepareText(bctx, sr, kx, ky);
         } finally {
           wordArt.classList.remove('exporting');
@@ -2627,19 +3669,23 @@ If you want to offset all timestamps of a track such that the first one is zero,
             tx: idle.tx + motion.tx, ty: idle.ty + motion.ty,
             scale: idle.scale * motion.scale, rot: idle.rot + motion.rot,
             opacity: motion.opacity, reveal: motion.reveal,
-            blur: idle.blur + motion.blur
+            blur: idle.blur + motion.blur,
+            cursor: motion.cursor, ct: t
           };
+          if (P && P.ctr) st.ctr = counterState(t);
 
           ctx.drawImage(base, 0, 0);
-          if (P) {
-            if (layer) {
-              lctx.clearRect(0, 0, w, h);
-              renderText(lctx, P, st);
-              ctx.filter = cssFilterFor(st, kx);
-              ctx.drawImage(layer, 0, 0);
-              ctx.filter = 'none';
-            } else {
-              renderText(ctx, P, st);
+          for (const key of exportLayerOrder) {
+            if (key === 'uploadedImage') await drawUserImageAt(ctx, sr, kx, ky, t, cachedUserImg);
+            else if (key.startsWith('design:')) drawDesignItems(ctx, sr, kx, ky, t, key.slice(7));
+            else if (key === 'mainText' && P) {
+              if (layer) {
+                lctx.clearRect(0, 0, w, h);
+                renderText(lctx, P, st);
+                ctx.filter = cssFilterFor(st, kx);
+                ctx.drawImage(layer, 0, 0);
+                ctx.filter = 'none';
+              } else renderText(ctx, P, st);
             }
           }
 
@@ -2725,12 +3771,197 @@ If you want to offset all timestamps of a track such that the first one is zero,
     });
     replayMotionBtn.addEventListener('click', restartMotionPreview);
 
+
+    // ---------- Counter effect (number / date) ----------
+    // The counter is a pure function of time, so the live preview and the PNG/MP4 export share one code path.
+    const CTR_IDS = ['ctrOn','ctrMode','ctrFrom','ctrTo','ctrDateFrom','ctrDateTo','ctrDur','ctrDelay','ctrEase','ctrEffect','ctrDec','ctrDateFmt','ctrSep','ctrPad'];
+    const CTR_DEFAULTS = { ctrOn: false, ctrMode: 'number', ctrFrom: '0', ctrTo: '1000000', ctrDateFrom: '2020-01-01', ctrDateTo: '2026-12-31', ctrDur: '4', ctrDelay: '0.3', ctrEase: 'out', ctrEffect: 'roll', ctrDec: '0', ctrDateFmt: 'DD/MM/YYYY', ctrSep: true, ctrPad: false };
+    const CTR_MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    const CTR_EASE = {
+      linear: x => x,
+      out: x => 1 - Math.pow(1 - x, 3),
+      inout: x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+      back: x => 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2)
+    };
+    const CTR_CLIP = { roll: 1, slide: 1 };
+    const $c = id => document.getElementById(id);
+    function ctrOn() { const el = $c('ctrOn'); return !!(el && el.checked); }
+    function ctrNum(id, d) { const v = parseFloat($c(id).value); return isNaN(v) ? d : v; }
+    function ctrDay(s, d) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? Date.UTC(+m[1], m[2] - 1, +m[3]) / 864e5 : d; }
+    function ctrCfg() {
+      const date = $c('ctrMode').value === 'date';
+      return {
+        date, effect: $c('ctrEffect').value, ease: $c('ctrEase').value,
+        dur: Math.max(0.2, ctrNum('ctrDur', 4)), delay: Math.max(0, ctrNum('ctrDelay', 0.3)),
+        from: date ? ctrDay($c('ctrDateFrom').value, 18262) : ctrNum('ctrFrom', 0),
+        to: date ? ctrDay($c('ctrDateTo').value, 20818) : ctrNum('ctrTo', 1000),
+        dec: Math.max(0, Math.min(6, Math.round(ctrNum('ctrDec', 0)))),
+        sep: $c('ctrSep').checked, pad: $c('ctrPad').checked, dfmt: $c('ctrDateFmt').value
+      };
+    }
+    function ctrTotal() { const c = ctrCfg(); return c.delay + c.dur; }
+    function ctrValue(t, c) {
+      const u = Math.min(1, Math.max(0, (t - c.delay) / c.dur));
+      return c.from + (c.to - c.from) * (CTR_EASE[c.ease] || CTR_EASE.out)(u);
+    }
+    function ctrFmt(v, c) {
+      if (c.date) {
+        const dt = new Date(Math.round(v) * 864e5), p2 = n => String(n).padStart(2, '0');
+        const Y = dt.getUTCFullYear(), M = dt.getUTCMonth(), D = dt.getUTCDate();
+        return c.dfmt.replace(/YYYY|YY|MMM|MM|DD/g, m => m === 'YYYY' ? String(Y).padStart(4, '0') : m === 'YY' ? p2(Y % 100) : m === 'MMM' ? CTR_MON[M] : m === 'MM' ? p2(M + 1) : p2(D));
+      }
+      const parts = Math.abs(v).toFixed(c.dec).split('.');
+      if (c.sep && !c.pad) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (v < -0.5 * Math.pow(10, -c.dec) ? '-' : '') + parts.join('.');
+    }
+    // Text split around the {counter} token + the widest value string (it fixes the layout, so nothing jitters)
+    function ctrLayout(c) {
+      c = c || ctrCfg();
+      const raw = textInput.value, i = raw.indexOf('{counter}');
+      const pre = i >= 0 ? raw.slice(0, i) : '', post = i >= 0 ? raw.slice(i + 9) : '';
+      const a = ctrFmt(c.from, c), b = ctrFmt(c.to, c);
+      const cand = [b, a];
+      if (!c.date && c.ease === 'back') cand.push(ctrFmt(c.to + (c.to - c.from) * 0.1, c));
+      const L = Math.max(...cand.map(s => s.length));
+      return { pre, post, L, fin: cand.find(s => s.length === L), slotBase: pre.length ? 1 : 0 };
+    }
+    function ctrStrAt(t, c, L) {
+      return ctrFmt(ctrValue(t, c), c).padStart(L, c.pad && !c.date ? '0' : ' ');
+    }
+    function ctrBounce(x) {
+      const n = 7.5625, d = 2.75;
+      if (x < 1 / d) return n * x * x;
+      if (x < 2 / d) { x -= 1.5 / d; return n * x * x + 0.75; }
+      if (x < 2.5 / d) { x -= 2.25 / d; return n * x * x + 0.9375; }
+      x -= 2.625 / d; return n * x * x + 0.984375;
+    }
+    // Draw ops for one slot mid-transition: a = outgoing char, b = incoming char (offsets in em units)
+    function ctrFx(fx, p, a, b) {
+      const e = 1 - Math.pow(1 - p, 3);
+      const op = (ch, o) => ch === ' ' ? null : Object.assign({ ch, dx: 0, dy: 0, sx: 1, sy: 1, a: 1, rot: 0 }, o);
+      let r;
+      switch (fx) {
+        case 'roll':  r = [op(a, { dy: -1.15 * e }), op(b, { dy: 1.15 * (1 - e) })]; break;
+        case 'slide': r = [op(a, { dx: -e, a: 1 - e }), op(b, { dx: 1 - e, a: e })]; break;
+        case 'fly':   r = [op(a, { dx: -0.8 * e, dy: 1.4 * e, sx: 1 - 0.5 * e, sy: 1 - 0.5 * e, a: 1 - e }),
+                           op(b, { dx: 2.4 * (1 - e), dy: -2.2 * (1 - e), sx: 1 + 1.6 * (1 - e), sy: 1 + 1.6 * (1 - e), a: Math.min(1, e * 2.2) })]; break;
+        case 'drop':  r = [op(a, { dy: 0.5 * e, a: Math.max(0, 1 - p * 3) }), op(b, { dy: -1.6 * (1 - ctrBounce(p)), a: Math.min(1, p * 5) })]; break;
+        case 'flip':  r = p < 0.5 ? [op(a, { sy: Math.cos(p * Math.PI) })] : [op(b, { sy: -Math.cos(p * Math.PI) })]; break;
+        case 'zoom':  r = [op(a, { sx: 1 - e, sy: 1 - e, a: 1 - e }), op(b, { sx: e, sy: e, a: e })]; break;
+        case 'spin':  r = [op(a, { rot: 180 * e, sx: 1 - e, sy: 1 - e, a: 1 - e }), op(b, { rot: -180 * (1 - e), sx: e, sy: e, a: e })]; break;
+        case 'fade':  r = [op(a, { a: 1 - p }), op(b, { a: p })]; break;
+        default:      r = [op(b, {})];
+      }
+      return r.filter(Boolean);
+    }
+    // State for time t: per slot, the glyphs to draw. A slot animates when its character changed within the last TR seconds.
+    function counterState(t) {
+      const c = ctrCfg(), lay = ctrLayout(c), TR = 0.28, dt = 1 / 240, N = Math.round(TR / dt);
+      const S = [];
+      for (let k = 0; k <= N; k++) S.push(ctrStrAt(t - k * dt, c, lay.L));
+      const slots = [];
+      for (let j = 0; j < lay.L; j++) {
+        const cur = S[0][j];
+        let last = cur, prev = null, tc = 0, changes = 0;
+        for (let k = 1; k <= N; k++) {
+          const ch = S[k][j];
+          if (ch !== last) { changes++; if (changes === 1) { prev = ch; tc = t - (k - 1) * dt; } last = ch; }
+        }
+        // fast digits (changed more than once in the window) just tick, like a real slot machine
+        slots.push(changes === 1 ? ctrFx(c.effect, Math.min(1, (t - tc) / TR), prev, cur) : ctrFx('tick', 1, ' ', cur));
+      }
+      return { slots, clip: !!CTR_CLIP[c.effect] };
+    }
+
+    // Live preview: a canvas over the stage draws the text with the same renderer the MP4 export uses
+    const ctrCanvas = document.createElement('canvas');
+    ctrCanvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:11;pointer-events:none;display:none';
+    stage.appendChild(ctrCanvas);
+    const ctrCtx = ctrCanvas.getContext('2d');
+    let ctrP = null, ctrSig = '', ctrBusy = false;
+    function ctrCompose(t) {
+      const idle = animState(animSelect.value, t), m = motionState(t);
+      return { ...idle, tx: idle.tx + m.tx, ty: idle.ty + m.ty, scale: idle.scale * m.scale, rot: idle.rot + m.rot,
+               opacity: m.opacity, reveal: m.reveal, blur: idle.blur + m.blur, cursor: m.cursor, ct: t };
+    }
+    async function ctrPrepare(sig, W, H) {
+      ctrBusy = true; window.__ctrFreeze = true;
+      const keys = ['opacity', 'translate', 'scale', 'rotate', 'filter', 'clipPath'];
+      const keep = keys.map(k => [k, wordArt.style[k]]);
+      keys.forEach(k => { wordArt.style[k] = ''; });
+      wordArt.classList.add('exporting');
+      try {
+        const sr = stage.getBoundingClientRect();
+        ctrP = await prepareText(ctrCtx, sr, W / sr.width, H / sr.height);
+        ctrSig = sig;
+      } catch (e) { console.warn(e); }
+      finally {
+        wordArt.classList.remove('exporting');
+        keep.forEach(([k, v]) => { wordArt.style[k] = v; });
+        window.__ctrFreeze = false; ctrBusy = false;
+      }
+    }
+    function ctrPreviewFrame(t) {
+      const on = ctrOn() && (typeof showTextToggle === 'undefined' || showTextToggle.checked);
+      wordArt.classList.toggle('counter-on', on);
+      ctrCanvas.style.display = on ? 'block' : 'none';
+      if (!on) return;
+      const sr = stage.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      const W = Math.max(2, Math.round(sr.width * dpr)), H = Math.max(2, Math.round(sr.height * dpr));
+      if (ctrCanvas.width !== W || ctrCanvas.height !== H) { ctrCanvas.width = W; ctrCanvas.height = H; }
+      const ws = wordArt.style;
+      const sig = [W, H, wordArt.offsetLeft, wordArt.offsetTop, wordArt.offsetWidth, wordArt.offsetHeight, wordArt.className,
+        ws.fontSize, ws.fontWeight, ws.left, ws.top, ws.getPropertyValue('--custom-text'), ws.getPropertyValue('--custom-g1'), ws.getPropertyValue('--custom-g2'),
+        wordArt.textContent, document.fonts.status].join('|');
+      if (sig !== ctrSig && !ctrBusy) ctrPrepare(sig, W, H);
+      if (!ctrP) return;
+      const st = ctrCompose(t);
+      st.ctr = counterState(t % (ctrTotal() + 1.5)); // preview loops: count, hold 1.5 s, replay
+      ctrCtx.setTransform(1, 0, 0, 1, 0, 0);
+      ctrCtx.filter = 'none';
+      ctrCtx.clearRect(0, 0, W, H);
+      ctrCtx.filter = cssFilterFor({ ...st, blur: 0 }, ctrP.kx);
+      renderText(ctrCtx, ctrP, st);
+      ctrCtx.filter = 'none';
+    }
+
+    // Controls
+    function ctrUI() {
+      const date = $c('ctrMode').value === 'date';
+      $c('ctrNumRow').style.display = date ? 'none' : '';
+      $c('ctrDateRow').style.display = date ? '' : 'none';
+      $c('ctrDecBox').style.display = date ? 'none' : '';
+      $c('ctrFmtBox').style.display = date ? '' : 'none';
+      $c('ctrOptRow').style.display = date ? 'none' : '';
+    }
+    function ctrGet() {
+      const o = {};
+      CTR_IDS.forEach(id => { const el = $c(id); o[id] = el.type === 'checkbox' ? el.checked : el.value; });
+      return o;
+    }
+    function ctrSet(s) {
+      s = Object.assign({}, CTR_DEFAULTS, s || {});
+      CTR_IDS.forEach(id => { const el = $c(id); if (el.type === 'checkbox') el.checked = !!s[id]; else el.value = s[id]; });
+      ctrUI();
+    }
+    CTR_IDS.forEach(id => ['input', 'change'].forEach(ev => $c(id).addEventListener(ev, () => { ctrUI(); updateText(); scheduleSave(); })));
+    $c('ctrReplay').addEventListener('click', restartMotionPreview);
+    $c('ctrInsert').addEventListener('click', () => {
+      const s = textInput.selectionStart == null ? textInput.value.length : textInput.selectionStart;
+      textInput.setRangeText('{counter}', s, textInput.selectionEnd == null ? s : textInput.selectionEnd, 'end');
+      textInput.dispatchEvent(new Event('input'));
+    });
+    ctrUI();
+
     // ---------- Local Storage ----------
     const STORAGE_KEY = 'wordart_studio_v1';
 
     function collectState() {
+      ensureSceneLayerOrder();
       return {
+        ctr: ctrGet(),
         text: textInput.value,
+        showText: showTextToggle.checked,
         font: fontSelect.value,
         style: styleSelect.value,
         anim: animSelect.value,
@@ -2747,7 +3978,18 @@ If you want to offset all timestamps of a track such that the first one is zero,
         resH: resH.value,
         imgScale: imgScale.value,
         imgOpacity: imgOpacity.value,
+        imgAnim: imgAnim ? imgAnim.value : 'none',
+        imgEffect: imgEffect ? imgEffect.value : 'none',
+        imgMotionMode: imgMotionMode ? imgMotionMode.value : 'none',
+        imgEnterEffect: imgEnterEffect ? imgEnterEffect.value : 'fade',
+        imgExitEffect: imgExitEffect ? imgExitEffect.value : 'fade',
+        imgMotionDur: imgMotionDur ? imgMotionDur.value : '1.2',
         imgDataUrl: imgDataUrl,
+        designItems: designItems,
+        nextDesignId: nextDesignId,
+        // Bottom-to-top order: index 0 is behind, the final item is in front.
+        sceneLayerOrder: [...sceneLayerOrder],
+        selectedSceneLayer: selectedSceneLayer,
         textLeft: wordArt.style.left || '',
         textTop: wordArt.style.top || '',
         textFree: textIsFree || wordArt.classList.contains('free-pos'),
@@ -2798,9 +4040,20 @@ If you want to offset all timestamps of a track such that the first one is zero,
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return false;
-        const s = JSON.parse(raw);
+        return applyState(JSON.parse(raw));
+      } catch (e) {
+        console.warn('Load failed', e);
+        return false;
+      }
+    }
+
+    function applyState(s) {
+      try {
+        if (!s || typeof s !== 'object') return false;
 
         if (s.text != null) textInput.value = s.text;
+        showTextToggle.checked = s.showText !== false;
+        ctrSet(s.ctr);
         if (s.font) fontSelect.value = s.font;
         if (s.style) styleSelect.value = s.style;
         if (s.anim) animSelect.value = s.anim;
@@ -2817,6 +4070,15 @@ If you want to offset all timestamps of a track such that the first one is zero,
         if (s.resH) resH.value = s.resH;
         if (s.imgScale) imgScale.value = s.imgScale;
         if (s.imgOpacity) imgOpacity.value = s.imgOpacity;
+        if (s.imgAnim && imgAnim) imgAnim.value = s.imgAnim;
+        if (s.imgEffect && imgEffect) imgEffect.value = s.imgEffect;
+        if (s.imgMotionMode && imgMotionMode) imgMotionMode.value = s.imgMotionMode;
+        if (s.imgEnterEffect && imgEnterEffect) imgEnterEffect.value = s.imgEnterEffect;
+        if (s.imgExitEffect && imgExitEffect) imgExitEffect.value = s.imgExitEffect;
+        if (s.imgMotionDur && imgMotionDur) imgMotionDur.value = s.imgMotionDur;
+        if (Array.isArray(s.designItems)) { designItems = s.designItems; nextDesignId = s.nextDesignId || (designItems.length + 1); renderDesignItems(); }
+        if (Array.isArray(s.sceneLayerOrder)) sceneLayerOrder=s.sceneLayerOrder;
+        if (s.selectedSceneLayer) selectedSceneLayer=s.selectedSceneLayer;
         if (s.vidDur) vidDur.value = s.vidDur;
         if (s.vidFps) vidFps.value = s.vidFps;
         if (s.vidQuality) vidQuality.value = s.vidQuality;
@@ -2855,21 +4117,37 @@ If you want to offset all timestamps of a track such that the first one is zero,
           } catch (e) {}
         }
 
+        if (!s.imgDataUrl) {
+          imgDataUrl = null;
+          userImage.style.display = 'none';
+          userImage.removeAttribute('src');
+          thumb.style.display = 'none';
+          thumb.removeAttribute('src');
+        }
         if (s.imgDataUrl) {
           imgDataUrl = s.imgDataUrl;
           thumb.src = imgDataUrl;
           thumb.style.display = 'block';
           userImage.src = imgDataUrl;
           userImage.style.display = s.imgDisplay || 'block';
+          ensureSceneLayerOrder();refreshSceneLayerPanel();
           if (s.imgLeft) userImage.style.left = s.imgLeft;
           if (s.imgTop) userImage.style.top = s.imgTop;
           userImage.style.width = (s.imgScale || 40) + '%';
           userImage.style.opacity = (s.imgOpacity || 100) / 100;
+          updateImageTransform();
         }
 
         updateText();
         updateStage();
 
+        if (!s.textFree) {
+          textIsFree = false;
+          wordArt.classList.remove('free-pos');
+          wordArt.style.left = '50%';
+          wordArt.style.top = '50%';
+          wordArt.style.transform = 'translate(-50%, -50%)';
+        }
         if (s.textFree) {
           textIsFree = true;
           wordArt.classList.add('free-pos');
@@ -2877,6 +4155,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
           if (s.textLeft) wordArt.style.left = s.textLeft;
           if (s.textTop) wordArt.style.top = s.textTop;
         }
+        ensureSceneLayerOrder();
+        refreshSceneLayerPanel();
+        resetEditorHistory();
         return true;
       } catch (e) {
         console.warn('Load failed', e);
@@ -2884,12 +4165,76 @@ If you want to offset all timestamps of a track such that the first one is zero,
       }
     }
 
+    // ---------- Export / Import project (JSON) ----------
+    const PROJECT_FORMAT = 'neroiedit-wordart-project';
+    const PROJECT_VERSION = 1;
+
+    function setSaveHint(msg) {
+      const hint = document.getElementById('saveHint');
+      if (hint) hint.textContent = msg;
+    }
+
+    function exportProject() {
+      try {
+        const project = {
+          format: PROJECT_FORMAT,
+          version: PROJECT_VERSION,
+          exportedAt: new Date().toISOString(),
+          state: collectState()
+        };
+        const blob = new Blob([JSON.stringify(project)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const slug = (textInput.value || 'project').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase().slice(0, 40) || 'project';
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'wordart-' + slug + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setSaveHint('Project exported as JSON');
+      } catch (e) {
+        console.warn('Export failed', e);
+        showAppAlert('Sorry, the project could not be exported.', { title: 'Export failed' });
+      }
+    }
+
+    async function importProjectFile(file) {
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        // Accept the wrapped format, or a bare state object
+        const state = data && data.format === PROJECT_FORMAT ? data.state : (data && data.state ? data.state : data);
+        if (!state || typeof state !== 'object' || Array.isArray(state) || !('text' in state || 'font' in state || 'designItems' in state)) {
+          throw new Error('Not a project file');
+        }
+        if (!(await showAppConfirm('Import "' + file.name + '"? This replaces your current project.', { title: 'Import project?', confirmLabel: 'Import' }))) return;
+        if (!applyState(state)) throw new Error('Could not apply project');
+        saveState();
+        if (typeof syncFormatButtons === 'function') syncFormatButtons();
+        setSaveHint('Project imported');
+      } catch (e) {
+        console.warn('Import failed', e);
+        showAppAlert('That file is not a valid project file. Please choose a .json file exported from this app.', { title: 'Import failed' });
+      }
+    }
+
+    document.getElementById('exportProjectBtn').addEventListener('click', exportProject);
+    document.getElementById('importProjectBtn').addEventListener('click', () => document.getElementById('importProjectInput').click());
+    document.getElementById('importProjectInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      importProjectFile(f);
+    });
+
     async function resetWork() {
       if (!(await showAppConfirm('Start a new work? This will clear the current design and saved data.', {title:'Start a new project?', confirmLabel:'Start new work', danger:true}))) return;
 
       localStorage.removeItem(STORAGE_KEY);
 
       textInput.value = 'NEON DREAMS';
+      showTextToggle.checked = true;
+      designItems = []; selectedDesignId = null; sceneLayerOrder = []; selectedSceneLayer = null; mainTextSlot = null;
       fontSelect.value = 'font-space';
       styleSelect.value = 'style-gradient';
       animSelect.value = 'anim-gradient-shift';
@@ -2900,6 +4245,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
       resH.value = 720;
       imgScale.value = 40;
       imgOpacity.value = 100;
+      if (imgAnim) imgAnim.value = 'none';
+      if (imgEffect) imgEffect.value = 'none';
+      [...IMG_ANIM_CLASSES, ...IMG_EFFECT_CLASSES].forEach(c => userImage.classList.remove(c));
       vidDur.value = 5; vidFps.value = '30'; vidQuality.value = 'high'; vidSnap.checked = true;
       textColorMode.value = 'style';
       textColor.value = '#a78bfa'; textColorHex.value = '#a78bfa';
@@ -2932,8 +4280,12 @@ If you want to offset all timestamps of a track such that the first one is zero,
       wordArt.style.top = '50%';
       wordArt.style.transform = 'translate(-50%, -50%)';
 
+      ctrSet(null);
       updateText();
+      renderDesignItems();
       updateStage();
+      resetEditorHistory();
+      if (typeof syncFormatButtons === 'function') syncFormatButtons();
       const hint = document.getElementById('saveHint');
       if (hint) hint.textContent = 'New work - not saved yet';
     }
@@ -2970,14 +4322,52 @@ If you want to offset all timestamps of a track such that the first one is zero,
     textColorMode.addEventListener('change', () => { updateColorModeUI(); updateText(); scheduleSave(); });
     bgColorMode.addEventListener('change', () => { updateColorModeUI(); updateStage(); scheduleSave(); });
 
+    sizeNum.addEventListener('input', () => {
+      const v = parseFloat(sizeNum.value);
+      if (!(v >= 20)) return; // wait until a usable number is typed
+      sizeRange.value = Math.min(600, v);
+      updateText(); scheduleSave();
+    });
     [textInput, fontSelect, styleSelect, animSelect, sizeRange, weightRange].forEach(el => {
       el.addEventListener('input', () => { updateText(); scheduleSave(); });
       el.addEventListener('change', () => { updateText(); scheduleSave(); });
     });
     [bgSelect, resW, resH, imgScale, imgOpacity].forEach(el => {
-      el.addEventListener('input', () => { updateStage(); scheduleSave(); });
-      el.addEventListener('change', () => { updateStage(); scheduleSave(); });
+      el.addEventListener('input', () => { updateStage(); scheduleSave(); syncFormatButtons(); });
+      el.addEventListener('change', () => { updateStage(); scheduleSave(); syncFormatButtons(); });
     });
+
+    // Device / format presets: PC landscape & Mobile portrait
+    const FORMAT_PRESETS = {
+      pc:     { w: 1280, h: 720,  label: '🖥️ Landscape 16:9 - standard PC / YouTube' },
+      mobile: { w: 720,  h: 1280, label: '📱 Portrait 9:16 - mobile, Reels & TikTok' }
+    };
+    function syncFormatButtons() {
+      const w = parseInt(resW.value) || 0;
+      const h = parseInt(resH.value) || 0;
+      const hint = document.getElementById('formatHint');
+      document.querySelectorAll('#formatSwitch [data-format]').forEach(btn => {
+        const p = FORMAT_PRESETS[btn.dataset.format];
+        const active = p && p.w === w && p.h === h;
+        btn.classList.toggle('active', active);
+        if (active && hint) hint.textContent = p.label;
+      });
+      if (hint && !document.querySelector('#formatSwitch [data-format].active')) {
+        hint.textContent = w + ' × ' + h + (w >= h ? ' · landscape' : ' · portrait');
+      }
+    }
+    document.querySelectorAll('#formatSwitch [data-format]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = FORMAT_PRESETS[btn.dataset.format];
+        if (!p) return;
+        resW.value = p.w;
+        resH.value = p.h;
+        updateStage();
+        syncFormatButtons();
+        scheduleSave();
+      });
+    });
+    syncFormatButtons();
 
     // Save after drag ends
     wordArt.addEventListener('pointerup', scheduleSave);
@@ -3004,7 +4394,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
         userImage.style.left = '28%';
         userImage.style.top = '22%';
         userImage.style.opacity = imgOpacity.value / 100;
+        updateImageTransform();
         updateStage();
+        selectedSceneLayer='uploadedImage'; selectedDesignId=null; renderDesignItems(); selectSceneLayer('uploadedImage');
         scheduleSave();
       };
       reader.readAsDataURL(file);
@@ -3064,7 +4456,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if (!loadState()) {
       updateText();
       updateStage();
+      refreshSceneLayerPanel();
+      resetEditorHistory();
     }
+    if (typeof syncFormatButtons === 'function') syncFormatButtons();
 
   </script>
 </body>

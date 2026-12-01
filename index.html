@@ -44,59 +44,164 @@
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, .btn, .nav-cta, .hamburger, a {
+      -webkit-tap-highlight-color: transparent;
     }
     a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
     img { max-width: 100%; display: block; }
 
-    /* Nav */
+    /* Nav – modern floating glass header */
     nav {
       position: fixed; inset: 0 0 auto 0; z-index: 100;
-      height: 70px;
+      height: 76px;
       display: flex; align-items: center;
-      background: rgba(6,8,14,0.78);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      padding: 12px 0 0;
+      background: transparent;
+      border-bottom: 0;
+      transition: padding 0.25s ease, height 0.25s ease;
+    }
+    nav.scrolled {
+      height: 64px;
+      padding-top: 8px;
+    }
+    nav.scrolled .nav-inner {
+      background: #0B0C13;
+      border-color: rgba(255,255,255,0.1);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(94,234,212,0.06);
     }
     .nav-inner {
-      width: min(1200px, calc(100% - 40px));
+      width: min(1120px, calc(100% - 32px));
       margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px 10px 16px;
+      background: #0B0C13;
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1.05rem; color: var(--text);
-      letter-spacing: -0.02em;
+      font-weight: 800; font-size: 0.98rem; color: var(--text);
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+      padding: 4px 6px 4px 2px;
+      border-radius: 999px;
+      transition: opacity 0.15s ease;
     }
-    .brand img { width: 36px; height: 36px; border-radius: 20px; }
-    .nav-links { display: flex; gap: 28px; list-style: none; }
-    .nav-links a { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; transition: color 0.15s ease; }
-    .nav-links a:hover { color: var(--text); }
+    .brand:hover { opacity: 0.9; color: var(--text); }
+    .brand img {
+      width: 32px; height: 32px; border-radius: 20px;
+      box-shadow: 0 0 0 1px rgba(94,234,212,0.25), 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-text strong { font-size: 0.95rem; letter-spacing: -0.03em; }
+    .brand-text span {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text-dim);
+    }
+    .nav-links {
+      display: flex; gap: 4px; list-style: none;
+      align-items: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .nav-links a {
+      color: var(--text-muted); font-size: 0.86rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+    }
+    .nav-actions {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
     .nav-cta {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #041016; font-weight: 700; font-size: 0.88rem;
-      padding: 10px 18px; border-radius: 999px;
+      color: #041016; font-weight: 700; font-size: 0.84rem;
+      padding: 10px 16px; border-radius: 999px;
       display: inline-flex; align-items: center; gap: 7px; border: 0; cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 4px 16px rgba(94,234,212,0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 4px 18px rgba(94,234,212,0.25);
+      white-space: nowrap;
     }
-    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(94,234,212,0.3); }
-    .nav-cta i { font-size: 0.95rem; }
-    .social-links { display: flex; gap: 8px; align-items: center; }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 8px 24px rgba(94,234,212,0.35);
+    }
+    .nav-cta i { font-size: 0.9rem; }
+    .nav-cta .cta-label { display: inline; }
+    .social-links { display: flex; gap: 6px; align-items: center; }
     .social-links a {
-      width: 36px; height: 36px; display: grid; place-items: center;
-      border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
-      color: var(--text-muted); font-size: 0.9rem;
-      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 999px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--text-muted); font-size: 0.85rem;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
     }
-    .social-links a:hover { color: var(--accent); border-color: var(--border-strong); background: var(--bg-card-hover); }
-    .hamburger { display: none; background: none; border: 0; color: var(--text); font-size: 1.3rem; cursor: pointer; }
+    .social-links a:hover {
+      color: var(--accent);
+      border-color: rgba(94,234,212,0.35);
+      background: rgba(94,234,212,0.08);
+      transform: translateY(-1px);
+    }
+    .hamburger {
+      display: none; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text); font-size: 1.05rem; cursor: pointer;
+      width: 40px; height: 40px; border-radius: 999px;
+      place-items: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .hamburger:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.14); }
     .mobile-menu {
-      display: none; position: fixed; inset: 68px 0 0 0; z-index: 99;
-      background: rgba(7,9,15,0.96); backdrop-filter: blur(12px);
-      padding: 24px; flex-direction: column; gap: 8px;
+      display: none; position: fixed; inset: 0 0 0 0; z-index: 99;
+      background: rgba(6,8,14,0.92); backdrop-filter: blur(18px);
+      padding: 88px 24px 32px;
+      flex-direction: column; gap: 6px;
+      animation: menuIn 0.22s ease;
+    }
+    @keyframes menuIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a { color: var(--text); padding: 14px 4px; border-bottom: 1px solid var(--border); font-weight: 600; }
+    .mobile-menu a {
+      color: var(--text); padding: 14px 16px; border-radius: 14px;
+      font-weight: 600; font-size: 1.05rem;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .mobile-menu a:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.08);
+      color: var(--accent);
+    }
+    .mobile-menu .mobile-cta {
+      margin-top: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041016 !important;
+      text-align: center;
+      border: 0 !important;
+    }
+    .mobile-menu .mobile-social {
+      display: flex; gap: 10px; margin-top: 18px; padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-menu .mobile-social a {
+      width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+      border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 1rem;
+    }
 
     /* Hero */
     .hero {
@@ -166,13 +271,64 @@
 
     .hero-meta { color: var(--text-dim); font-size: 0.92rem; }
     .hero-meta strong { color: var(--text); font-weight: 600; }
-    .hero-visual {
-      border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border); background: var(--bg-card);
-      box-shadow: var(--shadow);
-      aspect-ratio: 16/10;
+    .hero-visual-wrap {
+      position: relative;
+      padding: 10px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(94,234,212,0.18), rgba(129,140,248,0.12), rgba(255,255,255,0.04));
+      box-shadow: 0 28px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(94,234,212,0.12);
     }
-    .hero-visual iframe { width: 100%; height: 100%; border: 0; }
+    .hero-visual-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -18% -8% auto;
+      height: 55%;
+      background: radial-gradient(ellipse at center, rgba(94,234,212,0.2), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(10px);
+    }
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: #07090f;
+      aspect-ratio: 16/10;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .hero-visual iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .hero-visual-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+    .hero-visual-meta span {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .hero-visual-meta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hero-visual-meta a:hover { color: #fff; }
 
     /* Sections */
     section { padding: 96px 20px; }
@@ -185,46 +341,215 @@
 
     /* About */
     #about { background: var(--bg-elevated); }
-    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
+    .about-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 52px; align-items: center; }
     .about-text h2 { font-size: 2rem; letter-spacing: -0.03em; margin-bottom: 14px; }
     .about-text p { color: var(--text-muted); margin-bottom: 14px; }
-    .services { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .about-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
     .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 22px; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px 20px;
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transition: opacity .25s ease;
     }
     .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
+      transform: translateY(-5px);
+      border-color: rgba(94,234,212,0.28);
       background: var(--bg-card-hover);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.28), 0 0 0 1px rgba(94,234,212,0.06);
+    }
+    .card:hover::before { opacity: 1; }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .card-icon {
-      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; font-size: 1.15rem;
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(145deg, rgba(94,234,212,0.14), rgba(129,140,248,0.1));
+      color: var(--accent); font-size: 1.15rem;
+      border: 1px solid rgba(94,234,212,0.16);
+      box-shadow: 0 0 18px rgba(94,234,212,0.06);
+      transition: transform .25s ease, box-shadow .25s ease;
     }
-    .card h3 { font-size: 1.05rem; margin-bottom: 6px; letter-spacing: -0.01em; }
-    .card p { color: var(--text-muted); font-size: 0.92rem; margin: 0; line-height: 1.55; }
+    .card:hover .card-icon {
+      transform: scale(1.06);
+      box-shadow: 0 0 24px rgba(94,234,212,0.14);
+    }
+    .card-index {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .card-tags span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .card:nth-child(2) .card-icon { color: #a5b4fc; border-color: rgba(129,140,248,0.2); background: linear-gradient(145deg, rgba(129,140,248,0.14), rgba(94,234,212,0.08)); }
+    .card:nth-child(3) .card-icon { color: #f9a8d4; border-color: rgba(244,114,182,0.2); background: linear-gradient(145deg, rgba(244,114,182,0.12), rgba(129,140,248,0.08)); }
+    .card:nth-child(4) .card-icon { color: #67e8f9; border-color: rgba(34,211,238,0.2); background: linear-gradient(145deg, rgba(34,211,238,0.12), rgba(94,234,212,0.08)); }
 
-    /* Updates */
-    .updates { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    /* Updates – modern product cards */
+    .updates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
     .update {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
     }
     .update:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
-      box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+      transform: translateY(-6px);
+      border-color: rgba(94,234,212,0.28);
+      background: var(--bg-card-hover);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.32), 0 0 0 1px rgba(94,234,212,0.08);
     }
-    .update img { width: 100%; height: 180px; object-fit: cover; background: #151a26; }
-    .update-body { padding: 18px 20px 20px; }
-    .update-date { color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
-    .update h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .update h3 a { color: var(--text); }
+    .update-media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #151a26;
+    }
+    .update-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .update:hover .update-media img { transform: scale(1.05); }
+    .update-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(6,8,14,0.55) 100%);
+      pointer-events: none;
+    }
+    .update-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #041016;
+      background: linear-gradient(135deg, var(--accent), #99f6e4);
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(94,234,212,0.25);
+    }
+    .update-badge.is-research {
+      background: linear-gradient(135deg, var(--accent-2), #a5b4fc);
+      color: #0b1020;
+      box-shadow: 0 6px 16px rgba(129,140,248,0.25);
+    }
+    .update-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 18px 20px 20px;
+    }
+    .update-date {
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .update h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .update h3 a {
+      color: var(--text);
+      transition: color .15s ease;
+    }
     .update h3 a:hover { color: var(--accent); }
-    .update p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px; }
-    .link-arrow { color: var(--accent); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .update p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 0 0 16px;
+      line-height: 1.55;
+      flex: 1;
+    }
+    .link-arrow {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      transition: gap .15s ease, color .15s ease;
+    }
+    .link-arrow:hover {
+      color: #fff;
+      gap: 11px;
+    }
+    .link-arrow i {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
 
     /* Awards – modern recognition cards */
     #awards { background: var(--bg-elevated); }
@@ -317,9 +642,12 @@
     }
     .clients-row {
       display: flex;
-      gap: 20px;
+      --gap: 20px;
+      gap: var(--gap);
+      padding-right: var(--gap); /* makes the -50% loop seamless */
       align-items: center;
       width: max-content;
+      will-change: transform;
       animation: scroll-left 40s linear infinite;
     }
     .clients-row.reverse {
@@ -679,36 +1007,164 @@
     }
     .suggest button:hover { color: var(--text); border-color: var(--border-strong); }
 
+    /* Tablet / mobile */
     @media (max-width: 900px) {
-      .nav-links, .nav-cta, .social-links { display: none; }
-      .hamburger { display: block; }
-      .hero-inner, .about-grid, .updates, .contact-form { grid-template-columns: 1fr; }
+      nav { height: 68px; padding-top: 10px; }
+      .nav-inner { width: min(100%, calc(100% - 16px)); padding: 8px 10px 8px 12px; }
+      .nav-links, .social-links { display: none; }
+      .hamburger { display: grid; }
+      .brand-text span { display: none; }
+      .nav-actions { gap: 6px; }
+      .nav-cta {
+        display: inline-flex;
+        width: 42px; height: 42px; padding: 0;
+        border-radius: 999px;
+        justify-content: center; align-items: center;
+        box-shadow: 0 4px 14px rgba(94,234,212,0.3);
+        font-size: 0;
+        gap: 0;
+      }
+      .nav-cta .cta-label { display: none; }
+      .nav-cta i {
+        font-size: 1rem;
+        color: #041016;
+      }
+      .mobile-menu {
+        padding: 84px 18px 28px;
+      }
+      .mobile-menu a {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+      }
+      .mobile-menu .mobile-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 50px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 8px 24px rgba(94,234,212,0.2);
+      }
+      section { padding: 64px 16px; }
+      .wrap { width: min(100%, 100%); }
+      .section-head { margin-bottom: 36px; }
+      .section-head h2 { font-size: clamp(1.6rem, 6vw, 2.1rem); }
+      .hero {
+        min-height: auto;
+        padding: 110px 16px 56px;
+      }
+      .hero-inner, .about-grid, .updates, .contact-form, .services {
+        grid-template-columns: 1fr;
+      }
+      .hero-inner { gap: 36px; }
+      .about-grid { gap: 36px; }
+      .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+      .hero p.lead { font-size: 1rem; max-width: none; }
+      .hero-actions { gap: 10px; }
+      .btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px;
+        padding: 14px 18px;
+      }
+      .hero-actions .btn { width: auto; flex: 1 1 auto; min-width: 140px; }
+      .hero-visual-wrap { padding: 8px; border-radius: 18px; }
+      .hero-visual { aspect-ratio: 16/9; border-radius: 14px; }
+      .hero-visual-meta { flex-wrap: wrap; gap: 8px; }
+      .services { gap: 12px; }
+      .updates { gap: 14px; }
       .awards { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .award { padding: 18px 16px 16px; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
       .footer-brand { grid-column: 1 / -1; padding-right: 0; }
-      .hero { padding-top: 100px; }
-      .hero-visual { aspect-ratio: 16/9; }
-      .client-logo {
-        height: 60px;
-        min-width: 110px;
-        padding: 10px 18px;
+      .contact-form {
+        padding: 24px 18px 20px;
+        border-radius: 18px;
+        gap: 14px;
       }
-      .client-logo img { height: 28px; max-width: 90px; }
-      .clients-row { gap: 14px; }
-      .clients-marquee { gap: 12px; }
+      .form-submit { flex-direction: column; align-items: stretch; }
+      .form-submit .btn-primary { width: 100%; }
+      .client-logo {
+        height: 56px;
+        min-width: 104px;
+        padding: 10px 16px;
+      }
+      .client-logo img { height: 26px; max-width: 86px; }
+      .clients-row { --gap: 12px; }
+      .clients-marquee { gap: 10px; }
+      #topBtn {
+        right: 14px;
+        bottom: 18px;
+        width: 44px;
+        height: 44px;
+      }
+      .terminal {
+        width: min(100vw - 20px, 420px);
+        max-height: min(78vh, 560px);
+      }
     }
-    @media (max-width: 520px) {
+
+    /* Phones */
+    @media (max-width: 600px) {
       .awards { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+      section { padding: 52px 14px; }
+      .hero { padding: 100px 14px 48px; }
+      .hero-actions {
+        flex-direction: column;
+      }
+      .hero-actions .btn {
+        width: 100%;
+        min-width: 0;
+      }
+      .about-text h2 { font-size: 1.7rem; }
+      .card, .update { border-radius: 16px; }
+      .update-body { padding: 16px; }
+      .update-badge { top: 10px; left: 10px; font-size: 0.64rem; padding: 5px 9px; }
+      .contact-form {
+        grid-template-columns: 1fr;
+        padding: 20px 14px 16px;
+      }
+      .form-group.full { grid-column: 1; }
+      .brand-text strong { font-size: 0.9rem; }
+      .nav-inner { gap: 8px; }
+    }
+
+    /* Very small phones */
+    @media (max-width: 380px) {
+      .nav-cta, .hamburger { width: 38px; height: 38px; }
+      .hero h1 { font-size: 1.75rem; }
+      .section-head h2 { font-size: 1.45rem; }
+    }
+
+    /* Prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *:not(.clients-row), *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      /* Marquee keeps running (slowly) so the logos never look frozen */
+      .clients-row { animation-duration: 80s; }
+      .clients-row.reverse { animation-duration: 90s; }
     }
   </style>
 </head>
 <body>
-  <nav>
+  <nav id="siteNav">
     <div class="nav-inner">
       <a href="#home" class="brand">
         <img src="images/favicon.ico" alt="">
-        Neroitech Inventions
+        <span class="brand-text">
+          <strong>Neroitech</strong>
+          <span>Inventions</span>
+        </span>
       </a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
@@ -716,16 +1172,18 @@
         <li><a href="#awards">Awards</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="social-links">
-        <a href="https://www.linkedin.com/company/neroitech-inventions" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://medium.com/@neroitech-inventions" target="_blank" aria-label="Medium"><i class="fa-brands fa-medium"></i></a>
-        <a href="https://x.com/neroitech" target="_blank" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://www.youtube.com/@neroitech-inventions" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <div class="nav-actions">
+        <div class="social-links">
+          <a href="https://www.linkedin.com/company/neroitech-inventions" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://medium.com/@neroitech-inventions" target="_blank" aria-label="Medium"><i class="fa-brands fa-medium"></i></a>
+          <a href="https://x.com/neroitech" target="_blank" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com/@neroitech-inventions" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <button type="button" class="nav-cta" id="openTerminal" title="AI Assist" aria-label="AI Assist">
+          <i class="fa-solid fa-robot"></i><span class="cta-label">AI Assist</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
       </div>
-      <button type="button" class="nav-cta" id="openTerminal" title="AI Assist">
-        <i class="fa-solid fa-robot"></i> AI Assist
-      </button>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
   </nav>
   <div class="mobile-menu" id="mobileMenu">
@@ -733,9 +1191,13 @@
     <a href="#updates">Updates</a>
     <a href="#awards">Awards</a>
     <a href="#contact">Contact</a>
-    <a href="https://www.linkedin.com/company/neroitech-inventions" target="_blank">LinkedIn</a>
-    <a href="https://medium.com/@neroitech-inventions" target="_blank">Medium</a>
-    <a href="https://x.com/neroitech" target="_blank">X</a>
+    <button type="button" class="mobile-cta" id="openTerminalMobile"><i class="fa-solid fa-robot"></i> AI Assist</button>
+    <div class="mobile-social">
+      <a href="https://www.linkedin.com/company/neroitech-inventions" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://medium.com/@neroitech-inventions" target="_blank" aria-label="Medium"><i class="fa-brands fa-medium"></i></a>
+      <a href="https://x.com/neroitech" target="_blank" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.youtube.com/@neroitech-inventions" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    </div>
   </div>
 
   <header class="hero" id="home">
@@ -753,8 +1215,23 @@
           For innovative digital solutions, content and research
         </div>
       </div>
-      <div class="hero-visual">
-        <iframe src="https://www.youtube.com/embed/7JlzdqYJ0oM?si=WSyU6JDFBVrswKmj" allowfullscreen title="Neroitech video"></iframe>
+      <div class="hero-visual-wrap">
+        <div class="hero-visual">
+          <iframe
+            src="https://www.youtube.com/embed/SqgKXo6msOQ?si=nwyHVejIcgUfv_1C"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Neroitech video"
+          ></iframe>
+        </div>
+        <div class="hero-visual-meta">
+          <span>Watch our story</span>
+          <a href="https://www.youtube.com/@neroitech-inventions" target="_blank" rel="noopener noreferrer">
+            YouTube channel <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -762,6 +1239,7 @@
   <section id="about">
     <div class="wrap about-grid">
       <div class="about-text">
+        <div class="about-kicker"><i class="fa-solid fa-sparkles"></i> What we do</div>
         <h2>Who we are</h2>
         <p>Neroitech Inventions is an award-winning team that has been building digital products since 2016. We focus on practical tools, interactive experiences (including Neroitech Kids), research, and engaging content that people actually use.</p>
         <p>We work with businesses, communities, and creators to turn ideas into working products, from free online tools and crypto utilities to educational toys and impactful research.</p>
@@ -771,26 +1249,42 @@
         </div>
       </div>
       <div class="services">
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-pen-fancy"></i></div>
+        <article class="card">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-pen-fancy"></i></div>
+            <span class="card-index">01</span>
+          </div>
           <h3>Writing & Research</h3>
           <p>Clear reports, pitch decks, and research that build authority and get noticed.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-people-group"></i></div>
+          <div class="card-tags"><span>Reports</span><span>Pitch decks</span><span>Authority</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-people-group"></i></div>
+            <span class="card-index">02</span>
+          </div>
           <h3>Community & Engagement</h3>
-          <p>Quest systems, promotion tools, and strategies that turn passive audiences into active participants.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-video"></i></div>
+          <p>Tools and quest systems built to activate and grow your community.</p>
+          <div class="card-tags"><span>Quests</span><span>Growth</span><span>Retention</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-video"></i></div>
+            <span class="card-index">03</span>
+          </div>
           <h3>Content & Creative</h3>
           <p>Visuals, social content, and multimedia designed to reach and hold attention.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><i class="fa-solid fa-cog"></i></div>
+          <div class="card-tags"><span>Visuals</span><span>Social</span><span>Multimedia</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-solid fa-cog"></i></div>
+            <span class="card-index">04</span>
+          </div>
           <h3>Digital Tools & Products</h3>
           <p>Free practical tools, innovations and web products built to solve real problems.</p>
-        </div>
+          <div class="card-tags"><span>Web apps</span><span>Utilities</span><span>Kids toys</span></div>
+        </article>
       </div>
     </div>
   </section>
@@ -799,43 +1293,55 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Latest updates</h2>
-        <p>Discover what we've been building</p>
+        <p>Shipped products, research, and experiments from the Neroitech team.</p>
       </div>
       <div class="updates">
         <article class="update">
-          <img src="images/blog-image1.jpg" alt="SnappQuest">
+          <div class="update-media">
+            <span class="update-badge">Product</span>
+            <img src="images/blog-image1.jpg" alt="NoWalletConnect">
+          </div>
           <div class="update-body">
             <div class="update-date">September 2026</div>
-            <h3><a href="https://niti.com.ng/tools/nowalletconnect/" target="_blank">NoWalletConnect</a></h3>
+            <h3><a href="https://niti.com.ng/tools/nowalletconnect/" target="_blank" rel="noopener noreferrer">NoWalletConnect</a></h3>
             <p>Walletless USDT payment gateway for Polygon and Solana that automatically verifies payments.</p>
-            <a class="link-arrow" href="https://niti.com.ng/tools/nowalletconnect/" target="_blank">View app <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="link-arrow" href="https://niti.com.ng/tools/nowalletconnect/" target="_blank" rel="noopener noreferrer">View app <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           </div>
         </article>
         <article class="update">
-          <img src="images/blog-image2.jpg" alt="ZeroConnect">
+          <div class="update-media">
+            <span class="update-badge">Product</span>
+            <img src="images/blog-image2.jpg" alt="SharedNote">
+          </div>
           <div class="update-body">
             <div class="update-date">November 2026</div>
-            <h3><a href="https://niti.com.ng/tools/sharednote" target="_blank">SharedNote</a></h3>
+            <h3><a href="https://niti.com.ng/tools/sharednote" target="_blank" rel="noopener noreferrer">SharedNote</a></h3>
             <p>A collaborative note-taking tool that allows users to create, edit, and share notes in real-time.</p>
-            <a class="link-arrow" href="https://niti.com.ng/tools/sharednote" target="_blank">View app <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="link-arrow" href="https://niti.com.ng/tools/sharednote" target="_blank" rel="noopener noreferrer">View app <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           </div>
         </article>
         <article class="update">
-          <img src="images/blog-image3.jpg" alt="2025 Recap">
+          <div class="update-media">
+            <span class="update-badge is-research">Story</span>
+            <img src="images/blog-image3.jpg" alt="2025 Recap">
+          </div>
           <div class="update-body">
             <div class="update-date">January 2026</div>
-            <h3><a href="https://medium.com/@neroitech-inventions/neroitech-inventions-a-decade-of-vision-the-trials-of-web3-and-the-rise-of-a-new-era-2025-recap-982730d99f41" target="_blank">2025 Recap</a></h3>
+            <h3><a href="https://medium.com/@neroitech-inventions/neroitech-inventions-a-decade-of-vision-the-trials-of-web3-and-the-rise-of-a-new-era-2025-recap-982730d99f41" target="_blank" rel="noopener noreferrer">2025 Recap</a></h3>
             <p>A Decade of Vision and the Rise of a New Era, Our NITI 2025 Recap and Our 2026 Outlook.</p>
-            <a class="link-arrow" href="https://medium.com/@neroitech-inventions/neroitech-inventions-a-decade-of-vision-the-trials-of-web3-and-the-rise-of-a-new-era-2025-recap-982730d99f41" target="_blank">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="link-arrow" href="https://medium.com/@neroitech-inventions/neroitech-inventions-a-decade-of-vision-the-trials-of-web3-and-the-rise-of-a-new-era-2025-recap-982730d99f41" target="_blank" rel="noopener noreferrer">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           </div>
         </article>
         <article class="update">
-          <img src="images/blog-image4.jpg" alt="Solana DePIN Report">
+          <div class="update-media">
+            <span class="update-badge is-research">Research</span>
+            <img src="images/blog-image4.jpg" alt="Solana DePIN Report">
+          </div>
           <div class="update-body">
             <div class="update-date">July 2025</div>
-            <h3><a href="https://earn.superteam.fun/listing/write-a-5-10-page-report-on-solana-depin" target="_blank">Report on Solana DePIN</a></h3>
+            <h3><a href="https://earn.superteam.fun/listing/write-a-5-10-page-report-on-solana-depin" target="_blank" rel="noopener noreferrer">Report on Solana DePIN</a></h3>
             <p>Our Solana DePIN research was selected as the #1 report by the Solana Foundation.</p>
-            <a class="link-arrow" href="https://earn.superteam.fun/listing/write-a-5-10-page-report-on-solana-depin" target="_blank">View report <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="link-arrow" href="https://earn.superteam.fun/listing/write-a-5-10-page-report-on-solana-depin" target="_blank" rel="noopener noreferrer">View report <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           </div>
         </article>
       </div>
@@ -1078,8 +1584,22 @@
   <script>
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
+    const siteNav = document.getElementById('siteNav');
     hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
     mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+    const openTerminalMobile = document.getElementById('openTerminalMobile');
+    if (openTerminalMobile) {
+      openTerminalMobile.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.getElementById('openTerminal')?.click();
+      });
+    }
+    function updateNavScroll() {
+      if (!siteNav) return;
+      siteNav.classList.toggle('scrolled', window.scrollY > 24);
+    }
+    window.addEventListener('scroll', updateNavScroll, { passive: true });
+    updateNavScroll();
 
     const topBtn = document.getElementById('topBtn');
     window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 300));
@@ -1093,74 +1613,92 @@
     const terminalInput = document.getElementById('terminalInput');
 
     const knowledge = [
-      { keys: ['who', 'about', 'company', 'neroitech', 'niti'], reply: 'Neroitech Inventions (NITI) is an award-winning team founded in 2016. We build practical digital tools, interactive experiences (including Neroitech Kids digital toys), research, and content that people actually use. We focus on shipping useful products, from free online tools and crypto utilities to educational toys and research that stands out.' },
-      { keys: ['contact', 'email', 'phone', 'reach', 'hire', 'work'], reply: 'You can reach us at (+234) 810-785-4712 or use the contact form on this page. We help with digital solutions, content, and research.' },
-      { keys: ['tool', 'tools', 'app', 'apps', 'list tools', 'list niti'], reply: 'Here are the Neroitech tools:<br><br>'
+      { keys: ['who', 'about', 'company', 'neroitech', 'niti', 'what is neroitech'], reply: 'Neroitech Inventions (NITI) is an award-winning team founded in 2016. We build practical digital tools, interactive experiences (including Neroitech Kids digital toys), research, and content people actually use. Our work spans free online tools, creative studios, crypto utilities, community products, and research recognized by the Solana Foundation.' },
+      { keys: ['founded', 'when', 'started', '2016', 'history', 'decade'], reply: 'Neroitech Inventions has been building digital solutions since 2016 - a decade of shipping tools, research, creative work, and community products.' },
+      { keys: ['contact', 'email', 'phone', 'reach', 'hire', 'work with', 'get in touch'], reply: 'You can reach us at (+234) 810-785-4712 or use the contact form on this page. We help with digital solutions, content, research, community tools, and product builds.' },
+      { keys: ['service', 'services', 'what do you do', 'offer', 'what we do'], reply: 'We offer four main things:<br><br>'
+        + '<strong>Writing & Research</strong> - clear reports, pitch decks, and research that build authority (including work selected by the Solana Foundation).<br>'
+        + '<strong>Community & Engagement</strong> - quest systems and promotion tools that turn audiences into active participants.<br>'
+        + '<strong>Content & Creative</strong> - visuals and multimedia designed to reach and hold attention.<br>'
+        + '<strong>Digital Tools & Products</strong> - free practical tools including NeroiEdit, Neroitech Kids, crypto utilities, and web products that solve real problems.' },
+      { keys: ['tool', 'tools', 'app', 'apps', 'list tools', 'list niti', 'all tools', 'products'], reply: 'Here are the Neroitech tools and products:<br><br>'
+        + '<strong>Creative</strong><br>'
+        + '<a href="https://niti.com.ng/tools/neroiedit" target="_blank">NeroiEdit</a> - Image & Video Studio<br>'
+        + '<a href="https://niti.com.ng/tools/neroiedit/image.html" target="_blank">WordArt Studio</a> - stylized text / image editor<br>'
+        + '<a href="https://niti.com.ng/tools/neroiedit/video.html" target="_blank">Video Editor</a> - timeline editor in the browser<br><br>'
+        + '<strong>Productivity</strong><br>'
         + '<a href="https://niti.com.ng/tools/resume-builder" target="_blank">Free Resume Builder</a><br>'
-        + '<a href="https://niti.com.ng/tools/neroiedit" target="_blank">NeroiEdit (Image & Video Studio)</a><br>'
-        + '<a href="https://niti.com.ng/tools/neroiedit/image.html" target="_blank">- WordArt / Image Editor</a><br>'
-        + '<a href="https://niti.com.ng/tools/neroiedit/video.html" target="_blank">- Video Editor</a><br>'
-        + '<a href="https://niti.com.ng/tools/sharednote" target="_blank">SharedNote (Online Notepad)</a><br>'
+        + '<a href="https://niti.com.ng/tools/sharednote" target="_blank">SharedNote</a> - online notepad<br>'
         + '<a href="https://niti.com.ng/tools/gig-builder" target="_blank">Gig Builder</a><br>'
-        + '<a href="https://niti.com.ng/tools/html-live" target="_blank">HTML Live Preview</a><br>'
-        + '<a href="https://niti.com.ng/tools/kids" target="_blank">Neroitech Kids (Digital Toys)</a><br>'
-        + '<a href="https://niti.com.ng/tools/ip-detector" target="_blank">My IP Address</a><br>'
-        + '<a href="https://urlmini.github.io" target="_blank">URL Shortener</a><br>'
+        + '<a href="https://niti.com.ng/tools/html-live" target="_blank">HTML Live Preview</a><br><br>'
+        + '<strong>Utilities</strong><br>'
         + '<a href="https://niti.com.ng/tools/qrcode" target="_blank">QR Code Generator</a><br>'
         + '<a href="https://niti.com.ng/tools/quote-generator" target="_blank">Quote Generator</a><br>'
         + '<a href="https://niti.com.ng/tools/countdown-timer" target="_blank">Countdown Timer</a><br>'
+        + '<a href="https://niti.com.ng/tools/ip-detector" target="_blank">My IP Address</a><br>'
+        + '<a href="https://urlmini.github.io" target="_blank">URL Shortener</a><br>'
         + '<a href="https://niti.com.ng/tools/x-link-analyzer" target="_blank">X Link Analyzer</a><br>'
+        + '<a href="https://niti.com.ng/tools/deviceworth" target="_blank">Device Worth (NG)</a><br><br>'
+        + '<strong>Community & Crypto</strong><br>'
+        + '<a href="https://niti.com.ng/snappquest" target="_blank">SnappQuest</a><br>'
+        + '<a href="https://niti.com.ng/tools/nowalletconnect/" target="_blank">NoWalletConnect</a><br>'
         + '<a href="https://niti.com.ng/tools/cross-chain/" target="_blank">Polygon ↔ Solana Bridge</a><br>'
         + '<a href="https://niti.com.ng/tools/bagflow/" target="_blank">Crypto BagFlow</a><br>'
         + '<a href="https://niti.com.ng/tools/btc-prediction-tool" target="_blank">Bitcoin Market Prediction</a><br>'
-        + '<a href="https://niti.com.ng/tools/usd-ngn" target="_blank">USD to Naira Rate</a><br>'
-        + '<a href="https://niti.com.ng/tools/deviceworth" target="_blank">Device Worth (NG)</a>'},
+        + '<a href="https://niti.com.ng/tools/usd-ngn" target="_blank">USD to Naira Rate</a><br><br>'
+        + '<strong>Kids</strong><br>'
+        + '<a href="https://niti.com.ng/tools/kids" target="_blank">Neroitech Kids</a> - digital toys for parents and kids' },
+      { keys: ['neroiedit', 'neroi edit', 'image and video', 'image & video', 'creative studio'], reply: 'NeroiEdit is Neroitech’s free browser-based creative studio with two apps:<br><br>'
+        + '<strong>WordArt Studio (Image Editor)</strong> - design stylized text with fonts, gradients, neon, fire, chrome and more; add animations, backgrounds and image overlays; drag layers on the canvas; export high-res PNG. Great for thumbnails, posters and social graphics.<br>'
+        + '<a href="https://niti.com.ng/tools/neroiedit/image.html" target="_blank">Open WordArt Studio</a><br><br>'
+        + '<strong>Video Editor</strong> - import video, audio and images; edit on a timeline; add text overlays and templates; adjust brightness, contrast and speed; export. Built for quick cuts and captioned content.<br>'
+        + '<a href="https://niti.com.ng/tools/neroiedit/video.html" target="_blank">Open Video Editor</a><br><br>'
+        + 'Hub: <a href="https://niti.com.ng/tools/neroiedit" target="_blank">niti.com.ng/tools/neroiedit</a>' },
+      { keys: ['wordart', 'word art', 'image editor', 'text design', 'png export', 'neon text', 'stylized text'], reply: 'NeroiEdit WordArt Studio is a free image editor for stylized text. Pick fonts, solid or gradient colors, styles (neon, fire, ice, chrome, gold, matrix, cyber, and more), animations (pulse, float, glitch, bounce, etc.), backgrounds, and optional image overlays. Drag text and images on the canvas and export as PNG.<br><br><a href="https://niti.com.ng/tools/neroiedit/image.html" target="_blank">Open WordArt Studio</a>' },
+      { keys: ['video', 'video editor', 'timeline', 'edit video', 'caption'], reply: 'NeroiEdit Video Editor is a free browser video editor. Import video, audio and images; arrange clips on a timeline; trim and split; add text overlays and templates; adjust brightness, contrast and speed; then export. Ideal for short edits and captioned clips.<br><br><a href="https://niti.com.ng/tools/neroiedit/video.html" target="_blank">Open Video Editor</a>' },
       { keys: ['kids', 'kid', 'children', 'child', 'toy', 'toys', 'digital toys', 'neroitech kids', 'family', 'parents'], reply: 'Neroitech Kids is a collection of fun digital toys for parents and kids to play with together. Current toys include:<br><br>'
         + '<strong>Sound Torch</strong> - turns the phone flashlight on when it hears sound or voice commands like “let there be light”, “day”, “night”, “on”, “off”.<br>'
         + '<strong>Boogie Beast</strong> - dancing monsters that groove to any music (demo, microphone, or your own song).<br>'
-        + '<strong>ABC & 123</strong> - say a letter or number and watch it appear big and colorful. Switch between the alphabet and numbers 1-100.<br>'
+        + '<strong>ABC & 123</strong> - say a letter or number and watch it appear big and colorful. Switch between the alphabet and numbers 1–100.<br>'
         + '<strong>Animal Friends</strong> - say an animal name or tap one to see it big with its sound (dog, lion, frog, and more).<br><br>'
         + 'More toys are being added over time.<br><br>'
         + '<a href="https://niti.com.ng/tools/kids" target="_blank">Open Neroitech Kids</a>' },
-      { keys: ['sound torch', 'torch', 'flashlight', 'voice command', 'let there be light'], reply: 'Sound Torch is a fun digital toy in Neroitech Kids. It turns the phone torch on when it detects sound, and you can also control it with voice commands like “torch on”, “let there be light”, “day”, “night”, “on”, and “off”. Perfect for parents and kids.<br><br><a href="https://niti.com.ng/tools/kids" target="_blank">Play Sound Torch</a>' },
-      { keys: ['boogie', 'beast', 'boogie beast', 'dance', 'dancing monster', 'music monster'], reply: 'Boogie Beast is a fun digital toy in Neroitech Kids. Colorful dancing monsters (Bloop, Munch, Sir Wiggles, Spark) that react to music beats. Start a demo party, use the microphone, or load your own song and watch them groove. Sound effects can be toggled on or off.<br><br><a href="https://niti.com.ng/tools/kids" target="_blank">Play Boogie Beast</a>' },
-      { keys: ['abc', '123', 'alphabet', 'numbers', 'letters', 'abc & 123'], reply: 'ABC & 123 is a fun digital toy in Neroitech Kids. Say a letter (A-Z) or a number (1-100) and it appears big and colorful on the screen. You can also tap any letter or number in the grid. Switch between alphabet and numbers mode anytime.<br><br><a href="https://niti.com.ng/tools/kids" target="_blank">Play ABC & 123</a>' },
-      { keys: ['animal', 'animals', 'animal friends', 'dog', 'cat', 'lion', 'frog'], reply: 'Animal Friends is a fun digital toy in Neroitech Kids. Say an animal name (dog, cat, lion, frog, elephant, etc.) or tap one to see it big with its sound (Woof, Meow, Roar, Ribbit…). There’s also a random animal button.<br><br><a href="https://niti.com.ng/tools/kids" target="_blank">Play Animal Friends</a>' },
-      { keys: ['device worth', 'deviceworth', 'device valuation', 'used phone value', 'phone value', 'laptop value', 'resale value'], reply: 'Device Worth (NG) is Neroitech’s used-device estimator. Choose a phone or laptop, select its model and specifications, then describe its condition and which parts work. It provides an indicative resale price range in Nigerian naira, plus a midpoint estimate, quick-sale guide, and condition score. It is an estimate rather than a guaranteed offer. <a href="https://niti.com.ng/tools/deviceworth" target="_blank">Open Device Worth (NG)</a>' },
-      { keys: ['resume'], reply: 'Free Resume Builder: <a href="https://niti.com.ng/tools/resume-builder" target="_blank">Open Resume Builder</a>' },
-      { keys: ['neroiedit', 'neroi edit', 'image and video', 'image & video'], reply: 'NeroiEdit is Neroitech’s free browser-based creative studio with two apps:<br><br>'
-        + '<strong>WordArt Studio (Image Editor)</strong> - design stylized text with many fonts, gradients, neon, fire, chrome and other styles, animations, custom backgrounds and image overlays, then export high-res PNG. Great for thumbnails, posters and social graphics.<br>'
-        + '<a href="https://niti.com.ng/tools/neroiedit/image.html" target="_blank">Open WordArt Studio</a><br><br>'
-        + '<strong>Video Editor</strong> - import video, audio and images; edit on a timeline; add text overlays, templates, brightness/contrast and speed; then export. Built for quick cuts and captioned content.<br>'
-        + '<a href="https://niti.com.ng/tools/neroiedit/video.html" target="_blank">Open Video Editor</a><br><br>'
-        + 'Start from the hub: <a href="https://niti.com.ng/tools/neroiedit" target="_blank">niti.com.ng/tools/neroiedit</a>' },
-      { keys: ['wordart', 'word art', 'image editor', 'text design', 'png export', 'neon text'], reply: 'NeroiEdit WordArt Studio is a free image editor for stylized text. You can pick fonts, solid or gradient colors, styles (neon, fire, ice, chrome, gold, matrix, cyber, and more), animations (pulse, float, glitch, bounce, etc.), backgrounds, and optional image overlays. Drag text and images on the canvas and export as PNG.<br><br><a href="https://niti.com.ng/tools/neroiedit/image.html" target="_blank">Open WordArt Studio</a>' },
-      { keys: ['video', 'video editor', 'timeline', 'edit video', 'caption'], reply: 'NeroiEdit Video Editor is a free browser video editor. Import video, audio and images; arrange clips on a timeline; trim and split; add text overlays and templates; adjust brightness, contrast and speed; then export. Ideal for short edits and captioned clips.<br><br><a href="https://niti.com.ng/tools/neroiedit/video.html" target="_blank">Open Video Editor</a>' },
-      { keys: ['sharednote', 'notepad', 'note'], reply: 'SharedNote is our online notepad. Create, edit, and share notes, including private links and QR sharing. <a href="https://niti.com.ng/tools/sharednote" target="_blank">Open SharedNote</a>' },
-      { keys: ['gig'], reply: 'Gig Builder: <a href="https://niti.com.ng/tools/gig-builder" target="_blank">Open Gig Builder</a>' },
-      { keys: ['html', 'live preview'], reply: 'HTML Live Preview: <a href="https://niti.com.ng/tools/html-live" target="_blank">Open HTML Live</a>' },
-      { keys: ['ip', 'ip address'], reply: 'My IP Address: <a href="https://niti.com.ng/tools/ip-detector" target="_blank">Open IP Detector</a>' },
-      { keys: ['url', 'shortener', 'urlmini'], reply: 'URL Shortener: <a href="https://urlmini.github.io" target="_blank">Open URL Shortener</a>' },
-      { keys: ['qr', 'qrcode', 'qr code'], reply: 'QR Code Generator: <a href="https://niti.com.ng/tools/qrcode" target="_blank">Open QR Generator</a>' },
-      { keys: ['quote'], reply: 'Quote Generator: <a href="https://niti.com.ng/tools/quote-generator" target="_blank">Open Quote Generator</a>' },
-      { keys: ['countdown', 'timer'], reply: 'Countdown Timer: <a href="https://niti.com.ng/tools/countdown-timer" target="_blank">Open Countdown Timer</a>' },
-      { keys: ['x link', 'analyzer', 'twitter'], reply: 'X Link Analyzer: <a href="https://niti.com.ng/tools/x-link-analyzer" target="_blank">Open X Link Analyzer</a>' },
-      { keys: ['bridge', 'cross-chain', 'cross chain', 'polygon', 'solana bridge'], reply: 'Polygon ↔ Solana Bridge: <a href="https://niti.com.ng/tools/cross-chain/" target="_blank">Open Bridge</a>' },
-      { keys: ['bagflow', 'bag flow'], reply: 'Crypto BagFlow: <a href="https://niti.com.ng/tools/bagflow/" target="_blank">Open BagFlow</a>' },
-      { keys: ['bitcoin', 'btc', 'prediction'], reply: 'Bitcoin Market Prediction: <a href="https://niti.com.ng/tools/btc-prediction-tool" target="_blank">Open BTC Prediction</a>' },
-      { keys: ['usd', 'naira', 'ngn', 'rate'], reply: 'USD to Naira Rate: <a href="https://niti.com.ng/tools/usd-ngn" target="_blank">Open USD to Naira</a>' },
-      { keys: ['award', 'awards', 'recognition'], reply: 'We have been recognized by Witnet (Community Creation Challenge), Trava Finance (Creative Content Contest), Verse (Vibe Coding Competition), and Solana Collective (fALL OUT Content Hackathon).' },
-      { keys: ['snappquest', 'snapp'], reply: 'SnappQuest turns a link into a promotion quest. Get engagement for free or boost it for more reach. <a href="https://niti.com.ng/snappquest" target="_blank">Open SnappQuest</a>' },
-      { keys: ['nowallet', 'wallet', 'usdt', 'payment'], reply: 'NoWalletConnect is a walletless USDT payment gateway for Polygon and Solana that automatically verifies payments. <a href="https://niti.com.ng/tools/nowalletconnect/" target="_blank">Open NoWalletConnect</a>' },
-      { keys: ['depin', 'solana', 'report', 'research'], reply: 'Our Solana DePIN research was selected as the #1 report by the Solana Foundation. We also publish research and recaps on Medium.' },
-      { keys: ['service', 'services', 'what do you do', 'offer'], reply: 'We offer four main things:<br><br>'
-        + '<strong>Writing & Research</strong> - clear reports, pitch decks, and research that build authority (including work selected by the Solana Foundation).<br>'
-        + '<strong>Community & Engagement</strong> - quest systems and tools that turn audiences into active participants.<br>'
-        + '<strong>Content & Creative</strong> - visuals and multimedia designed to reach and hold attention.<br>'
-        + '<strong>Digital Tools & Products</strong> - free practical tools including NeroiEdit (WordArt image studio + video editor), Neroitech Kids digital toys, crypto utilities, and web products that solve real problems.' },
-      { keys: ['founded', 'when', 'started', '2016'], reply: 'Neroitech Inventions has been building digital solutions since 2016.' },
-      { keys: ['social', 'linkedin', 'medium', 'twitter', 'x', 'youtube'], reply: 'Find us on LinkedIn (neroitech-inventions), Medium (@neroitech-inventions), X (@neroitech), and YouTube (@neroitech-inventions).' },
-      { keys: ['hello', 'hi', 'hey'], reply: 'Hello. I am Neroitech AI Assist. Ask me about the company, our tools, Neroitech Kids digital toys, awards, research, or how to get in touch.' }
+      { keys: ['sound torch', 'torch', 'flashlight', 'voice command', 'let there be light'], reply: 'Sound Torch is a digital toy in Neroitech Kids. It turns the phone torch on when it detects sound, and you can control it with voice commands like “torch on”, “let there be light”, “day”, “night”, “on”, and “off”.<br><br><a href="https://niti.com.ng/tools/kids" target="_blank">Play Sound Torch</a>' },
+      { keys: ['boogie', 'beast', 'boogie beast', 'dance', 'dancing monster', 'music monster'], reply: 'Boogie Beast is a digital toy in Neroitech Kids. Colorful dancing monsters (Bloop, Munch, Sir Wiggles, Spark) react to music beats. Start a demo party, use the microphone, or load your own song. Sound effects can be toggled.<br><br><a href="https://niti.com.ng/tools/kids" target="_blank">Play Boogie Beast</a>' },
+      { keys: ['abc', '123', 'alphabet', 'numbers', 'letters', 'abc & 123'], reply: 'ABC & 123 is a digital toy in Neroitech Kids. Say a letter (A–Z) or a number (1–100) and it appears big and colorful. You can also tap any letter or number in the grid and switch modes anytime.<br><br><a href="https://niti.com.ng/tools/kids" target="_blank">Play ABC & 123</a>' },
+      { keys: ['animal', 'animals', 'animal friends', 'dog', 'cat', 'lion', 'frog'], reply: 'Animal Friends is a digital toy in Neroitech Kids. Say an animal name (dog, cat, lion, frog, elephant, etc.) or tap one to see it big with its sound. There is also a random animal button.<br><br><a href="https://niti.com.ng/tools/kids" target="_blank">Play Animal Friends</a>' },
+      { keys: ['sharednote', 'notepad', 'note', 'notes'], reply: 'SharedNote is our online notepad. Create, edit, and share notes, including private links and QR sharing.<br><br><a href="https://niti.com.ng/tools/sharednote" target="_blank">Open SharedNote</a>' },
+      { keys: ['resume'], reply: 'Free Resume Builder: build a clean resume in the browser.<br><br><a href="https://niti.com.ng/tools/resume-builder" target="_blank">Open Resume Builder</a>' },
+      { keys: ['gig'], reply: 'Gig Builder helps you structure and present freelance gigs.<br><br><a href="https://niti.com.ng/tools/gig-builder" target="_blank">Open Gig Builder</a>' },
+      { keys: ['html', 'live preview'], reply: 'HTML Live Preview lets you write and preview HTML in the browser.<br><br><a href="https://niti.com.ng/tools/html-live" target="_blank">Open HTML Live</a>' },
+      { keys: ['ip', 'ip address'], reply: 'My IP Address shows your current public IP and related info.<br><br><a href="https://niti.com.ng/tools/ip-detector" target="_blank">Open IP Detector</a>' },
+      { keys: ['url', 'shortener', 'urlmini'], reply: 'URL Shortener (URLMini): create short links quickly.<br><br><a href="https://urlmini.github.io" target="_blank">Open URL Shortener</a>' },
+      { keys: ['qr', 'qrcode', 'qr code'], reply: 'QR Code Generator: create QR codes for links and text.<br><br><a href="https://niti.com.ng/tools/qrcode" target="_blank">Open QR Generator</a>' },
+      { keys: ['quote'], reply: 'Quote Generator: generate and share quotes.<br><br><a href="https://niti.com.ng/tools/quote-generator" target="_blank">Open Quote Generator</a>' },
+      { keys: ['countdown', 'timer'], reply: 'Countdown Timer: set and run simple countdowns.<br><br><a href="https://niti.com.ng/tools/countdown-timer" target="_blank">Open Countdown Timer</a>' },
+      { keys: ['x link', 'analyzer', 'twitter'], reply: 'X Link Analyzer helps inspect and understand X (Twitter) links.<br><br><a href="https://niti.com.ng/tools/x-link-analyzer" target="_blank">Open X Link Analyzer</a>' },
+      { keys: ['device worth', 'deviceworth', 'device valuation', 'used phone value', 'phone value', 'laptop value', 'resale value'], reply: 'Device Worth (NG) estimates used-device resale value in Nigerian naira. Choose a phone or laptop, set model and specs, describe condition, and get an indicative price range, midpoint estimate, quick-sale guide, and condition score.<br><br><a href="https://niti.com.ng/tools/deviceworth" target="_blank">Open Device Worth (NG)</a>' },
+      { keys: ['nowallet', 'nowalletconnect', 'wallet', 'usdt', 'payment', 'walletless'], reply: 'NoWalletConnect is a walletless USDT payment gateway for Polygon and Solana that automatically verifies payments - useful when you want crypto payments without forcing users through a wallet connect flow.<br><br><a href="https://niti.com.ng/tools/nowalletconnect/" target="_blank">Open NoWalletConnect</a>' },
+      { keys: ['snappquest', 'snapp', 'quest'], reply: 'SnappQuest turns a link into a promotion quest. Get engagement for free or boost it for more reach - built for community activation and growth campaigns.<br><br><a href="https://niti.com.ng/snappquest" target="_blank">Open SnappQuest</a>' },
+      { keys: ['bridge', 'cross-chain', 'cross chain', 'polygon', 'solana bridge'], reply: 'Polygon ↔ Solana Bridge: a Neroitech cross-chain utility between Polygon and Solana.<br><br><a href="https://niti.com.ng/tools/cross-chain/" target="_blank">Open Bridge</a>' },
+      { keys: ['bagflow', 'bag flow'], reply: 'Crypto BagFlow is Neroitech’s crypto portfolio / bag flow utility.<br><br><a href="https://niti.com.ng/tools/bagflow/" target="_blank">Open BagFlow</a>' },
+      { keys: ['bitcoin', 'btc', 'prediction'], reply: 'Bitcoin Market Prediction is Neroitech’s BTC market outlook tool.<br><br><a href="https://niti.com.ng/tools/btc-prediction-tool" target="_blank">Open BTC Prediction</a>' },
+      { keys: ['usd', 'naira', 'ngn', 'rate', 'exchange rate'], reply: 'USD to Naira Rate shows current USD/NGN information for quick checks.<br><br><a href="https://niti.com.ng/tools/usd-ngn" target="_blank">Open USD to Naira</a>' },
+      { keys: ['award', 'awards', 'recognition', 'won'], reply: 'Neroitech has been recognized by:<br><br>'
+        + '• Witnet - Community Creation Challenge<br>'
+        + '• Trava Finance - Creative Content Contest<br>'
+        + '• Verse - Vibe Coding Competition<br>'
+        + '• Solana Collective - fALL OUT Content Hackathon<br><br>'
+        + 'Our Solana DePIN research was also selected as the #1 report by the Solana Foundation.' },
+      { keys: ['depin', 'solana', 'report', 'research', '2025 recap', 'recap'], reply: 'Our Solana DePIN research was selected as the #1 report by the Solana Foundation. We also publish research and yearly recaps on Medium, including the NITI 2025 Recap and 2026 outlook.' },
+      { keys: ['social', 'linkedin', 'medium', 'twitter', 'x', 'youtube', 'follow'], reply: 'Find us on:<br><br>'
+        + '• LinkedIn: neroitech-inventions<br>'
+        + '• Medium: @neroitech-inventions<br>'
+        + '• X: @neroitech<br>'
+        + '• YouTube: @neroitech-inventions' },
+      { keys: ['website', 'site', 'homepage'], reply: 'You are on the Neroitech Inventions homepage. Explore About, Latest updates, Awards, Clients, and Contact - or open any tool from the lists I share.' },
+      { keys: ['help', 'assist', 'what can you do', 'commands'], reply: 'I can answer questions about Neroitech, our services, awards, research, Neroitech Kids toys, and every free tool (NeroiEdit, SharedNote, NoWalletConnect, SnappQuest, Device Worth, crypto tools, and more). Try asking “list tools”, “NeroiEdit”, “Neroitech Kids”, or “how to contact”.' },
+      { keys: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'], reply: 'Hello. I am Neroitech AI Assist. Ask me about the company, tools, Neroitech Kids, awards, research, or how to get in touch.' }
     ];
 
     function addMsg(text, who) {
@@ -1184,12 +1722,12 @@
         }
       }
       if (best) return best.reply;
-      return 'I can help with Neroitech company info, tools, Neroitech Kids digital toys, awards, research, and contact details. Try asking about our tools, Neroitech Kids, awards, or how to reach us.';
+      return 'I can help with Neroitech company info, all free tools (NeroiEdit, SharedNote, NoWalletConnect, SnappQuest, Device Worth, crypto tools, and more), Neroitech Kids digital toys, awards, research, and contact details. Try “list tools”, “NeroiEdit”, “Neroitech Kids”, or “how to contact”.';
     }
 
     function welcome() {
       if (terminalLog.childElementCount) return;
-      addMsg('AI Assist is ready. Ask me anything about Neroitech Inventions.<div class="suggest"><button type="button" data-q="What is Neroitech?">What is Neroitech?</button><button type="button" data-q="List NITI tools">List NITI tools</button><button type="button" data-q="Neroitech Kids">Neroitech Kids</button><button type="button" data-q="How to contact">Contact</button></div>', 'bot');
+      addMsg('AI Assist is ready. Ask about Neroitech, tools, Kids toys, awards, research, or contact.<div class="suggest"><button type="button" data-q="What is Neroitech?">What is Neroitech?</button><button type="button" data-q="List NITI tools">List tools</button><button type="button" data-q="NeroiEdit">NeroiEdit</button><button type="button" data-q="Neroitech Kids">Kids toys</button><button type="button" data-q="NoWalletConnect">NoWalletConnect</button><button type="button" data-q="How to contact">Contact</button></div>', 'bot');
       terminalLog.querySelectorAll('.suggest button').forEach(btn => {
         btn.addEventListener('click', () => {
           terminalInput.value = btn.dataset.q;
