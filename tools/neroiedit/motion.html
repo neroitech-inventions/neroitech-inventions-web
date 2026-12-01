@@ -548,6 +548,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
           <option value="swoop">Classic swoop</option>
           <option value="short">Short crop</option>
           <option value="spiky">Spiky</option>
+          <option value="long">Long flowing</option>
+          <option value="curly">Curly afro</option>
+          <option value="ponytail">Ponytail</option>
+          <option value="mohawk">Mohawk</option>
+          <option value="bun">Top bun</option>
+          <option value="dreadlocks">Dreadlocks</option>
+          <option value="wavy">Wavy shoulder</option>
           <option value="bald">No hair</option>
         </select>
       </div>
@@ -566,6 +573,31 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
           <option value="glasses">Glasses</option>
           <option value="cap">Cap</option>
           <option value="headphones">Headphones</option>
+          <option value="crown">Crown</option>
+          <option value="mask">Mask</option>
+          <option value="halo">Halo</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Expression</label>
+        <select id="faceExpression">
+          <option value="happy">😊 Happy</option><option value="smile">😄 Big smile</option>
+          <option value="neutral">😐 Neutral</option><option value="angry">😠 Angry</option>
+          <option value="sad">😢 Sad</option><option value="surprised">😮 Surprised</option>
+          <option value="wink">😉 Wink</option><option value="cool">😎 Cool</option>
+          <option value="love">😍 Love</option><option value="laugh">😂 Laugh</option>
+          <option value="scared">😱 Scared</option><option value="confused">😕 Confused</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Character preset</label>
+        <select id="characterPreset">
+          <option value="custom">Custom (manual)</option><option value="hero">🦸 Hero</option>
+          <option value="villain">😈 Villain</option><option value="wizard">🧙 Wizard</option>
+          <option value="ninja">🌑 Ninja</option><option value="robot">🤖 Robot</option>
+          <option value="alien">👽 Alien</option><option value="zombie">🧟 Zombie</option>
+          <option value="princess">👸 Princess</option><option value="knight">⚔️ Knight</option>
+          <option value="chef">👨‍🍳 Chef</option>
         </select>
       </div>
       <div class="field">
@@ -1672,29 +1704,144 @@ function drawCharacter(t,ch){
   ctx.beginPath();ctx.arc(0,0,65,0,Math.PI*2);ctx.fill();ctx.stroke();
 
   // Hair
-  ctx.fillStyle=ch.type==='old'?'#aaa8ad':design.hair;
-  const hs=ch.type==='female'?'long':$('hairStyle').value;
+  ctx.fillStyle=ch.type==='old'?'#aaa8ad':(ch.hairColor||design.hair);
+  const hs=ch.hairStyleOverride||$('hairStyle').value;
   if(hs!=='bald'){
     ctx.beginPath();
     if(hs==='long'){ctx.moveTo(-64,5);ctx.quadraticCurveTo(-84,-87,-10,-81);ctx.quadraticCurveTo(72,-89,65,-2);ctx.lineTo(60,74);ctx.quadraticCurveTo(46,91,35,65);ctx.lineTo(37,-24);ctx.quadraticCurveTo(0,-48,-37,-22);ctx.lineTo(-39,66);ctx.quadraticCurveTo(-56,91,-62,68);ctx.closePath();}
     else if(hs==='short'){ctx.moveTo(-61,-8);ctx.quadraticCurveTo(-71,-71,-5,-71);ctx.quadraticCurveTo(64,-73,62,-6);ctx.lineTo(37,-35);ctx.quadraticCurveTo(0,-54,-34,-33);ctx.closePath();}
     else if(hs==='spiky'){ctx.moveTo(-63,-5);ctx.lineTo(-53,-52);ctx.lineTo(-27,-38);ctx.lineTo(-11,-81);ctx.lineTo(9,-42);ctx.lineTo(34,-75);ctx.lineTo(39,-38);ctx.lineTo(63,-52);ctx.lineTo(64,-4);ctx.quadraticCurveTo(0,-44,-63,-5);}
+    else if(hs==='curly'){
+      ctx.moveTo(-63,-2);ctx.quadraticCurveTo(-75,-60,-5,-70);ctx.quadraticCurveTo(68,-68,64,-2);ctx.closePath();ctx.fill();
+      // Curly texture bumps
+      for(let ci=-50;ci<=50;ci+=16){ctx.beginPath();ctx.arc(ci,-38,10,0,Math.PI*2);ctx.fill();}
+      ctx.beginPath();
+    }
+    else if(hs==='ponytail'){
+      // Base
+      ctx.moveTo(-61,-8);ctx.quadraticCurveTo(-71,-71,-5,-71);ctx.quadraticCurveTo(64,-73,62,-6);ctx.lineTo(37,-35);ctx.quadraticCurveTo(0,-54,-34,-33);ctx.closePath();ctx.fill();
+      // Ponytail at back
+      ctx.beginPath();ctx.moveTo(60,10);ctx.quadraticCurveTo(90,30,80,80);ctx.quadraticCurveTo(70,110,55,85);ctx.quadraticCurveTo(68,50,55,20);ctx.closePath();
+    }
+    else if(hs==='mohawk'){
+      // Sides shaved, center strip
+      ctx.moveTo(-10,-65);ctx.lineTo(-10,-100);ctx.lineTo(10,-100);ctx.lineTo(10,-65);ctx.quadraticCurveTo(5,-55,-0,-55);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(-63,-2);ctx.quadraticCurveTo(-65,-30,-30,-35);ctx.lineTo(-10,-35);ctx.lineTo(-10,-3);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(63,-2);ctx.quadraticCurveTo(65,-30,30,-35);ctx.lineTo(10,-35);ctx.lineTo(10,-3);ctx.closePath();
+    }
+    else if(hs==='bun'){
+      ctx.moveTo(-61,-8);ctx.quadraticCurveTo(-71,-65,-5,-68);ctx.quadraticCurveTo(64,-67,62,-6);ctx.lineTo(37,-35);ctx.quadraticCurveTo(0,-54,-34,-33);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.arc(0,-72,22,0,Math.PI*2);
+    }
+    else if(hs==='dreadlocks'){
+      ctx.moveTo(-63,-2);ctx.quadraticCurveTo(-74,-78,-2,-74);ctx.quadraticCurveTo(68,-75,64,-2);ctx.closePath();ctx.fill();
+      // Dreads hanging
+      for(let di=-3;di<=3;di++){
+        ctx.beginPath();
+        const dx=di*18,startY=-10;
+        ctx.moveTo(dx-5,startY);ctx.quadraticCurveTo(dx+5,startY+40,dx-3,startY+70);
+        ctx.quadraticCurveTo(dx+5,startY+90,dx,startY+100);
+        ctx.quadraticCurveTo(dx-5,startY+90,dx+2,startY+70);
+        ctx.quadraticCurveTo(dx-4,startY+40,dx+5,startY);
+        ctx.closePath();ctx.fill();
+      }
+      ctx.beginPath();
+    }
+    else if(hs==='wavy'){
+      ctx.moveTo(-63,0);ctx.quadraticCurveTo(-84,-87,-10,-81);ctx.quadraticCurveTo(72,-89,65,-2);ctx.lineTo(60,50);
+      ctx.quadraticCurveTo(45,80,30,60);ctx.quadraticCurveTo(15,40,0,65);ctx.quadraticCurveTo(-15,90,-30,65);
+      ctx.quadraticCurveTo(-45,45,-55,70);ctx.closePath();
+    }
     else{ctx.moveTo(-63,-4);ctx.quadraticCurveTo(-74,-81,-2,-76);ctx.quadraticCurveTo(68,-77,65,-3);ctx.quadraticCurveTo(27,-43,6,-38);ctx.quadraticCurveTo(-33,-42,-63,-4);}
     ctx.fill();
   }
 
+  // ── Face expression ──
+  const expr=ch.expressionOverride||$('faceExpression').value||'happy';
+
   // Eyes
-  ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,4,5,0,Math.PI*2);ctx.arc(23,4,5,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-21,2,2,0,Math.PI*2);ctx.arc(25,2,2,0,Math.PI*2);ctx.fill();
+  if(expr==='wink'){
+    ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,4,5,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#1a1824';ctx.lineWidth=3;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(17,2);ctx.lineTo(29,6);ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-21,2,2,0,Math.PI*2);ctx.fill();
+  } else if(expr==='surprised'||expr==='scared'){
+    ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,0,8,0,Math.PI*2);ctx.arc(23,0,8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-21,-2,3,0,Math.PI*2);ctx.arc(25,-2,3,0,Math.PI*2);ctx.fill();
+  } else if(expr==='cool'){
+    ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,4,5,0,Math.PI*2);ctx.arc(23,4,5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-21,2,2,0,Math.PI*2);ctx.arc(25,2,2,0,Math.PI*2);ctx.fill();
+    // Sunglasses
+    ctx.strokeStyle='#111';ctx.fillStyle='rgba(0,0,0,0.7)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(-23,4,15,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(23,4,15,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-8,4);ctx.lineTo(8,4);ctx.stroke();
+  } else if(expr==='love'){
+    // Heart eyes
+    for(let side of[-1,1]){
+      ctx.save();ctx.translate(side*23,4);ctx.scale(0.55,0.55);
+      ctx.fillStyle='#ff4466';
+      ctx.beginPath();ctx.moveTo(0,8);ctx.bezierCurveTo(-12,-4,-20,-12,-10,-18);ctx.bezierCurveTo(-4,-22,0,-16,0,-16);ctx.bezierCurveTo(0,-16,4,-22,10,-18);ctx.bezierCurveTo(20,-12,12,-4,0,8);
+      ctx.fill();ctx.restore();
+    }
+  } else {
+    ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,4,5,0,Math.PI*2);ctx.arc(23,4,5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-21,2,2,0,Math.PI*2);ctx.arc(25,2,2,0,Math.PI*2);ctx.fill();
+  }
+
+  // Eyebrows
+  ctx.strokeStyle='#1a1824';ctx.lineWidth=3;ctx.lineCap='round';
+  if(expr==='angry'||expr==='confused'){
+    ctx.beginPath();ctx.moveTo(-34,-12);ctx.lineTo(-16,-6);ctx.moveTo(16,-6);ctx.lineTo(34,-12);ctx.stroke();
+  } else if(expr==='sad'||expr==='scared'){
+    ctx.beginPath();ctx.moveTo(-34,-6);ctx.lineTo(-16,-12);ctx.moveTo(16,-12);ctx.lineTo(34,-6);ctx.stroke();
+  } else if(expr==='surprised'){
+    ctx.beginPath();ctx.arc(-23,-14,10,Math.PI,Math.PI*2);ctx.arc(23,-14,10,Math.PI,Math.PI*2);ctx.stroke();
+  } else {
+    ctx.beginPath();ctx.moveTo(-30,-6);ctx.lineTo(-16,-9);ctx.moveTo(16,-9);ctx.lineTo(30,-6);ctx.stroke();
+  }
 
   if(ch.type==='female'){
-    ctx.strokeStyle='#1a1824';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-30,-4);ctx.lineTo(-24,-10);ctx.moveTo(18,-10);ctx.lineTo(24,-4);ctx.stroke();
     ctx.fillStyle='#d96f83';ctx.beginPath();ctx.arc(-43,22,8,0,Math.PI*2);ctx.arc(43,22,8,0,Math.PI*2);ctx.fill();
   }
 
-  // Mouth
-  ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;ctx.lineCap='round';
-  ctx.beginPath();ctx.moveTo(-17,31);ctx.quadraticCurveTo(0,45,17,30);ctx.stroke();
+  // Mouth / Expression
+  ctx.lineCap='round';
+  if(expr==='happy'||expr==='smile'){
+    ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;
+    const mW=expr==='smile'?22:17;
+    ctx.beginPath();ctx.moveTo(-mW,30);ctx.quadraticCurveTo(0,expr==='smile'?52:45,mW,30);ctx.stroke();
+    if(expr==='smile'){
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,38,12,8,0,0,Math.PI*2);ctx.fill();
+    }
+  } else if(expr==='neutral'){
+    ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(-15,36);ctx.lineTo(15,36);ctx.stroke();
+  } else if(expr==='angry'){
+    ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(-15,42);ctx.quadraticCurveTo(0,33,15,42);ctx.stroke();
+  } else if(expr==='sad'){
+    ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(-15,44);ctx.quadraticCurveTo(0,36,15,44);ctx.stroke();
+    // Tear
+    ctx.fillStyle='rgba(100,160,255,0.8)';ctx.beginPath();ctx.ellipse(-25,25,3,6,0,0,Math.PI*2);ctx.fill();
+  } else if(expr==='surprised'||expr==='scared'){
+    ctx.fillStyle='#1a1824';
+    ctx.beginPath();ctx.ellipse(0,38,10,13,0,0,Math.PI*2);ctx.fill();
+  } else if(expr==='laugh'){
+    ctx.fillStyle='#1a1824';
+    ctx.beginPath();ctx.ellipse(0,38,16,11,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,40,14,6,0,0,Math.PI*2);ctx.fill();
+    // Laugh lines
+    ctx.strokeStyle='rgba(0,0,0,0.3)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(-45,15);ctx.quadraticCurveTo(-48,25,-45,35);ctx.moveTo(45,15);ctx.quadraticCurveTo(48,25,45,35);ctx.stroke();
+  } else if(expr==='confused'){
+    ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(-15,36);ctx.quadraticCurveTo(-5,42,5,36);ctx.quadraticCurveTo(10,30,15,36);ctx.stroke();
+  } else {
+    ctx.strokeStyle='#9c4f4c';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(-17,31);ctx.quadraticCurveTo(0,45,17,30);ctx.stroke();
+  }
 
   if(ch.type==='old'){
     ctx.strokeStyle='#9b6b61';ctx.lineWidth=2;
@@ -1706,8 +1853,19 @@ function drawCharacter(t,ch){
     ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,4,3,0,Math.PI*2);ctx.arc(23,4,3,0,Math.PI*2);ctx.fill();
   }
 
+  // ── Robot/Alien preset overlays ──
+  const preset=ch.preset||'custom';
+  if(preset==='robot'){
+    ctx.fillStyle='rgba(80,120,200,0.25)';ctx.fillRect(-55,-55,110,80);
+    ctx.strokeStyle='#5a9aff';ctx.lineWidth=2;ctx.strokeRect(-55,-55,110,80);
+    ctx.fillStyle='#5a9aff';ctx.fillRect(-25,-5,50,4);
+  } else if(preset==='alien'){
+    ctx.fillStyle='rgba(80,220,120,0.3)';ctx.beginPath();ctx.arc(0,-15,55,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#50dc78';ctx.lineWidth=2;ctx.stroke();
+  }
+
   // Accessories
-  const acc=$('accessory').value;
+  const acc=ch.accessoryOverride||$('accessory').value;
   if(acc==='glasses'){
     ctx.strokeStyle='#28283d';ctx.lineWidth=4;
     ctx.beginPath();ctx.arc(-23,4,15,0,Math.PI*2);ctx.arc(23,4,15,0,Math.PI*2);ctx.moveTo(-8,4);ctx.lineTo(8,4);ctx.stroke();
@@ -1721,6 +1879,24 @@ function drawCharacter(t,ch){
     ctx.strokeStyle='#2a2a40';ctx.lineWidth=10;ctx.beginPath();ctx.arc(0,-2,73,Math.PI,Math.PI*2);ctx.stroke();
     ctx.fillStyle='#2a2a40';ctx.fillRect(-76,-8,18,36);ctx.fillRect(58,-8,18,36);
     ctx.fillStyle='#5a5a80';ctx.fillRect(-74,-6,14,32);ctx.fillRect(60,-6,14,32);
+  }
+  if(acc==='crown'){
+    ctx.fillStyle='#ffd700';ctx.strokeStyle='#cc9900';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(-45,-55);ctx.lineTo(-45,-85);ctx.lineTo(-25,-68);ctx.lineTo(0,-90);ctx.lineTo(25,-68);ctx.lineTo(45,-85);ctx.lineTo(45,-55);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ff4455';ctx.beginPath();ctx.arc(-25,-70,5,0,Math.PI*2);ctx.arc(0,-72,5,0,Math.PI*2);ctx.arc(25,-70,5,0,Math.PI*2);ctx.fill();
+  }
+  if(acc==='mask'){
+    ctx.fillStyle=design.outfit;ctx.globalAlpha=0.85;
+    ctx.beginPath();ctx.moveTo(-50,-10);ctx.quadraticCurveTo(-55,20,-45,35);ctx.lineTo(-15,40);ctx.quadraticCurveTo(0,45,15,40);ctx.lineTo(45,35);ctx.quadraticCurveTo(55,20,50,-10);ctx.closePath();ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.fillStyle='#1a1824';ctx.beginPath();ctx.arc(-23,4,8,0,Math.PI*2);ctx.arc(23,4,8,0,Math.PI*2);ctx.fill();
+  }
+  if(acc==='halo'){
+    ctx.strokeStyle='#ffe040';ctx.lineWidth=5;ctx.globalAlpha=0.9;
+    ctx.beginPath();ctx.ellipse(0,-78,38,10,0,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=0.4;ctx.strokeStyle='#fff';ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(0,-78,38,10,0,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=1;
   }
   ctx.restore();
 }
@@ -2014,6 +2190,43 @@ function drawGuides(){
   octx.restore();
 }
 
+/* Character preset handler */
+$('characterPreset').addEventListener('change',()=>{
+  const ch=characters[selectedCharacter];if(!ch)return;
+  const p=$('characterPreset').value;
+  ch.preset=p;
+  const presets={
+    hero:{palette:{skin:'#f2b18a',hair:'#1a1830',outfit:'#1a44cc',trousers:'#cc3333',trim:'#ffd700'},type:'male',hairStyle:'short',acc:'none'},
+    villain:{palette:{skin:'#c4a85a',hair:'#111111',outfit:'#2a0a3a',trousers:'#1a0a1a',trim:'#cc0033'},type:'male',hairStyle:'slick',acc:'none'},
+    wizard:{palette:{skin:'#e8d0a0',hair:'#f0f0f0',outfit:'#3a2a7a',trousers:'#2a1a5a',trim:'#9060ff'},type:'old',hairStyle:'long',acc:'none'},
+    ninja:{palette:{skin:'#c8a07a',hair:'#111111',outfit:'#111111',trousers:'#111111',trim:'#333333'},type:'male',hairStyle:'bald',acc:'mask'},
+    robot:{palette:{skin:'#8898bb',hair:'#4a5a7a',outfit:'#4a6a9a',trousers:'#2a3a5a',trim:'#5a9aff'},type:'male',hairStyle:'bald',acc:'none'},
+    alien:{palette:{skin:'#60d890',hair:'#1a4a30',outfit:'#2a3a2a',trousers:'#1a2a1a',trim:'#50cc70'},type:'male',hairStyle:'bald',acc:'none'},
+    zombie:{palette:{skin:'#8aaa70',hair:'#3a4a2a',outfit:'#5a4a3a',trousers:'#3a2a2a',trim:'#2a1a1a'},type:'male',hairStyle:'spiky',acc:'none'},
+    princess:{palette:{skin:'#f8d0b0',hair:'#cc8844',outfit:'#ff88cc',trousers:'#cc44aa',trim:'#ffcc44'},type:'female',hairStyle:'long',acc:'crown'},
+    knight:{palette:{skin:'#e8d0a0',hair:'#4a3a2a',outfit:'#8898aa',trousers:'#6a7a8a',trim:'#ffd700'},type:'male',hairStyle:'bald',acc:'none'},
+    chef:{palette:{skin:'#f2b18a',hair:'#2a1a0a',outfit:'#ffffff',trousers:'#2a2a2a',trim:'#aaaaaa'},type:'male',hairStyle:'short',acc:'cap'},
+  };
+  if(presets[p]){
+    Object.assign(ch.palette,presets[p].palette);
+    if(presets[p].type)ch.type=presets[p].type;
+    if(presets[p].hairStyle)ch.hairStyleOverride=presets[p].hairStyle;
+    if(presets[p].acc!==undefined)ch.accessoryOverride=presets[p].acc;
+    syncCharacterControls();
+    Object.assign(design,ch.palette);
+    setStatus('Character preset applied: '+p);
+  } else {
+    ch.hairStyleOverride=null;ch.accessoryOverride=null;
+  }
+});
+
+$('faceExpression').addEventListener('change',()=>{
+  const ch=characters[selectedCharacter];if(!ch)return;
+  ch.expressionOverride=$('faceExpression').value;
+  setStatus('Expression updated: '+$('faceExpression').value);
+});
+
+
 /* ─── Render loop ─── */
 function render(now){
   let elapsed=playing?Math.max(0,(now-start)/1000*speed):pausedAt;
@@ -2076,6 +2289,8 @@ function syncCharacterControls(){
   });
   $('characterType').value=ch.type;
   $('characterSelect').value=String(selectedCharacter);
+  if($('faceExpression'))$('faceExpression').value=ch.expressionOverride||'happy';
+  if($('characterPreset'))$('characterPreset').value=ch.preset||'custom';
 }
 refreshCharacterList();ensureLayerIds();refreshUnifiedLayers();requestAnimationFrame(render);
 
