@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <meta name="description" content="Turn your phone into a mosquito detector. Listens for wingbeat frequencies and alerts you in real time.">
+  <meta name="description" content="Mosquito detector — lights your torch and beeps for 10 seconds when wingbeat-like frequencies are detected.">
   <title>Mosquito Detector - Neroitech</title>
   <link href="images/favicon.ico" rel="icon">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM106YDX6N"></script>
@@ -85,7 +85,6 @@
       max-width: 34ch;
       margin: 0 auto;
     }
-
     .card {
       width: 100%;
       max-width: 440px;
@@ -96,8 +95,6 @@
       box-shadow: 0 24px 60px rgba(0,0,0,0.45);
       backdrop-filter: blur(12px);
     }
-
-    /* Radar visual */
     .radar-wrap {
       position: relative;
       width: 180px;
@@ -132,9 +129,7 @@
     .radar.alert::before {
       background: conic-gradient(from 0deg, transparent 0deg, rgba(251,113,133,0.5) 40deg, transparent 70deg);
     }
-    @keyframes sweep {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes sweep { to { transform: rotate(360deg); } }
     .radar-core {
       position: absolute;
       inset: 0;
@@ -143,14 +138,12 @@
       font-size: 2.8rem;
       z-index: 2;
       pointer-events: none;
-      transition: transform 0.2s ease;
     }
     .radar.alert .radar-core { animation: pulse 0.6s ease-in-out infinite alternate; }
     @keyframes pulse {
       from { transform: scale(1); }
       to { transform: scale(1.08); }
     }
-
     .status {
       text-align: center;
       font-weight: 800;
@@ -170,8 +163,17 @@
       font-weight: 600;
     }
     .detail strong { color: var(--warn); }
-
-    /* Spectrum bars */
+    .countdown {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--warn);
+      min-height: 1.2em;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 16px rgba(251,191,36,0.45);
+    }
+    .countdown.hidden { visibility: hidden; }
     .spectrum {
       display: flex;
       align-items: flex-end;
@@ -197,7 +199,6 @@
       background: linear-gradient(180deg, var(--danger), var(--warn));
       opacity: 1;
     }
-
     .meter-label {
       display: flex;
       justify-content: space-between;
@@ -227,7 +228,6 @@
       background: linear-gradient(90deg, var(--warn), var(--danger));
       box-shadow: 0 0 12px rgba(251,113,133,0.5);
     }
-
     button {
       width: 100%;
       padding: 15px 16px;
@@ -238,7 +238,7 @@
       font-family: inherit;
       cursor: pointer;
       margin-top: 8px;
-      transition: transform 0.1s ease, filter 0.15s ease;
+      transition: transform 0.1s ease;
       -webkit-tap-highlight-color: transparent;
     }
     button:active { transform: translateY(2px); }
@@ -251,14 +251,20 @@
     .btn-primary.on {
       background: linear-gradient(135deg, #f97316, #ef4444);
       color: #fff;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.25), 0 8px 24px rgba(239,68,68,0.25);
     }
     .btn-ghost {
       background: rgba(255,255,255,0.06);
       color: var(--text);
       border: 1px solid var(--border);
     }
-
+    .btn-torch {
+      background: linear-gradient(135deg, #fde047, #fb923c);
+      color: #1a1035;
+    }
+    .btn-torch.on {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+    }
     .controls {
       margin-top: 14px;
       text-align: left;
@@ -277,7 +283,6 @@
       accent-color: var(--accent);
       height: 8px;
     }
-
     .info {
       margin-top: 14px;
       text-align: left;
@@ -291,7 +296,6 @@
     }
     .info strong { color: var(--warn); display: block; margin-bottom: 6px; font-size: 0.85rem; }
     .info em { color: var(--accent); font-style: normal; font-weight: 700; }
-
     .stats {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -305,11 +309,7 @@
       padding: 10px 8px;
       text-align: center;
     }
-    .stat .v {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: var(--accent);
-    }
+    .stat .v { font-size: 1.1rem; font-weight: 900; color: var(--accent); }
     .stat .l {
       font-size: 0.65rem;
       font-weight: 700;
@@ -318,7 +318,6 @@
       letter-spacing: 0.04em;
       margin-top: 2px;
     }
-
     .error {
       color: #fca5a5;
       font-size: 0.85rem;
@@ -327,7 +326,6 @@
       text-align: center;
       min-height: 1.2em;
     }
-
     .footer-note {
       margin-top: 18px;
       font-size: 0.75rem;
@@ -347,7 +345,7 @@
   <div class="top">
     <div class="badge">Neroitech · Lab</div>
     <h1>Mosquito <span>Detector</span></h1>
-    <p class="subtitle">Turns your phone mic into a wingbeat radar. Listens for mosquito-like frequencies nearby.</p>
+    <p class="subtitle">Detects wingbeat-like frequencies, lights your torch, beeps for 10 seconds, then turns off.</p>
   </div>
 
   <div class="card">
@@ -358,6 +356,7 @@
     </div>
 
     <div class="status idle" id="status">Ready to scan</div>
+    <div class="countdown hidden" id="countdown"></div>
     <div class="detail" id="detail">Hold the phone still. Best in a quiet room.</div>
 
     <div class="spectrum" id="spectrum" aria-hidden="true"></div>
@@ -369,7 +368,8 @@
     <div class="meter"><div class="meter-fill" id="meter"></div></div>
 
     <button type="button" class="btn-primary" id="btnStart">▶ Start detecting</button>
-    <button type="button" class="btn-ghost" id="btnBeep">🔔 Alert sound: ON</button>
+    <button type="button" class="btn-torch" id="btnTorch">🔦 Torch OFF</button>
+    <button type="button" class="btn-ghost" id="btnBeep">🔔 Alert beep: ON</button>
 
     <div class="stats">
       <div class="stat">
@@ -393,7 +393,8 @@
 
     <div class="info">
       <strong>How it works</strong>
-      Female mosquitoes often beat their wings around <em>400–600 Hz</em>. This app analyses your mic in that band and flags sustained spikes. Phone mics vary — treat it as a helper, not lab gear. Quiet rooms work best.
+      Listens around <em>350–750 Hz</em> (mosquito wingbeat range). On a sustained hit: <em>torch ON</em> + beeps for <em>10 seconds</em>, then torch OFF — same idea as Sound Torch.
+      Phone mics vary; quiet rooms work best.
     </div>
 
     <div class="error" id="error"></div>
@@ -407,19 +408,21 @@
   <script>
     (function () {
       const BAR_COUNT = 24;
-      // Typical mosquito wingbeat interest band (Hz)
       const BAND_LOW = 350;
       const BAND_HIGH = 750;
-      const SUSTAIN_MS = 280; // need signal held briefly to count as hit
+      const SUSTAIN_MS = 280;
+      const ALERT_SECONDS = 10;
 
       const radar = document.getElementById("radar");
       const radarIcon = document.getElementById("radarIcon");
       const statusEl = document.getElementById("status");
       const detailEl = document.getElementById("detail");
+      const countdownEl = document.getElementById("countdown");
       const spectrumEl = document.getElementById("spectrum");
       const meterEl = document.getElementById("meter");
       const freqLabel = document.getElementById("freqLabel");
       const btnStart = document.getElementById("btnStart");
+      const btnTorch = document.getElementById("btnTorch");
       const btnBeep = document.getElementById("btnBeep");
       const sensInput = document.getElementById("sensitivity");
       const sensVal = document.getElementById("sensVal");
@@ -428,23 +431,28 @@
       const statHits = document.getElementById("statHits");
       const statLevel = document.getElementById("statLevel");
 
-      // Build spectrum bars
       for (let i = 0; i < BAR_COUNT; i++) {
-        const s = document.createElement("span");
-        spectrumEl.appendChild(s);
+        spectrumEl.appendChild(document.createElement("span"));
       }
       const bars = spectrumEl.querySelectorAll("span");
 
       let audioCtx = null;
       let analyser = null;
       let micStream = null;
+      let torchStream = null;
+      let torchTrack = null;
       let rafId = 0;
       let isScanning = false;
       let alertSoundOn = true;
+      let isTorchOn = false;
+      let alertActive = false;
       let hitCount = 0;
-      let lastAlertAt = 0;
       let sustainStart = 0;
       let dataArray = null;
+      let alertTimerId = 0;
+      let alertCountdownId = 0;
+      let beepIntervalId = 0;
+      let alertLeft = 0;
 
       sensInput.addEventListener("input", () => {
         sensVal.textContent = sensInput.value;
@@ -452,7 +460,7 @@
 
       btnBeep.addEventListener("click", () => {
         alertSoundOn = !alertSoundOn;
-        btnBeep.textContent = alertSoundOn ? "🔔 Alert sound: ON" : "🔕 Alert sound: OFF";
+        btnBeep.textContent = alertSoundOn ? "🔔 Alert beep: ON" : "🔕 Alert beep: OFF";
       });
 
       function setStatus(text, mode) {
@@ -464,27 +472,187 @@
         detailEl.innerHTML = html;
       }
 
-      function playAlertBeep() {
-        if (!alertSoundOn || !audioCtx) return;
-        const now = audioCtx.currentTime;
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
+      function showCountdown(sec) {
+        if (sec == null) {
+          countdownEl.classList.add("hidden");
+          countdownEl.textContent = "";
+          return;
+        }
+        countdownEl.classList.remove("hidden");
+        countdownEl.textContent = sec + "s";
+      }
+
+      /* ===== TORCH (same approach as Sound Torch) ===== */
+      async function ensureTorch() {
+        if (torchTrack) return true;
+        try {
+          torchStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+          });
+          torchTrack = torchStream.getVideoTracks()[0] || null;
+          if (!torchTrack) return false;
+          const caps = torchTrack.getCapabilities ? torchTrack.getCapabilities() : {};
+          if (caps.torch !== true) {
+            // Still keep track; some devices accept applyConstraints without advertising torch
+          }
+          return true;
+        } catch (e) {
+          console.warn("Torch init failed", e);
+          return false;
+        }
+      }
+
+      async function setTorch(on) {
+        try {
+          if (on) {
+            const ok = await ensureTorch();
+            if (!ok || !torchTrack) {
+              errorEl.textContent = "Torch not available on this device/browser.";
+              return false;
+            }
+            await torchTrack.applyConstraints({ advanced: [{ torch: true }] });
+            isTorchOn = true;
+            btnTorch.textContent = "🔦 Torch ON";
+            btnTorch.classList.add("on");
+            return true;
+          } else {
+            if (torchTrack) {
+              try {
+                await torchTrack.applyConstraints({ advanced: [{ torch: false }] });
+              } catch (e) {}
+            }
+            isTorchOn = false;
+            btnTorch.textContent = "🔦 Torch OFF";
+            btnTorch.classList.remove("on");
+            return true;
+          }
+        } catch (e) {
+          console.warn("setTorch", e);
+          errorEl.textContent = "Could not control torch. Try Chrome/Safari on a phone.";
+          return false;
+        }
+      }
+
+      function releaseTorch() {
+        if (torchTrack) {
+          try { torchTrack.applyConstraints({ advanced: [{ torch: false }] }); } catch (e) {}
+          try { torchTrack.stop(); } catch (e) {}
+        }
+        if (torchStream) {
+          torchStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+        }
+        torchTrack = null;
+        torchStream = null;
+        isTorchOn = false;
+        btnTorch.textContent = "🔦 Torch OFF";
+        btnTorch.classList.remove("on");
+      }
+
+      btnTorch.addEventListener("click", async () => {
+        errorEl.textContent = "";
+        if (alertActive) return; // don't fight the alert cycle
+        await setTorch(!isTorchOn);
+      });
+
+      /* ===== BEEP ===== */
+      function playBeep(freq, dur, vol) {
+        if (!alertSoundOn) return;
+        const ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (!audioCtx) audioCtx = ctx;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
         o.type = "square";
-        o.frequency.setValueAtTime(880, now);
-        o.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+        o.frequency.setValueAtTime(freq || 880, now);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+        g.gain.exponentialRampToValueAtTime(vol || 0.07, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + (dur || 0.15));
         o.connect(g);
-        g.connect(audioCtx.destination);
+        g.connect(ctx.destination);
         o.start(now);
-        o.stop(now + 0.2);
+        o.stop(now + (dur || 0.15) + 0.02);
+      }
+
+      function startBeepLoop() {
+        stopBeepLoop();
+        playBeep(988, 0.12, 0.08);
+        beepIntervalId = setInterval(() => {
+          playBeep(988, 0.12, 0.08);
+          setTimeout(() => playBeep(1320, 0.1, 0.06), 150);
+        }, 700);
+      }
+
+      function stopBeepLoop() {
+        if (beepIntervalId) {
+          clearInterval(beepIntervalId);
+          beepIntervalId = 0;
+        }
       }
 
       function thresholdFromSensitivity() {
-        // Higher sensitivity = lower threshold (0–1 energy scale)
         const s = Number(sensInput.value) / 100;
-        return 0.22 - s * 0.16; // ~0.18 at low sens, ~0.06 at high
+        return 0.22 - s * 0.16;
+      }
+
+      /* ===== 10s ALERT: torch on + beep, then off ===== */
+      async function triggerAlert(peakHz) {
+        if (alertActive) return;
+        alertActive = true;
+        hitCount++;
+        statHits.textContent = String(hitCount);
+
+        radar.classList.add("alert");
+        radarIcon.textContent = "🚨";
+        setStatus("Mosquito signal! Torch ON", "found");
+        setDetail("Alert for <strong>10 seconds</strong>" + (peakHz ? " · ~" + peakHz + " Hz" : ""));
+
+        await setTorch(true);
+        startBeepLoop();
+
+        alertLeft = ALERT_SECONDS;
+        showCountdown(alertLeft);
+
+        clearInterval(alertCountdownId);
+        alertCountdownId = setInterval(() => {
+          alertLeft--;
+          if (alertLeft <= 0) {
+            clearInterval(alertCountdownId);
+            alertCountdownId = 0;
+            showCountdown(null);
+          } else {
+            showCountdown(alertLeft);
+            setStatus("Torch ON · " + alertLeft + "s left", "found");
+          }
+        }, 1000);
+
+        clearTimeout(alertTimerId);
+        alertTimerId = setTimeout(async () => {
+          stopBeepLoop();
+          await setTorch(false);
+          alertActive = false;
+          radar.classList.remove("alert");
+          if (isScanning) {
+            radarIcon.textContent = "📡";
+            setStatus("Scanning for wingbeats…", "scan");
+            setDetail("Listening in the <strong>350–750 Hz</strong> band");
+          } else {
+            radarIcon.textContent = "🦟";
+            setStatus("Ready to scan", "idle");
+            setDetail("Hold the phone still. Best in a quiet room.");
+          }
+          showCountdown(null);
+        }, ALERT_SECONDS * 1000);
+      }
+
+      function clearAlertTimers() {
+        clearTimeout(alertTimerId);
+        clearInterval(alertCountdownId);
+        alertTimerId = 0;
+        alertCountdownId = 0;
+        stopBeepLoop();
+        showCountdown(null);
+        alertActive = false;
       }
 
       async function startScan() {
@@ -503,7 +671,16 @@
           return;
         }
 
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // Warm up torch permission early (user gesture still active)
+        ensureTorch().catch(() => {});
+
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          try { await audioCtx.resume(); } catch (e) {}
+        }
+
         const source = audioCtx.createMediaStreamSource(micStream);
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 2048;
@@ -518,8 +695,10 @@
         btnStart.textContent = "■ Stop detecting";
         btnStart.classList.add("on");
         radar.classList.add("scanning");
-        radar.classList.remove("alert");
-        radarIcon.textContent = "📡";
+        if (!alertActive) {
+          radar.classList.remove("alert");
+          radarIcon.textContent = "📡";
+        }
         setStatus("Scanning for wingbeats…", "scan");
         setDetail("Listening in the <strong>350–750 Hz</strong> band");
 
@@ -529,15 +708,15 @@
       function stopScan() {
         isScanning = false;
         cancelAnimationFrame(rafId);
+        clearAlertTimers();
         if (micStream) {
           micStream.getTracks().forEach(t => t.stop());
           micStream = null;
         }
-        if (audioCtx) {
-          try { audioCtx.close(); } catch (e) {}
-          audioCtx = null;
-        }
+        // Keep audioCtx for manual beeps; close on full teardown when stopping
         analyser = null;
+        setTorch(false);
+        releaseTorch();
         btnStart.textContent = "▶ Start detecting";
         btnStart.classList.remove("on");
         radar.classList.remove("scanning", "alert");
@@ -561,7 +740,6 @@
         const binCount = analyser.frequencyBinCount;
         const hzPerBin = sampleRate / 2 / binCount;
 
-        // Energy in mosquito band + peak frequency
         let bandEnergy = 0;
         let bandBins = 0;
         let peakVal = 0;
@@ -582,7 +760,6 @@
 
         const avg = bandBins ? bandEnergy / bandBins / 255 : 0;
         const peakNorm = peakVal / 255;
-        // Combine average band energy with peak so a clear tone stands out
         const score = avg * 0.45 + peakNorm * 0.55;
         const threshold = thresholdFromSensitivity();
         const levelPct = Math.min(100, Math.round(score * 140));
@@ -594,18 +771,15 @@
           statPeak.textContent = peakHz;
         }
 
-        // Spectrum visualization across a wider audible range for feedback
         const visLow = Math.floor(100 / hzPerBin);
         const visHigh = Math.ceil(2000 / hzPerBin);
         const step = Math.max(1, Math.floor((visHigh - visLow) / BAR_COUNT));
         for (let i = 0; i < BAR_COUNT; i++) {
           const bin = visLow + i * step;
           const v = dataArray[Math.min(bin, binCount - 1)] / 255;
-          const h = Math.max(4, Math.round(v * 100));
-          bars[i].style.height = h + "%";
+          bars[i].style.height = Math.max(4, Math.round(v * 100)) + "%";
           const binHz = bin * hzPerBin;
-          const inBand = binHz >= BAND_LOW && binHz <= BAND_HIGH;
-          bars[i].classList.toggle("hot", inBand && v > threshold * 1.2);
+          bars[i].classList.toggle("hot", binHz >= BAND_LOW && binHz <= BAND_HIGH && v > threshold * 1.2);
         }
 
         const now = performance.now();
@@ -615,23 +789,17 @@
           if (!sustainStart) sustainStart = now;
           const held = now - sustainStart;
           meterEl.classList.add("hot");
-          radar.classList.add("alert");
-          radarIcon.textContent = "🚨";
-          setStatus("Possible mosquito nearby!", "found");
-          setDetail("Strong signal near <strong>" + peakHz + " Hz</strong> · hold steady");
-
-          if (held >= SUSTAIN_MS && now - lastAlertAt > 1600) {
-            hitCount++;
-            statHits.textContent = String(hitCount);
-            lastAlertAt = now;
-            playAlertBeep();
+          if (!alertActive) {
+            setStatus("Signal in band…", "found");
+            setDetail("Holding <strong>" + peakHz + " Hz</strong> — confirming…");
+          }
+          if (held >= SUSTAIN_MS && !alertActive) {
+            triggerAlert(peakHz);
           }
         } else {
           sustainStart = 0;
           meterEl.classList.remove("hot");
-          radar.classList.remove("alert");
-          if (isScanning) {
-            radarIcon.textContent = "📡";
+          if (!alertActive && isScanning) {
             setStatus("Scanning for wingbeats…", "scan");
             setDetail("Listening in the <strong>350–750 Hz</strong> band");
           }
@@ -643,9 +811,13 @@
         else startScan();
       });
 
-      // Stop mic if tab hidden
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && isScanning) stopScan();
+      });
+
+      window.addEventListener("pagehide", () => {
+        clearAlertTimers();
+        releaseTorch();
       });
     })();
   </script>
