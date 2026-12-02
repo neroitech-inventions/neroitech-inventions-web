@@ -901,7 +901,7 @@ input:focus,select:focus,textarea:focus {
 
       <div class="section-title">Counter · Number / Date</div>
       <label class="ctr-check" style="font-size:.78rem"><input type="checkbox" id="ctrOn"> Enable counter effect</label>
-      <div class="hint">Put <b>{counter}</b> in your text, e.g. "Day {counter}". Without it, the counter becomes the whole text.</div>
+      <div class="hint">Put <b>{counter}</b> in your text, e.g. "Day {counter}". Use Disappear at (0 = stay forever) to hide the counter after a time.</div>
       <div class="row">
         <div class="control-group"><label>Type</label>
           <select id="ctrMode"><option value="number">Number</option><option value="date">Date</option></select></div>
@@ -929,6 +929,18 @@ input:focus,select:focus,textarea:focus {
       <div class="row">
         <div class="control-group"><label>Count time (s)</label><input type="number" id="ctrDur" value="4" min="0.2" max="55" step="0.5"></div>
         <div class="control-group"><label>Start delay (s)</label><input type="number" id="ctrDelay" value="0.3" min="0" max="30" step="0.1"></div>
+      </div>
+      <div class="row">
+        <div class="control-group"><label>Disappear at (secs)</label><input type="number" id="ctrDisappearAt" value="0" min="0" max="120" step="0.1" title="0 = never disappear. Time from start when the counter text hides."></div>
+        <div class="control-group"><label>Opacity %</label><input type="number" id="ctrOpacity" value="100" min="0" max="100" step="1"></div>
+      </div>
+      <div class="row">
+        <div class="control-group"><label>Rotate Z (°)</label><input type="number" id="ctrRotate" value="0" min="-360" max="360" step="1"></div>
+        <div class="control-group"><label>3D Tilt X (°)</label><input type="number" id="ctrRotateX" value="0" min="-80" max="80" step="1"></div>
+      </div>
+      <div class="row">
+        <div class="control-group"><label>3D Tilt Y (°)</label><input type="number" id="ctrRotateY" value="0" min="-80" max="80" step="1"></div>
+        <div class="control-group"></div>
       </div>
       <div class="row">
         <div class="control-group"><label>Easing</label>
@@ -1020,13 +1032,20 @@ input:focus,select:focus,textarea:focus {
         </div>
         <div class="control-group">
           <label>Start Delay (secs)</label>
-          <input type="number" id="motionDelay" min="0" max="10" step="0.1" value="0">
+          <input type="number" id="motionDelay" min="0" max="60" step="0.1" value="0">
         </div>
+      </div>
+      <div class="row">
+        <div class="control-group">
+          <label>Disappear at (secs)</label>
+          <input type="number" id="mainDisappearAt" min="0" max="120" step="0.1" value="0" title="0 = never disappear. Time from start of preview/video when main text hides.">
+        </div>
+        <div class="control-group"></div>
       </div>
       <div class="btn-row">
         <button class="btn btn-ghost btn-sm" type="button" id="replayMotionBtn">↻ Replay text motion</button>
       </div>
-      <div class="hint">Enter and exit motion also render in MP4. Loop repeats continuously.</div>
+      <div class="hint">Enter and exit motion also render in MP4. Use Disappear at to hide the text after a time (0 = stay forever).</div>
 
       <div class="row">
         <div class="control-group">
@@ -1114,6 +1133,26 @@ input:focus,select:focus,textarea:focus {
         <button class="btn btn-ghost btn-sm" data-pos="bottom">Bottom</button>
       </div>
       <div class="hint">Or drag the text freely on the canvas</div>
+      <div class="row" style="margin-top:8px">
+        <div class="control-group">
+          <label>M Text Rotate Z (°)</label>
+          <input type="number" id="textRotate" value="0" min="-360" max="360" step="1" title="360° Z rotation for main text only">
+        </div>
+        <div class="control-group">
+          <label>M Text 3D Tilt X (°)</label>
+          <input type="number" id="textRotateX" value="0" min="-80" max="80" step="1" title="Tilt forward/back">
+        </div>
+      </div>
+      <div class="row">
+        <div class="control-group">
+          <label>M Text 3D Tilt Y (°)</label>
+          <input type="number" id="textRotateY" value="0" min="-80" max="80" step="1" title="Tilt left/right">
+        </div>
+        <div class="control-group">
+          <label>M Text Opacity %</label>
+          <input type="number" id="mainTextOpacity" value="100" min="0" max="100" step="1">
+        </div>
+      </div>
 
       <div class="section-title">Image</div>
 
@@ -1135,6 +1174,23 @@ input:focus,select:focus,textarea:focus {
           <label>Opacity %</label>
           <input type="number" id="imgOpacity" value="100" min="5" max="100">
         </div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <div class="control-group">
+          <label>Rotate Image Z (°)</label>
+          <input type="number" id="imgRotate" value="0" min="-360" max="360" step="1">
+        </div>
+        <div class="control-group">
+          <label>3D Tilt X (°)</label>
+          <input type="number" id="imgRotateX" value="0" min="-80" max="80" step="1">
+        </div>
+      </div>
+      <div class="row">
+        <div class="control-group">
+          <label>3D Tilt Y (°)</label>
+          <input type="number" id="imgRotateY" value="0" min="-80" max="80" step="1">
+        </div>
+        <div class="control-group"></div>
       </div>
 
       <div class="row" style="margin-top:6px">
@@ -1219,11 +1275,21 @@ input:focus,select:focus,textarea:focus {
         </div>
       </div>
       <div class="row" style="margin-top:6px">
+        <div class="control-group">
+          <label>Start Delay (secs)</label>
+          <input type="number" id="imgMotionDelay" min="0" max="60" step="0.1" value="0">
+        </div>
+        <div class="control-group">
+          <label>Disappear at (secs)</label>
+          <input type="number" id="imgDisappearAt" min="0" max="120" step="0.1" value="0" title="0 = never. Time when the image hides.">
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px">
         <button class="btn btn-ghost btn-sm" id="centerImgBtn">Center</button>
         <button class="btn btn-ghost btn-sm" id="removeImgBtn">Remove</button>
         <button class="btn btn-ghost btn-sm" id="imgReplayMotion" type="button">↻ Replay</button>
       </div>
-      <div class="hint">Drag the image on the canvas. Animation, effects, and enter/exit motion can be combined.</div>
+      <div class="hint">Drag the image on the canvas. Set Start Delay and Disappear at (0 = never) for precise timing. Animation, effects, and enter/exit can be combined.</div>
 
       <div class="section-title">Design Elements</div>
       <div class="editor-tools" aria-label="Design element tools">
@@ -1232,6 +1298,8 @@ input:focus,select:focus,textarea:focus {
         <button class="btn btn-ghost btn-sm" id="addIconBtn" type="button">＋ Icon</button>
         <select id="shapeChoice" aria-label="Choose shape"><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="triangle">Triangle</option><option value="line">Line</option></select>
         <button class="btn btn-ghost btn-sm" id="addShapeBtn" type="button">＋ Shape</button>
+        <button class="btn btn-ghost btn-sm" id="addImageLayerBtn" type="button">＋ Image</button>
+        <input type="file" id="addImageLayerInput" accept="image/*" hidden multiple>
         <input id="layerColor" type="color" value="#a78bfa" title="Selected layer color" style="width:34px;height:30px;background:transparent;border:0">
         <button class="btn btn-ghost btn-sm" id="deleteLayerBtn" type="button">🗑 Delete selected</button>
       </div>
@@ -1387,9 +1455,39 @@ input:focus,select:focus,textarea:focus {
             <input type="number" id="layerMotionDur" min="0.2" max="10" step="0.1" value="1.2">
           </div>
         </div>
+        <div class="row" style="margin-top:6px">
+          <div>
+            <label>Start Delay (secs)</label>
+            <input type="number" id="layerMotionDelay" min="0" max="60" step="0.1" value="0">
+          </div>
+          <div>
+            <label>Disappear at (secs)</label>
+            <input type="number" id="layerDisappearAt" min="0" max="120" step="0.1" value="0" title="0 = never. Time when this layer hides.">
+          </div>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <div>
+            <label>Rotate Z (°)</label>
+            <input type="number" id="layerRotate" min="-360" max="360" step="1" value="0">
+          </div>
+          <div>
+            <label>3D Tilt X (°)</label>
+            <input type="number" id="layerRotateX" min="-80" max="80" step="1" value="0">
+          </div>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <div>
+            <label>3D Tilt Y (°)</label>
+            <input type="number" id="layerRotateY" min="-80" max="80" step="1" value="0">
+          </div>
+          <div>
+            <label>Opacity %</label>
+            <input type="number" id="layerOpacity" min="0" max="100" step="1" value="100">
+          </div>
+        </div>
         <button class="btn btn-ghost btn-sm" id="layerReplayMotion" type="button" style="margin-top:6px">↻ Replay layer motion</button>
       </div>
-      <div class="hint">Add multiple text layers, icons or shapes. Drag with guide lines to position.</div>
+      <div class="hint">Add multiple text layers, icons or shapes. Each can have its own Start Delay and Disappear at (0 = stay forever).</div>
 
       <div class="section-title">Canvas & Export</div>
 
@@ -1454,6 +1552,9 @@ input:focus,select:focus,textarea:focus {
         </div>
       </div>
       <div class="hint">The PNG is exported at exactly this size (up to 8000 px per side)</div>
+      <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:0.72rem;cursor:pointer;margin-top:6px;">
+        <input type="checkbox" id="transparentBg" style="width:auto;accent-color:#a78bfa;"> Transparent background (PNG only)
+      </label>
       <button class="btn btn-ghost btn-sm" id="matchImgSizeBtn" style="margin-top:5px;" title="Set Width/Height to your uploaded image's full resolution">Use uploaded image's full size</button>
 
       <div class="btn-row" style="margin-top:5px;">
@@ -2106,6 +2207,12 @@ If you want to offset all timestamps of a track such that the first one is zero,
           document.getElementById('layerEnterEffect').value=it.enterEffect||'fade';
           document.getElementById('layerExitEffect').value=it.exitEffect||'fade';
           document.getElementById('layerMotionDur').value=it.motionDur||1.2;
+          document.getElementById('layerMotionDelay').value=it.motionDelay||0;
+          document.getElementById('layerDisappearAt').value=it.disappearAt||0;
+          document.getElementById('layerRotate').value=it.rotate||0;
+          document.getElementById('layerRotateX').value=it.rotateX||0;
+          document.getElementById('layerRotateY').value=it.rotateY||0;
+          document.getElementById('layerOpacity').value=Math.round((it.opacity==null?1:it.opacity)*100);
         } else {
           motionPanel.style.display='none';
         }
@@ -2125,12 +2232,27 @@ If you want to offset all timestamps of a track such that the first one is zero,
         el.className=cls;
         el.dataset.id=item.id; el.style.left=item.x+'%'; el.style.top=item.y+'%';
         el.style.color=item.color; el.style.opacity=item.opacity;
+        const rot = item.rotate || 0;
+        const rx = item.rotateX || 0;
+        const ry = item.rotateY || 0;
+        el.style.transform = (rot || rx || ry)
+          ? `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rot}deg)`
+          : '';
+        el.style.transformOrigin = 'center center';
+        el.style.transformStyle = 'preserve-3d';
         if(item.type==='text'){
           el.textContent=item.text||'';
           el.style.fontSize=(item.fontSize||36)+'px';
           el.style.fontFamily=LAYER_FONT_CSS[item.font]||item.fontFamily||"'Space Grotesk', sans-serif";
           el.style.fontWeight=item.weight||700;
           el.style.width='auto'; el.style.height='auto';
+        } else if(item.type==='image'){
+          el.style.width=(item.w||140)+'px'; el.style.height=(item.h||100)+'px';
+          el.style.backgroundImage=`url(${item.src})`;
+          el.style.backgroundSize='contain';
+          el.style.backgroundRepeat='no-repeat';
+          el.style.backgroundPosition='center';
+          el.style.borderRadius='3px';
         } else {
           el.style.width=item.w+'px'; el.style.height=item.h+'px';
           el.style.fontSize=item.fontSize+'px';
@@ -2213,7 +2335,36 @@ If you want to offset all timestamps of a track such that the first one is zero,
     }
     document.getElementById('addTextLayerBtn')?.addEventListener('click',addTextLayer);
     document.getElementById('addIconBtn')?.addEventListener('click',()=>addDesignItem('icon',document.getElementById('iconChoice').value));
-    document.getElementById('addShapeBtn')?.addEventListener('click',()=>addDesignItem(document.getElementById('shapeChoice').value));
+    function addImageLayers(files) {
+      if (!files || !files.length) return;
+      Array.from(files).forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const src = e.target.result;
+          const item = {
+            id: nextDesignId++, type: 'image', src,
+            x: 20 + Math.random() * 40, y: 20 + Math.random() * 40,
+            w: 160, h: 120, opacity: 1, anim: 'none',
+            motionMode: 'none', enterEffect: 'fade', exitEffect: 'fade', motionDur: 1.2,
+            rotate: 0, rotateX: 0, rotateY: 0
+          };
+          const img = new Image();
+          img.onload = () => { item._img = img; renderDesignItems(); };
+          img.src = src;
+          designItems.push(item);
+          selectedDesignId = item.id;
+          renderDesignItems();
+          pushEditorHistory();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    document.getElementById('addImageLayerBtn')?.addEventListener('click', () => document.getElementById('addImageLayerInput').click());
+    document.getElementById('addImageLayerInput')?.addEventListener('change', e => {
+      addImageLayers(e.target.files);
+      e.target.value = '';
+    });
     document.getElementById('deleteLayerBtn')?.addEventListener('click',deleteSelectedLayer);
     document.getElementById('layerColor')?.addEventListener('input',e=>{
       const it=designItems.find(x=>x.id===selectedDesignId); if(!it) return;
@@ -2282,6 +2433,24 @@ If you want to offset all timestamps of a track such that the first one is zero,
     document.getElementById('layerEnterEffect')?.addEventListener('change',e=>updateSelectedLayerMotion('enterEffect',e.target.value));
     document.getElementById('layerExitEffect')?.addEventListener('change',e=>updateSelectedLayerMotion('exitEffect',e.target.value));
     document.getElementById('layerMotionDur')?.addEventListener('change',e=>updateSelectedLayerMotion('motionDur',+e.target.value||1.2));
+    document.getElementById('layerMotionDelay')?.addEventListener('change',e=>updateSelectedLayerMotion('motionDelay',+e.target.value||0));
+    document.getElementById('layerRotate')?.addEventListener('change',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId);
+      if(it){ it.rotate=+e.target.value||0; renderDesignItems(); scheduleSave(); }
+    });
+    document.getElementById('layerRotateX')?.addEventListener('change',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId);
+      if(it){ it.rotateX=+e.target.value||0; renderDesignItems(); scheduleSave(); }
+    });
+    document.getElementById('layerRotateY')?.addEventListener('change',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId);
+      if(it){ it.rotateY=+e.target.value||0; renderDesignItems(); scheduleSave(); }
+    });
+    document.getElementById('layerOpacity')?.addEventListener('change',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId);
+      if(it){ it.opacity=(+e.target.value||0)/100; renderDesignItems(); scheduleSave(); }
+    });
+    document.getElementById('layerDisappearAt')?.addEventListener('change',e=>updateSelectedLayerMotion('disappearAt',+e.target.value||0));
     document.getElementById('layerReplayMotion')?.addEventListener('click',()=>restartMotionPreview());
     showTextToggle.addEventListener('change',()=>{updateText();refreshSceneLayerPanel();pushEditorHistory();});
     removeTextBtn.addEventListener('click',deleteMainText);
@@ -2365,10 +2534,12 @@ If you want to offset all timestamps of a track such that the first one is zero,
           exit: it.exitEffect || 'fade',
           dur: it.motionDur || 1.2,
           hold: 1,
-          delay: 0
+          delay: it.motionDelay || 0
         });
+        let op = (it.opacity == null ? 1 : it.opacity) * s.opacity;
+        if (it.disappearAt > 0 && t >= it.disappearAt) op = 0;
         ctx.save();
-        ctx.globalAlpha = (it.opacity == null ? 1 : it.opacity) * s.opacity;
+        ctx.globalAlpha = op;
         const filters = [];
         if (s.blur) filters.push(`blur(${s.blur * kx}px)`);
         if (s.bright && s.bright !== 1) filters.push(`brightness(${s.bright})`);
@@ -2376,10 +2547,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
         if (filters.length) ctx.filter = filters.join(' ');
         const pivotX = it.type === 'text' ? x : x + w / 2;
         const pivotY = it.type === 'text' ? y : y + h / 2;
-        if (s.tx || s.ty || s.scale !== 1 || s.rot) {
+        const foreshorten = Math.cos((it.rotateX || 0) * Math.PI / 180) * Math.cos((it.rotateY || 0) * Math.PI / 180);
+        if (s.tx || s.ty || s.scale !== 1 || s.rot || it.rotate || foreshorten !== 1) {
           ctx.translate(pivotX + s.tx * kx, pivotY + s.ty * ky);
-          ctx.rotate((s.rot || 0) * Math.PI / 180);
-          ctx.scale(s.scale || 1, s.scale || 1);
+          ctx.rotate(((s.rot || 0) + (it.rotate || 0)) * Math.PI / 180);
+          ctx.scale((s.scale || 1) * foreshorten, (s.scale || 1) * foreshorten);
           ctx.translate(-pivotX, -pivotY);
         }
         ctx.fillStyle = it.color;
@@ -2449,6 +2621,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
             ctx.fillText(text, x, y);
           }
         }
+        else if(it.type==='image'){
+          const img = it._img;
+          if(img) ctx.drawImage(img, x, y, w, h);
+        }
         else if(it.type==='rect')ctx.fillRect(x,y,w,h);
         else if(it.type==='circle'){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill();}
         else if(it.type==='triangle'){ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();}
@@ -2481,8 +2657,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
         exit: imgExitEffect ? imgExitEffect.value : 'fade',
         dur: imgMotionDur ? imgMotionDur.value : 1.2,
         hold: 1,
-        delay: 0
+        delay: imgMotionDelay ? imgMotionDelay.value : 0
       });
+      const disappear = imgDisappearAt ? parseFloat(imgDisappearAt.value) || 0 : 0;
+      if (disappear > 0 && t >= disappear) s.opacity = 0;
       s._t = t || 0;
       const effect = imgEffect ? imgEffect.value : 'none';
       ctx.save();
@@ -2490,10 +2668,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
       const filt = imageEffectFilter(effect, s, kx);
       if (filt !== 'none') ctx.filter = filt;
       const cx = x + iw / 2, cy = y + ih / 2;
-      if (s.tx || s.ty || s.scale !== 1 || s.rot) {
+      const userRot = parseFloat(document.getElementById('imgRotate')?.value) || 0;
+      const userRx = parseFloat(document.getElementById('imgRotateX')?.value) || 0;
+      const userRy = parseFloat(document.getElementById('imgRotateY')?.value) || 0;
+      const foreshorten = Math.cos(userRx * Math.PI / 180) * Math.cos(userRy * Math.PI / 180);
+      if (s.tx || s.ty || s.scale !== 1 || s.rot || userRot || foreshorten !== 1) {
         ctx.translate(cx + s.tx * kx, cy + s.ty * ky);
-        ctx.rotate((s.rot || 0) * Math.PI / 180);
-        ctx.scale(s.scale || 1, s.scale || 1);
+        ctx.rotate(((s.rot || 0) + userRot) * Math.PI / 180);
+        ctx.scale((s.scale || 1) * foreshorten, (s.scale || 1) * foreshorten);
         ctx.translate(-cx, -cy);
       }
       if (effect === 'img-neon-ring') {
@@ -2710,7 +2892,24 @@ If you want to offset all timestamps of a track such that the first one is zero,
         wordArt.textContent = text;
       }
       wordArt.style.fontSize = `clamp(1.05rem, ${size / 14}vw, ${size * 0.48}px)`;
+      applyTextRotation();
       updateVideoHint();
+    }
+
+    function applyTextRotation() {
+      const z = parseFloat(document.getElementById('textRotate')?.value) || 0;
+      const x = parseFloat(document.getElementById('textRotateX')?.value) || 0;
+      const y = parseFloat(document.getElementById('textRotateY')?.value) || 0;
+      const op = (parseFloat(document.getElementById('mainTextOpacity')?.value) || 100) / 100;
+      const free = wordArt.classList.contains('free-pos');
+      const base = free ? '' : 'translate(-50%, -50%) ';
+      const has3d = x || y || z;
+      const t = has3d
+        ? `${base}perspective(900px) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`
+        : (free ? 'none' : 'translate(-50%, -50%)');
+      wordArt.style.setProperty('transform', t, 'important');
+      wordArt.style.transformStyle = 'preserve-3d';
+      if (!wordArt.classList.contains('counter-on')) wordArt.style.opacity = String(op);
     }
 
     function updateStage() {
@@ -2760,6 +2959,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (!imgDataUrl) return;
       userImage.style.width = imgScale.value + '%';
       userImage.style.opacity = imgOpacity.value / 100;
+      const z = parseFloat(document.getElementById('imgRotate')?.value) || 0;
+      const x = parseFloat(document.getElementById('imgRotateX')?.value) || 0;
+      const y = parseFloat(document.getElementById('imgRotateY')?.value) || 0;
+      userImage.style.transform = (x || y || z)
+        ? `perspective(900px) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`
+        : '';
+      userImage.style.transformStyle = 'preserve-3d';
       // strip previous anim/effect classes, keep selected
       [...IMG_ANIM_CLASSES, ...IMG_EFFECT_CLASSES].forEach(c => userImage.classList.remove(c));
       const a = imgAnim ? imgAnim.value : 'none';
@@ -2769,6 +2975,17 @@ If you want to offset all timestamps of a track such that the first one is zero,
     }
     imgAnim?.addEventListener('change', () => { updateImageTransform(); scheduleSave(); });
     imgEffect?.addEventListener('change', () => { updateImageTransform(); scheduleSave(); });
+    document.getElementById('imgRotate')?.addEventListener('input', () => { updateImageTransform(); scheduleSave(); });
+    document.getElementById('textRotate')?.addEventListener('input', () => { applyTextRotation(); scheduleSave(); });
+    document.getElementById('textRotateX')?.addEventListener('input', () => { applyTextRotation(); scheduleSave(); });
+    document.getElementById('textRotateY')?.addEventListener('input', () => { applyTextRotation(); scheduleSave(); });
+    document.getElementById('mainTextOpacity')?.addEventListener('input', () => { applyTextRotation(); scheduleSave(); });
+    document.getElementById('ctrRotate')?.addEventListener('input', () => { restartMotionPreview(); scheduleSave(); });
+    document.getElementById('ctrRotateX')?.addEventListener('input', () => { restartMotionPreview(); scheduleSave(); });
+    document.getElementById('ctrRotateY')?.addEventListener('input', () => { restartMotionPreview(); scheduleSave(); });
+    document.getElementById('ctrOpacity')?.addEventListener('input', () => { restartMotionPreview(); scheduleSave(); });
+    document.getElementById('imgRotateX')?.addEventListener('input', () => { updateImageTransform(); scheduleSave(); });
+    document.getElementById('imgRotateY')?.addEventListener('input', () => { updateImageTransform(); scheduleSave(); });
 
     // ----- Text dragging -----
     wordArt.addEventListener('pointerdown', (e) => {
@@ -3023,8 +3240,19 @@ If you want to offset all timestamps of a track such that the first one is zero,
       const x = (r.left - sr.left) * kx, y = (r.top - sr.top) * ky;
       const iw = r.width * kx, ih = r.height * ky;
       const op = parseInt(imgOpacity.value);
+      const userRot = parseFloat(document.getElementById('imgRotate')?.value) || 0;
+      const userRx  = parseFloat(document.getElementById('imgRotateX')?.value) || 0;
+      const userRy  = parseFloat(document.getElementById('imgRotateY')?.value) || 0;
+      const foreshorten = Math.cos(userRx * Math.PI / 180) * Math.cos(userRy * Math.PI / 180);
       ctx.save();
       ctx.globalAlpha = Number.isFinite(op) ? Math.min(1, Math.max(0, op / 100)) : 1;
+      if (userRot || foreshorten !== 1) {
+        const cx = x + iw / 2, cy = y + ih / 2;
+        ctx.translate(cx, cy);
+        ctx.rotate(userRot * Math.PI / 180);
+        ctx.scale(foreshorten, foreshorten);
+        ctx.translate(-cx, -cy);
+      }
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(x, y, iw, ih, 3 * kx); else ctx.rect(x, y, iw, ih);
       ctx.clip();
@@ -3223,12 +3451,17 @@ If you want to offset all timestamps of a track such that the first one is zero,
     const imgEnterEffect = document.getElementById('imgEnterEffect');
     const imgExitEffect = document.getElementById('imgExitEffect');
     const imgMotionDur = document.getElementById('imgMotionDur');
+    const imgMotionDelay = document.getElementById('imgMotionDelay');
+    const imgDisappearAt = document.getElementById('imgDisappearAt');
+    const mainDisappearAt = document.getElementById('mainDisappearAt');
     const imgReplayMotion = document.getElementById('imgReplayMotion');
 
     function applyMotionPreview(now) {
       const t = (now - motionPreviewStart) / 1000;
       // main text
       const s = motionState(t);
+      const mainDis = mainDisappearAt ? parseFloat(mainDisappearAt.value) || 0 : 0;
+      if (mainDis > 0 && t >= mainDis) s.opacity = 0;
       if (window.__ctrFreeze) { motionRaf = requestAnimationFrame(applyMotionPreview); return; }
       wordArt.style.opacity = String(s.opacity);
       wordArt.style.translate = `${s.tx}px ${s.ty}px`;
@@ -3248,27 +3481,38 @@ If you want to offset all timestamps of a track such that the first one is zero,
             exit: imgExitEffect ? imgExitEffect.value : 'fade',
             dur: imgMotionDur ? imgMotionDur.value : 1.2,
             hold: 1,
-            delay: 0
+            delay: imgMotionDelay ? imgMotionDelay.value : 0
           });
+          const imgDis = imgDisappearAt ? parseFloat(imgDisappearAt.value) || 0 : 0;
+          if (imgDis > 0 && t >= imgDis) is.opacity = 0;
           const baseOp = (parseFloat(imgOpacity.value) || 100) / 100;
           applyMotionToEl(userImage, is, baseOp);
+        } else {
+          const imgDis = imgDisappearAt ? parseFloat(imgDisappearAt.value) || 0 : 0;
+          if (imgDis > 0) {
+            userImage.style.opacity = (t >= imgDis) ? '0' : String((parseFloat(imgOpacity.value) || 100) / 100);
+          }
         }
       }
 
-      // design layers with motion
+      // design layers with motion + disappear
       designLayers.querySelectorAll('.design-item[data-id]').forEach(el => {
         const id = el.dataset.id;
         const it = designItems.find(x => String(x.id) === String(id));
-        if (!it || !it.motionMode || it.motionMode === 'none') return;
-        const ls = motionStateFrom(t, {
+        if (!it) return;
+        const hasMotion = it.motionMode && it.motionMode !== 'none';
+        const ls = hasMotion ? motionStateFrom(t, {
           mode: it.motionMode,
           enter: it.enterEffect || 'fade',
           exit: it.exitEffect || 'fade',
           dur: it.motionDur || 1.2,
           hold: 1,
-          delay: 0
-        });
-        applyMotionToEl(el, ls, it.opacity == null ? 1 : it.opacity);
+          delay: it.motionDelay || 0
+        }) : { opacity: 1, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0 };
+        if (it.disappearAt > 0 && t >= it.disappearAt) ls.opacity = 0;
+        if (hasMotion || it.disappearAt > 0) {
+          applyMotionToEl(el, ls, it.opacity == null ? 1 : it.opacity);
+        }
       });
 
       try { ctrPreviewFrame(t); } catch (e) { console.warn(e); }
@@ -3280,7 +3524,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     }
     restartMotionPreview();
     imgReplayMotion?.addEventListener('click', restartMotionPreview);
-    [imgMotionMode, imgEnterEffect, imgExitEffect, imgMotionDur].forEach(el => {
+    [imgMotionMode, imgEnterEffect, imgExitEffect, imgMotionDur, imgMotionDelay, imgDisappearAt].forEach(el => {
       el?.addEventListener('change', () => { restartMotionPreview(); scheduleSave(); });
       el?.addEventListener('input', () => { restartMotionPreview(); scheduleSave(); });
     });
@@ -3507,7 +3751,29 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
     async function drawText(ctx, sr, kx, ky) {
       const P = await prepareText(ctx, sr, kx, ky);
-      if (P) renderText(ctx, P, P.ctr ? { ...NEUTRAL_STATE, ctr: counterState(1e9) } : NEUTRAL_STATE);
+      if (!P) return;
+      if (P.ctr) {
+        const cRx = parseFloat(document.getElementById('ctrRotateX')?.value) || 0;
+        const cRy = parseFloat(document.getElementById('ctrRotateY')?.value) || 0;
+        const cForeshorten = Math.cos(cRx * Math.PI / 180) * Math.cos(cRy * Math.PI / 180);
+        renderText(ctx, P, {
+          ...NEUTRAL_STATE,
+          ctr: counterState(1e9),
+          rot: parseFloat(document.getElementById('ctrRotate')?.value) || 0,
+          scale: cForeshorten,
+          opacity: (parseFloat(document.getElementById('ctrOpacity')?.value) || 100) / 100
+        });
+      } else {
+        const tRx = parseFloat(document.getElementById('textRotateX')?.value) || 0;
+        const tRy = parseFloat(document.getElementById('textRotateY')?.value) || 0;
+        const tForeshorten = Math.cos(tRx * Math.PI / 180) * Math.cos(tRy * Math.PI / 180);
+        renderText(ctx, P, {
+          ...NEUTRAL_STATE,
+          rot: parseFloat(document.getElementById('textRotate')?.value) || 0,
+          scale: tForeshorten,
+          opacity: (parseFloat(document.getElementById('mainTextOpacity')?.value) || 100) / 100
+        });
+      }
     }
 
     downloadBtn.addEventListener('click', async () => {
@@ -3534,6 +3800,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
         const ky = h / sr.height;
 
         await drawBackground(ctx, w, h, kx);
+        const transparent = document.getElementById('transparentBg')?.checked;
+        if (transparent) ctx.clearRect(0, 0, w, h);
         ensureSceneLayerOrder();
         for (const key of sceneLayerOrder) {
           if (key === 'uploadedImage') await drawUserImage(ctx, sr, kx, ky);
@@ -3710,14 +3978,22 @@ If you want to offset all timestamps of a track such that the first one is zero,
           const t = i * p.timeSpan / p.frames;
           const idle = animState(p.key, t);
           const motion = motionState(t);
+          const mainDis = mainDisappearAt ? parseFloat(mainDisappearAt.value) || 0 : 0;
+          if (mainDis > 0 && t >= mainDis) motion.opacity = 0;
           const st = { ...idle,
             tx: idle.tx + motion.tx, ty: idle.ty + motion.ty,
-            scale: idle.scale * motion.scale, rot: idle.rot + motion.rot,
-            opacity: motion.opacity, reveal: motion.reveal,
+            scale: idle.scale * motion.scale * Math.cos((parseFloat(document.getElementById(P && P.ctr ? 'ctrRotateX' : 'textRotateX')?.value) || 0) * Math.PI / 180) * Math.cos((parseFloat(document.getElementById(P && P.ctr ? 'ctrRotateY' : 'textRotateY')?.value) || 0) * Math.PI / 180),
+            rot: idle.rot + motion.rot + (parseFloat(document.getElementById(P && P.ctr ? 'ctrRotate' : 'textRotate')?.value) || 0),
+            opacity: motion.opacity * ((parseFloat(document.getElementById(P && P.ctr ? 'ctrOpacity' : 'mainTextOpacity')?.value) || 100) / 100),
+            reveal: motion.reveal,
             blur: idle.blur + motion.blur,
             cursor: motion.cursor, ct: t
           };
-          if (P && P.ctr) st.ctr = counterState(t);
+          if (P && P.ctr) {
+            st.ctr = counterState(t);
+            const cDis = ctrCfg().disappear || 0;
+            if (cDis > 0 && t >= cDis) st.opacity = 0;
+          }
 
           ctx.drawImage(base, 0, 0);
           for (const key of exportLayerOrder) {
@@ -3810,7 +4086,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     });
 
 
-    [motionMode, enterEffect, exitEffect, motionDuration, motionHold, motionDelay].forEach(el => {
+    [motionMode, enterEffect, exitEffect, motionDuration, motionHold, motionDelay, mainDisappearAt].forEach(el => {
       el.addEventListener('change', () => { restartMotionPreview(); updateVideoHint(); scheduleSave(); });
       el.addEventListener('input', () => { restartMotionPreview(); updateVideoHint(); scheduleSave(); });
     });
@@ -3819,8 +4095,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
     // ---------- Counter effect (number / date) ----------
     // The counter is a pure function of time, so the live preview and the PNG/MP4 export share one code path.
-    const CTR_IDS = ['ctrOn','ctrMode','ctrFrom','ctrTo','ctrDateFrom','ctrDateTo','ctrDur','ctrDelay','ctrEase','ctrEffect','ctrDec','ctrDateFmt','ctrSep','ctrPad'];
-    const CTR_DEFAULTS = { ctrOn: false, ctrMode: 'number', ctrFrom: '0', ctrTo: '1000000', ctrDateFrom: '2020-01-01', ctrDateTo: '2026-12-31', ctrDur: '4', ctrDelay: '0.3', ctrEase: 'out', ctrEffect: 'roll', ctrDec: '0', ctrDateFmt: 'DD/MM/YYYY', ctrSep: true, ctrPad: false };
+    const CTR_IDS = ['ctrOn','ctrMode','ctrFrom','ctrTo','ctrDateFrom','ctrDateTo','ctrDur','ctrDelay','ctrDisappearAt','ctrOpacity','ctrRotate','ctrRotateX','ctrRotateY','ctrEase','ctrEffect','ctrDec','ctrDateFmt','ctrSep','ctrPad'];
+    const CTR_DEFAULTS = { ctrOn: false, ctrMode: 'number', ctrFrom: '0', ctrTo: '1000000', ctrDateFrom: '2020-01-01', ctrDateTo: '2026-12-31', ctrDur: '4', ctrDelay: '0.3', ctrDisappearAt: '0', ctrOpacity: '100', ctrRotate: '0', ctrRotateX: '0', ctrRotateY: '0', ctrEase: 'out', ctrEffect: 'roll', ctrDec: '0', ctrDateFmt: 'DD/MM/YYYY', ctrSep: true, ctrPad: false };
     const CTR_MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
     const CTR_EASE = {
       linear: x => x,
@@ -3838,6 +4114,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       return {
         date, effect: $c('ctrEffect').value, ease: $c('ctrEase').value,
         dur: Math.max(0.2, ctrNum('ctrDur', 4)), delay: Math.max(0, ctrNum('ctrDelay', 0.3)),
+        disappear: Math.max(0, ctrNum('ctrDisappearAt', 0)),
         from: date ? ctrDay($c('ctrDateFrom').value, 18262) : ctrNum('ctrFrom', 0),
         to: date ? ctrDay($c('ctrDateTo').value, 20818) : ctrNum('ctrTo', 1000),
         dec: Math.max(0, Math.min(6, Math.round(ctrNum('ctrDec', 0)))),
@@ -3962,6 +4239,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (!ctrP) return;
       const st = ctrCompose(t);
       st.ctr = counterState(t % (ctrTotal() + 1.5)); // preview loops: count, hold 1.5 s, replay
+      const cDis = ctrCfg().disappear || 0;
+      if (cDis > 0 && t >= cDis) st.opacity = 0;
+      const cOp = (parseFloat(document.getElementById('ctrOpacity')?.value) || 100) / 100;
+      st.opacity = (st.opacity == null ? 1 : st.opacity) * cOp;
+      st.rot = (st.rot || 0) + (parseFloat(document.getElementById('ctrRotate')?.value) || 0);
+      const cRx = parseFloat(document.getElementById('ctrRotateX')?.value) || 0;
+      const cRy = parseFloat(document.getElementById('ctrRotateY')?.value) || 0;
+      st.scale = (st.scale || 1) * Math.cos(cRx * Math.PI / 180) * Math.cos(cRy * Math.PI / 180);
       ctrCtx.setTransform(1, 0, 0, 1, 0, 0);
       ctrCtx.filter = 'none';
       ctrCtx.clearRect(0, 0, W, H);
@@ -4029,6 +4314,17 @@ If you want to offset all timestamps of a track such that the first one is zero,
         imgEnterEffect: imgEnterEffect ? imgEnterEffect.value : 'fade',
         imgExitEffect: imgExitEffect ? imgExitEffect.value : 'fade',
         imgMotionDur: imgMotionDur ? imgMotionDur.value : '1.2',
+        imgMotionDelay: imgMotionDelay ? imgMotionDelay.value : '0',
+        imgDisappearAt: imgDisappearAt ? imgDisappearAt.value : '0',
+        mainDisappearAt: mainDisappearAt ? mainDisappearAt.value : '0',
+        textRotate: document.getElementById('textRotate')?.value || '0',
+        textRotateX: document.getElementById('textRotateX')?.value || '0',
+        textRotateY: document.getElementById('textRotateY')?.value || '0',
+        mainTextOpacity: document.getElementById('mainTextOpacity')?.value || '100',
+        transparentBg: !!document.getElementById('transparentBg')?.checked,
+        imgRotate: document.getElementById('imgRotate')?.value || '0',
+        imgRotateX: document.getElementById('imgRotateX')?.value || '0',
+        imgRotateY: document.getElementById('imgRotateY')?.value || '0',
         imgDataUrl: imgDataUrl,
         designItems: designItems,
         nextDesignId: nextDesignId,
@@ -4121,7 +4417,29 @@ If you want to offset all timestamps of a track such that the first one is zero,
         if (s.imgEnterEffect && imgEnterEffect) imgEnterEffect.value = s.imgEnterEffect;
         if (s.imgExitEffect && imgExitEffect) imgExitEffect.value = s.imgExitEffect;
         if (s.imgMotionDur && imgMotionDur) imgMotionDur.value = s.imgMotionDur;
-        if (Array.isArray(s.designItems)) { designItems = s.designItems; nextDesignId = s.nextDesignId || (designItems.length + 1); renderDesignItems(); }
+        if (s.imgMotionDelay && imgMotionDelay) imgMotionDelay.value = s.imgMotionDelay;
+        if (s.imgDisappearAt && imgDisappearAt) imgDisappearAt.value = s.imgDisappearAt;
+        if (s.mainDisappearAt && mainDisappearAt) mainDisappearAt.value = s.mainDisappearAt;
+        if (s.textRotate) document.getElementById('textRotate').value = s.textRotate;
+        if (s.textRotateX) document.getElementById('textRotateX').value = s.textRotateX;
+        if (s.textRotateY) document.getElementById('textRotateY').value = s.textRotateY;
+        if (s.mainTextOpacity) document.getElementById('mainTextOpacity').value = s.mainTextOpacity;
+        if (typeof s.transparentBg === 'boolean') document.getElementById('transparentBg').checked = s.transparentBg;
+        if (s.imgRotate) document.getElementById('imgRotate').value = s.imgRotate;
+        if (s.imgRotateX) document.getElementById('imgRotateX').value = s.imgRotateX;
+        if (s.imgRotateY) document.getElementById('imgRotateY').value = s.imgRotateY;
+        if (Array.isArray(s.designItems)) {
+          designItems = s.designItems;
+          nextDesignId = s.nextDesignId || (designItems.length + 1);
+          designItems.forEach(it => {
+            if (it.type === 'image' && it.src && !it._img) {
+              const img = new Image();
+              img.onload = () => { it._img = img; renderDesignItems(); };
+              img.src = it.src;
+            }
+          });
+          renderDesignItems();
+        }
         if (Array.isArray(s.sceneLayerOrder)) sceneLayerOrder=s.sceneLayerOrder;
         if (s.selectedSceneLayer) selectedSceneLayer=s.selectedSceneLayer;
         if (s.vidDur) vidDur.value = s.vidDur;
