@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="description" content="Turn your phone into a mosquito detector. Listens for wingbeat frequencies and alerts you in real time.">
+  <title>Mosquito Detector - Neroitech</title>
+  <link href="images/favicon.ico" rel="icon">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM106YDX6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QM106YDX6N');
+  </script>
+  <style>
+    :root {
+      --bg: #070b12;
+      --card: #0f1623;
+      --border: rgba(255,255,255,0.08);
+      --text: #e8eef8;
+      --muted: #8b9bb4;
+      --accent: #5eead4;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --radar: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(34,211,238,0.12), transparent 45%),
+        radial-gradient(ellipse at 80% 20%, rgba(94,234,212,0.08), transparent 40%),
+        radial-gradient(ellipse at 50% 100%, rgba(251,113,133,0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(94,234,212,0.1);
+      border: 1px solid rgba(94,234,212,0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 6vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--radar));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      max-width: 34ch;
+      margin: 0 auto;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Radar visual */
+    .radar-wrap {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 16px;
+    }
+    .radar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, rgba(34,211,238,0.15) 0%, transparent 55%),
+        repeating-radial-gradient(circle at center, transparent 0 18px, rgba(34,211,238,0.08) 18px 19px);
+      border: 2px solid rgba(34,211,238,0.35);
+      box-shadow: inset 0 0 40px rgba(34,211,238,0.12), 0 0 30px rgba(34,211,238,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .radar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(94,234,212,0.35) 40deg, transparent 70deg);
+      animation: sweep 2.4s linear infinite;
+      opacity: 0.35;
+    }
+    .radar.scanning::before { opacity: 0.85; animation-duration: 1.4s; }
+    .radar.alert {
+      border-color: rgba(251,113,133,0.7);
+      box-shadow: inset 0 0 40px rgba(251,113,133,0.2), 0 0 40px rgba(251,113,133,0.25);
+    }
+    .radar.alert::before {
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(251,113,133,0.5) 40deg, transparent 70deg);
+    }
+    @keyframes sweep {
+      to { transform: rotate(360deg); }
+    }
+    .radar-core {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 2.8rem;
+      z-index: 2;
+      pointer-events: none;
+      transition: transform 0.2s ease;
+    }
+    .radar.alert .radar-core { animation: pulse 0.6s ease-in-out infinite alternate; }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .status {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      min-height: 1.4em;
+      margin-bottom: 6px;
+    }
+    .status.idle { color: var(--muted); }
+    .status.scan { color: var(--accent); }
+    .status.found { color: var(--danger); text-shadow: 0 0 18px rgba(251,113,133,0.4); }
+    .detail {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 1.3em;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .detail strong { color: var(--warn); }
+
+    /* Spectrum bars */
+    .spectrum {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3px;
+      height: 56px;
+      margin-bottom: 14px;
+      padding: 8px 6px 0;
+      background: rgba(0,0,0,0.35);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .spectrum span {
+      flex: 1;
+      height: 4%;
+      min-height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, var(--accent), var(--radar));
+      transition: height 0.05s linear;
+      opacity: 0.85;
+    }
+    .spectrum span.hot {
+      background: linear-gradient(180deg, var(--danger), var(--warn));
+      opacity: 1;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .meter {
+      height: 12px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--radar), var(--accent), var(--warn));
+      transition: width 0.06s linear;
+    }
+    .meter-fill.hot {
+      background: linear-gradient(90deg, var(--warn), var(--danger));
+      box-shadow: 0 0 12px rgba(251,113,133,0.5);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px 16px;
+      border: 0;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active { transform: translateY(2px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--radar));
+      color: #041016;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.25), 0 8px 24px rgba(94,234,212,0.2);
+    }
+    .btn-primary.on {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.25), 0 8px 24px rgba(239,68,68,0.25);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .controls {
+      margin-top: 14px;
+      text-align: left;
+    }
+    .controls label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .controls label span { color: var(--accent); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 8px;
+    }
+
+    .info {
+      margin-top: 14px;
+      text-align: left;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(0,0,0,0.28);
+      border: 1px dashed rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 12px 14px;
+      line-height: 1.5;
+    }
+    .info strong { color: var(--warn); display: block; margin-bottom: 6px; font-size: 0.85rem; }
+    .info em { color: var(--accent); font-style: normal; font-weight: 700; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat .v {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .stat .l {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .error {
+      color: #fca5a5;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 10px;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 440px;
+      line-height: 1.45;
+    }
+    .footer-note a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="badge">Neroitech · Lab</div>
+    <h1>Mosquito <span>Detector</span></h1>
+    <p class="subtitle">Turns your phone mic into a wingbeat radar. Listens for mosquito-like frequencies nearby.</p>
+  </div>
+
+  <div class="card">
+    <div class="radar-wrap">
+      <div class="radar" id="radar">
+        <div class="radar-core" id="radarIcon">🦟</div>
+      </div>
+    </div>
+
+    <div class="status idle" id="status">Ready to scan</div>
+    <div class="detail" id="detail">Hold the phone still. Best in a quiet room.</div>
+
+    <div class="spectrum" id="spectrum" aria-hidden="true"></div>
+
+    <div class="meter-label">
+      <span>Signal in mosquito band</span>
+      <span id="freqLabel">— Hz</span>
+    </div>
+    <div class="meter"><div class="meter-fill" id="meter"></div></div>
+
+    <button type="button" class="btn-primary" id="btnStart">▶ Start detecting</button>
+    <button type="button" class="btn-ghost" id="btnBeep">🔔 Alert sound: ON</button>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="v" id="statPeak">—</div>
+        <div class="l">Peak Hz</div>
+      </div>
+      <div class="stat">
+        <div class="v" id="statHits">0</div>
+        <div class="l">Hits</div>
+      </div>
+      <div class="stat">
+        <div class="v" id="statLevel">0%</div>
+        <div class="l">Level</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label for="sensitivity">Sensitivity <span id="sensVal">55</span></label>
+      <input type="range" id="sensitivity" min="25" max="90" value="55">
+    </div>
+
+    <div class="info">
+      <strong>How it works</strong>
+      Female mosquitoes often beat their wings around <em>400–600 Hz</em>. This app analyses your mic in that band and flags sustained spikes. Phone mics vary — treat it as a helper, not lab gear. Quiet rooms work best.
+    </div>
+
+    <div class="error" id="error"></div>
+  </div>
+
+  <p class="footer-note">
+    Built by <a href="https://niti.com.ng" target="_blank" rel="noopener">Neroitech Inventions</a>
+    · Try <a href="https://niti.com.ng/tools/kids" target="_blank" rel="noopener">Neroitech Kids</a>
+  </p>
+
+  <script>
+    (function () {
+      const BAR_COUNT = 24;
+      // Typical mosquito wingbeat interest band (Hz)
+      const BAND_LOW = 350;
+      const BAND_HIGH = 750;
+      const SUSTAIN_MS = 280; // need signal held briefly to count as hit
+
+      const radar = document.getElementById("radar");
+      const radarIcon = document.getElementById("radarIcon");
+      const statusEl = document.getElementById("status");
+      const detailEl = document.getElementById("detail");
+      const spectrumEl = document.getElementById("spectrum");
+      const meterEl = document.getElementById("meter");
+      const freqLabel = document.getElementById("freqLabel");
+      const btnStart = document.getElementById("btnStart");
+      const btnBeep = document.getElementById("btnBeep");
+      const sensInput = document.getElementById("sensitivity");
+      const sensVal = document.getElementById("sensVal");
+      const errorEl = document.getElementById("error");
+      const statPeak = document.getElementById("statPeak");
+      const statHits = document.getElementById("statHits");
+      const statLevel = document.getElementById("statLevel");
+
+      // Build spectrum bars
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const s = document.createElement("span");
+        spectrumEl.appendChild(s);
+      }
+      const bars = spectrumEl.querySelectorAll("span");
+
+      let audioCtx = null;
+      let analyser = null;
+      let micStream = null;
+      let rafId = 0;
+      let isScanning = false;
+      let alertSoundOn = true;
+      let hitCount = 0;
+      let lastAlertAt = 0;
+      let sustainStart = 0;
+      let dataArray = null;
+
+      sensInput.addEventListener("input", () => {
+        sensVal.textContent = sensInput.value;
+      });
+
+      btnBeep.addEventListener("click", () => {
+        alertSoundOn = !alertSoundOn;
+        btnBeep.textContent = alertSoundOn ? "🔔 Alert sound: ON" : "🔕 Alert sound: OFF";
+      });
+
+      function setStatus(text, mode) {
+        statusEl.textContent = text;
+        statusEl.className = "status " + (mode || "idle");
+      }
+
+      function setDetail(html) {
+        detailEl.innerHTML = html;
+      }
+
+      function playAlertBeep() {
+        if (!alertSoundOn || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "square";
+        o.frequency.setValueAtTime(880, now);
+        o.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(now);
+        o.stop(now + 0.2);
+      }
+
+      function thresholdFromSensitivity() {
+        // Higher sensitivity = lower threshold (0–1 energy scale)
+        const s = Number(sensInput.value) / 100;
+        return 0.22 - s * 0.16; // ~0.18 at low sens, ~0.06 at high
+      }
+
+      async function startScan() {
+        errorEl.textContent = "";
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            },
+            video: false
+          });
+        } catch (e) {
+          errorEl.textContent = "Microphone blocked. Allow mic access and try again.";
+          return;
+        }
+
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(micStream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.7;
+        source.connect(analyser);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+        isScanning = true;
+        hitCount = 0;
+        sustainStart = 0;
+        statHits.textContent = "0";
+        btnStart.textContent = "■ Stop detecting";
+        btnStart.classList.add("on");
+        radar.classList.add("scanning");
+        radar.classList.remove("alert");
+        radarIcon.textContent = "📡";
+        setStatus("Scanning for wingbeats…", "scan");
+        setDetail("Listening in the <strong>350–750 Hz</strong> band");
+
+        loop();
+      }
+
+      function stopScan() {
+        isScanning = false;
+        cancelAnimationFrame(rafId);
+        if (micStream) {
+          micStream.getTracks().forEach(t => t.stop());
+          micStream = null;
+        }
+        if (audioCtx) {
+          try { audioCtx.close(); } catch (e) {}
+          audioCtx = null;
+        }
+        analyser = null;
+        btnStart.textContent = "▶ Start detecting";
+        btnStart.classList.remove("on");
+        radar.classList.remove("scanning", "alert");
+        radarIcon.textContent = "🦟";
+        meterEl.style.width = "0%";
+        meterEl.classList.remove("hot");
+        bars.forEach(b => { b.style.height = "4%"; b.classList.remove("hot"); });
+        freqLabel.textContent = "— Hz";
+        statPeak.textContent = "—";
+        statLevel.textContent = "0%";
+        setStatus("Ready to scan", "idle");
+        setDetail("Hold the phone still. Best in a quiet room.");
+      }
+
+      function loop() {
+        if (!isScanning || !analyser) return;
+        rafId = requestAnimationFrame(loop);
+
+        analyser.getByteFrequencyData(dataArray);
+        const sampleRate = audioCtx.sampleRate;
+        const binCount = analyser.frequencyBinCount;
+        const hzPerBin = sampleRate / 2 / binCount;
+
+        // Energy in mosquito band + peak frequency
+        let bandEnergy = 0;
+        let bandBins = 0;
+        let peakVal = 0;
+        let peakHz = 0;
+
+        const lowBin = Math.max(1, Math.floor(BAND_LOW / hzPerBin));
+        const highBin = Math.min(binCount - 1, Math.ceil(BAND_HIGH / hzPerBin));
+
+        for (let i = lowBin; i <= highBin; i++) {
+          const v = dataArray[i];
+          bandEnergy += v;
+          bandBins++;
+          if (v > peakVal) {
+            peakVal = v;
+            peakHz = Math.round(i * hzPerBin);
+          }
+        }
+
+        const avg = bandBins ? bandEnergy / bandBins / 255 : 0;
+        const peakNorm = peakVal / 255;
+        // Combine average band energy with peak so a clear tone stands out
+        const score = avg * 0.45 + peakNorm * 0.55;
+        const threshold = thresholdFromSensitivity();
+        const levelPct = Math.min(100, Math.round(score * 140));
+
+        meterEl.style.width = levelPct + "%";
+        statLevel.textContent = levelPct + "%";
+        if (peakHz > 0) {
+          freqLabel.textContent = peakHz + " Hz";
+          statPeak.textContent = peakHz;
+        }
+
+        // Spectrum visualization across a wider audible range for feedback
+        const visLow = Math.floor(100 / hzPerBin);
+        const visHigh = Math.ceil(2000 / hzPerBin);
+        const step = Math.max(1, Math.floor((visHigh - visLow) / BAR_COUNT));
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const bin = visLow + i * step;
+          const v = dataArray[Math.min(bin, binCount - 1)] / 255;
+          const h = Math.max(4, Math.round(v * 100));
+          bars[i].style.height = h + "%";
+          const binHz = bin * hzPerBin;
+          const inBand = binHz >= BAND_LOW && binHz <= BAND_HIGH;
+          bars[i].classList.toggle("hot", inBand && v > threshold * 1.2);
+        }
+
+        const now = performance.now();
+        const triggered = score >= threshold;
+
+        if (triggered) {
+          if (!sustainStart) sustainStart = now;
+          const held = now - sustainStart;
+          meterEl.classList.add("hot");
+          radar.classList.add("alert");
+          radarIcon.textContent = "🚨";
+          setStatus("Possible mosquito nearby!", "found");
+          setDetail("Strong signal near <strong>" + peakHz + " Hz</strong> · hold steady");
+
+          if (held >= SUSTAIN_MS && now - lastAlertAt > 1600) {
+            hitCount++;
+            statHits.textContent = String(hitCount);
+            lastAlertAt = now;
+            playAlertBeep();
+          }
+        } else {
+          sustainStart = 0;
+          meterEl.classList.remove("hot");
+          radar.classList.remove("alert");
+          if (isScanning) {
+            radarIcon.textContent = "📡";
+            setStatus("Scanning for wingbeats…", "scan");
+            setDetail("Listening in the <strong>350–750 Hz</strong> band");
+          }
+        }
+      }
+
+      btnStart.addEventListener("click", () => {
+        if (isScanning) stopScan();
+        else startScan();
+      });
+
+      // Stop mic if tab hidden
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && isScanning) stopScan();
+      });
+    })();
+  </script>
+</body>
+</html>
