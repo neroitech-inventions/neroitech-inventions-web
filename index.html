@@ -237,6 +237,15 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
+    .hero h1 .rotating-wrap {
+      display: inline;
+      vertical-align: bottom;
+      min-width: 22.5ch;
+      text-align: left;
+    }
+    .hero h1 .rotating-word {
+      display: inline;
+    }
     .hero p.lead { color: #ffffff; font-size: 1.1rem; max-width: 520px; margin-bottom: 28px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
     .btn {
@@ -1204,7 +1213,7 @@
     <div class="hero-inner">
       <div>
         <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> Since 2016</div>
-        <h1>Empowering growth through <span>digital innovation.</span></h1>
+        <h1>Empowering growth through <span class="rotating-wrap">digital <span class="rotating-word" id="rotatingWord">innovation.</span></span></h1>
         <p class="lead">From practical tools and digital innovations to research, content, and community initiatives, we create solutions that solve real problems and drive meaningful engagement.</p>
         <div class="hero-actions">
           <a href="#about" class="btn btn-primary">Get started <i class="fa-solid fa-arrow-right"></i></a>
@@ -1761,6 +1770,87 @@
         .then(() => { form.reset(); })
         .catch(() => Swal.fire({ title: 'Submitted!', text: 'Thanks for reaching out.', icon: 'success', confirmButtonColor: '#5eead4' }).then(() => form.reset()));
     }
+
+    // Hero scramble / decode text effect
+    (function () {
+      const el = document.getElementById('rotatingWord');
+      if (!el) return;
+
+      const phrases = ['innovation.', 'transformation.'];
+      const wrap = el.parentElement;
+      const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+
+      // Reserve width for the longest final phrase (prevents page jump)
+      if (wrap) {
+        const probe = document.createElement('span');
+        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none;';
+        probe.className = el.className;
+        wrap.appendChild(probe);
+        let maxW = 0;
+        phrases.forEach(p => {
+          probe.textContent = p;
+          maxW = Math.max(maxW, probe.offsetWidth);
+        });
+        probe.remove();
+        wrap.style.minWidth = maxW + 'px';
+      }
+
+      let index = 0;
+      let running = false;
+      const HOLD_MS = 3200;
+      const TICK_MS = 28;
+      const SCRAMBLE_FRAMES = 14;
+
+      function scrambleTo(from, next) {
+        if (running) return;
+        running = true;
+
+        // Random scramble never longer than the word we are leaving
+        const fromLen = from.length;
+        let frame = 0;
+        let locked = 0;
+
+        const id = setInterval(() => {
+          frame++;
+          let out = '';
+
+          if (frame <= SCRAMBLE_FRAMES) {
+            // Pure scramble phase — exact length of current word only
+            for (let i = 0; i < fromLen; i++) {
+              out += CHARS[(Math.random() * CHARS.length) | 0];
+            }
+          } else {
+            // Reveal phase — lock real letters from the target
+            locked += 1;
+            const len = Math.min(Math.max(fromLen, locked), next.length);
+            for (let i = 0; i < len; i++) {
+              if (i < locked) {
+                out += next[i] || '';
+              } else {
+                // remaining scramble only within fromLen
+                out += (i < fromLen) ? CHARS[(Math.random() * CHARS.length) | 0] : '';
+              }
+            }
+          }
+
+          el.textContent = out;
+
+          if (locked >= next.length) {
+            clearInterval(id);
+            el.textContent = next;
+            running = false;
+          }
+        }, TICK_MS);
+      }
+
+      function cycle() {
+        const from = phrases[index];
+        index = (index + 1) % phrases.length;
+        scrambleTo(from, phrases[index]);
+      }
+
+      setInterval(cycle, HOLD_MS + 1100);
+    })();
   
     // Tawk.to support
     var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
