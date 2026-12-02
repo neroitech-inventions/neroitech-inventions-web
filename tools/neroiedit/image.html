@@ -185,7 +185,7 @@
       object-fit: cover; pointer-events: none; display: none;
     }
     #userImage {
-      position: absolute; cursor: grab; max-width: none; user-select: none;
+      position: absolute; cursor: grab; max-width: none; user-select: none; touch-action: none;
       display: none; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,0.4); border-radius: 3px;
     }
     #userImage:active { cursor: grabbing; }
@@ -243,6 +243,7 @@
       max-width: 90%;
       word-break: break-word;
       user-select: none;
+      touch-action: none;
       cursor: grab;
       left: 50%;
       top: 50%;
@@ -962,9 +963,9 @@ input:focus,select:focus,textarea:focus {
         <div class="control-group">
           <label>Playback</label>
           <select id="motionMode">
-            <option value="enter">Enter only</option>
+            <option value="enter" selected>Enter only</option>
             <option value="exit">Exit only</option>
-            <option value="both" selected>Enter + Exit</option>
+            <option value="both">Enter + Exit</option>
             <option value="loop">Loop (enter + exit)</option>
           </select>
         </div>
@@ -1174,9 +1175,9 @@ input:focus,select:focus,textarea:focus {
           <label>Image playback</label>
           <select id="imgMotionMode">
             <option value="none">None</option>
-            <option value="enter">Enter only</option>
+            <option value="enter" selected>Enter only</option>
             <option value="exit">Exit only</option>
-            <option value="both" selected>Enter + Exit</option>
+            <option value="both">Enter + Exit</option>
             <option value="loop">Loop</option>
           </select>
         </div>
@@ -2771,35 +2772,54 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
     // ----- Text dragging -----
     wordArt.addEventListener('pointerdown', (e) => {
+      // First convert centered % position to absolute px BEFORE any style change,
+      // so getBoundingClientRect() still reflects the pre-change layout.
+      if (!textIsFree || !wordArt.style.left || wordArt.style.left === '50%') {
+        const rect = wordArt.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        // Commit free position using the actual rendered rect (layout is still valid here)
+        const freeLeft = rect.left - stageRect.left;
+        const freeTop  = rect.top  - stageRect.top;
+        setTextFree();
+        wordArt.style.left = freeLeft + 'px';
+        wordArt.style.top  = freeTop  + 'px';
+        // Offset = pointer relative to element top-left
+        dragOffsetX = e.clientX - rect.left;
+        dragOffsetY = e.clientY - rect.top;
+      } else {
+        // Already free – just measure offset from current position
+        const stageRect = stage.getBoundingClientRect();
+        const curLeft = parseFloat(wordArt.style.left) || 0;
+        const curTop  = parseFloat(wordArt.style.top)  || 0;
+        // pointer position in stage coords
+        const px = e.clientX - stageRect.left;
+        const py = e.clientY - stageRect.top;
+        dragOffsetX = px - curLeft;
+        dragOffsetY = py - curTop;
+      }
+
       draggingText = true;
       wordArt.classList.add('selected');
       userImage.classList.remove('selected');
-      setTextFree();
-
-      // convert centered position to free left/top if needed
-      if (!wordArt.style.left || wordArt.style.left === '50%') {
-        const rect = wordArt.getBoundingClientRect();
-        const stageRect = stage.getBoundingClientRect();
-        wordArt.style.left = (rect.left - stageRect.left) + 'px';
-        wordArt.style.top = (rect.top - stageRect.top) + 'px';
-      }
-
-      const rect = wordArt.getBoundingClientRect();
-      dragOffsetX = e.clientX - rect.left;
-      dragOffsetY = e.clientY - rect.top;
       wordArt.setPointerCapture(e.pointerId);
       e.preventDefault();
     });
 
     wordArt.addEventListener('pointermove', (e) => {
       if (!draggingText) return;
+      e.preventDefault();
       const stageRect = stage.getBoundingClientRect();
-      let x = e.clientX - stageRect.left - dragOffsetX;
-      let y = e.clientY - stageRect.top - dragOffsetY;
-      x = Math.max(-40, Math.min(stageRect.width - 20, x));
-      y = Math.max(-20, Math.min(stageRect.height - 20, y));
+      // Compute position in stage-local coordinates
+      const px = e.clientX - stageRect.left;
+      const py = e.clientY - stageRect.top;
+      let x = px - dragOffsetX;
+      let y = py - dragOffsetY;
+      const elW = wordArt.offsetWidth;
+      const elH = wordArt.offsetHeight;
+      x = Math.max(-elW * 0.5, Math.min(stageRect.width  - elW * 0.5, x));
+      y = Math.max(-elH * 0.5, Math.min(stageRect.height - elH * 0.5, y));
       wordArt.style.left = x + 'px';
-      wordArt.style.top = y + 'px';
+      wordArt.style.top  = y + 'px';
       const other = (userImage.style.display !== 'none') ? userImage : null;
       showGuidesFor(wordArt, other);
     });
@@ -2817,25 +2837,50 @@ If you want to offset all timestamps of a track such that the first one is zero,
     userImage.addEventListener('pointerdown', (e) => {
       selectSceneLayer('uploadedImage');
       if (!imgDataUrl) return;
+
+      // Convert % positions to px before first drag, then compute offset
+      const stageRect = stage.getBoundingClientRect();
+      const leftStyle = userImage.style.left || '0px';
+      const topStyle  = userImage.style.top  || '0px';
+      let curLeft, curTop;
+      if (leftStyle.includes('%')) {
+        // Convert % → px and lock in as px so subsequent moves are consistent
+        curLeft = (parseFloat(leftStyle) / 100) * stageRect.width;
+        curTop  = (parseFloat(topStyle)  / 100) * stageRect.height;
+        userImage.style.left = curLeft + 'px';
+        userImage.style.top  = curTop  + 'px';
+      } else {
+        curLeft = parseFloat(leftStyle) || 0;
+        curTop  = parseFloat(topStyle)  || 0;
+      }
+
+      // Offset = pointer in stage-local coords minus element's current top-left in stage coords
+      const px = e.clientX - stageRect.left;
+      const py = e.clientY - stageRect.top;
+      dragOffsetX = px - curLeft;
+      dragOffsetY = py - curTop;
+
       draggingImg = true;
       userImage.classList.add('selected');
       wordArt.classList.remove('selected');
-      const rect = userImage.getBoundingClientRect();
-      dragOffsetX = e.clientX - rect.left;
-      dragOffsetY = e.clientY - rect.top;
       userImage.setPointerCapture(e.pointerId);
       e.preventDefault();
     });
 
     userImage.addEventListener('pointermove', (e) => {
       if (!draggingImg) return;
+      e.preventDefault();
       const stageRect = stage.getBoundingClientRect();
-      let x = e.clientX - stageRect.left - dragOffsetX;
-      let y = e.clientY - stageRect.top - dragOffsetY;
-      x = Math.max(-60, Math.min(stageRect.width - 20, x));
-      y = Math.max(-60, Math.min(stageRect.height - 20, y));
+      const px = e.clientX - stageRect.left;
+      const py = e.clientY - stageRect.top;
+      let x = px - dragOffsetX;
+      let y = py - dragOffsetY;
+      const elW = userImage.offsetWidth;
+      const elH = userImage.offsetHeight;
+      x = Math.max(-elW * 0.5, Math.min(stageRect.width  - elW * 0.5, x));
+      y = Math.max(-elH * 0.5, Math.min(stageRect.height - elH * 0.5, y));
       userImage.style.left = x + 'px';
-      userImage.style.top = y + 'px';
+      userImage.style.top  = y + 'px';
       showGuidesFor(userImage, wordArt);
     });
 
@@ -4247,7 +4292,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
       imgOpacity.value = 100;
       if (imgAnim) imgAnim.value = 'none';
       if (imgEffect) imgEffect.value = 'none';
+      if (imgMotionMode) imgMotionMode.value = 'enter';
       [...IMG_ANIM_CLASSES, ...IMG_EFFECT_CLASSES].forEach(c => userImage.classList.remove(c));
+      motionMode.value = 'enter';
       vidDur.value = 5; vidFps.value = '30'; vidQuality.value = 'high'; vidSnap.checked = true;
       textColorMode.value = 'style';
       textColor.value = '#a78bfa'; textColorHex.value = '#a78bfa';
