@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM106YDX6N">window.addEventListener('resize',()=>requestAnimationFrame(updatePositionMarker));
+</script>
+  
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QM106YDX6N');
+  </script>
+<title>NeroiEdit - 3D Text & Image</title>
+<link href="images/favicon.ico" rel="icon">  
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;--muted:#9aa8c2;--text:#f4f7ff;--accent:#8b7cff;--accent2:#39c6c2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:20px;overflow:auto;max-height:100vh}.brand{display:flex;align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:20px}.brand-head{display:flex;align-items:center;gap:11px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8878ff,#36c9c1);display:grid;place-items:center;font-weight:900;color:#fff;font-size:17px}.brand h1{font-size:16px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.section{border-top:1px solid var(--line);padding:16px 0}.section:first-of-type{border-top:0}.section h2{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:#aab7d1;margin:0 0 12px}.field{margin:10px 0}.field label{display:flex;justify-content:space-between;gap:8px;color:#c9d3e6;font-size:12px;margin-bottom:6px}.field output{color:#9eabff;font-variant-numeric:tabular-nums}input,select,textarea{width:100%;background:#0d1527;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 10px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}input[type=range]{padding:0;accent-color:var(--accent);border:0;background:transparent}input[type=color]{height:38px;padding:4px;cursor:pointer}input[type=file]{font-size:12px;padding:8px}textarea{resize:vertical;min-height:64px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 12px;border-radius:10px;font-weight:650;cursor:pointer;transition:.15s}.btn:hover{border-color:#7770d8;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#786cf4,#5c56c8);border:0}.btn.export{background:linear-gradient(135deg,#1d9e9a,#167b85);border:0}.btn:disabled{opacity:.5;cursor:wait}.hint{font-size:11px;color:var(--muted);margin:7px 0 0}.stage{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{min-height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:12px;flex-wrap:wrap}.topbar strong{font-size:13px}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.studio-switch{display:inline-flex;align-items:center;gap:4px;padding:4px;border:1px solid rgba(167,139,250,.32);border-radius:999px;background:rgba(16,17,28,.88);box-shadow:0 8px 26px rgba(0,0,0,.2)}.studio-switch a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:999px;color:#b9bbca;text-decoration:none;font:700 12px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;transition:all .2s}.studio-switch a:hover{color:#fff;background:rgba(255,255,255,.08)}.studio-switch a.active{color:#fff;background:linear-gradient(120deg,#7767f6,#bd69e8)}.studio-switch .dot{width:7px;height:7px;border-radius:50%;background:currentColor}    .powered {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .powered a {
+      color: #c4b5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .powered a:hover { text-decoration: underline; color: #e9d5ff; }.viewport{position:relative;flex:1;min-height:420px;background:radial-gradient(ellipse at 50% 45%,#202c48 0,#111a2d 45%,#0b1020 100%);overflow:hidden}#scene{width:100%;height:100%;display:block}.overlay{position:absolute;left:16px;top:14px;color:#aab8d1;font-size:11px;background:#0a1020b8;padding:7px 10px;border:1px solid #293650;border-radius:8px;pointer-events:none}.bottom{border-top:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:11px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 9px}.axis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.axis .field{margin:4px 0}.axis label{font-size:11px}.hide{display:none!important}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{max-height:none;border-right:0;border-bottom:1px solid var(--line)}.stage{min-height:65vh}.viewport{min-height:55vh}.topbar{height:auto;min-height:58px;flex-wrap:wrap;padding:10px 14px}.bottom{flex-wrap:wrap}.sidebar{padding:16px}}
+
+/* Modern, accessible in-app dialog system */
+.dialog-backdrop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(3,7,18,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.dialog-backdrop.open{opacity:1;visibility:visible}
+.dialog-card{width:min(100%,440px);padding:26px;border:1px solid rgba(148,163,184,.2);border-radius:22px;background:linear-gradient(160deg,#18233a 0%,#101827 100%);box-shadow:0 28px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);transform:translateY(12px) scale(.98);transition:transform .22s cubic-bezier(.2,.8,.2,1);color:var(--text)}
+.dialog-backdrop.open .dialog-card{transform:translateY(0) scale(1)}
+.dialog-icon{width:46px;height:46px;display:grid;place-items:center;margin-bottom:17px;border-radius:15px;background:rgba(139,124,255,.15);border:1px solid rgba(139,124,255,.25);color:#b6adff;font-size:21px}
+.dialog-card[data-kind="danger"] .dialog-icon{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.25);color:#fca5a5}
+.dialog-card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.025em}
+.dialog-card p{margin:0;color:#aab8d1;font-size:13px;line-height:1.65;white-space:pre-line}
+.dialog-input{display:none;width:100%;margin-top:18px;padding:12px 13px;border:1px solid #35445f;border-radius:12px;background:#0b1425;color:#f4f7ff;font:inherit;outline:none}
+.dialog-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,124,255,.16)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px}
+.dialog-actions button{min-width:94px;padding:10px 15px;border-radius:11px;font:650 13px inherit;cursor:pointer;transition:transform .15s,filter .15s}
+.dialog-actions button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.dialog-cancel{border:1px solid #35445f;background:#1a2740;color:#dbe5f8}
+.dialog-primary{border:0;background:linear-gradient(135deg,#8274ff,#6257d2);color:white;box-shadow:0 6px 18px rgba(104,91,220,.25)}
+.dialog-card[data-kind="danger"] .dialog-primary{background:linear-gradient(135deg,#ef7777,#c74758);box-shadow:0 6px 18px rgba(199,71,88,.2)}
+@media(max-width:520px){.dialog-backdrop{padding:14px;align-items:end}.dialog-card{padding:22px;border-radius:20px}.dialog-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.dialog-backdrop,.dialog-card{transition:none}}
+
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><nav class="studio-switch" aria-label="Switch studio"><a href="image.html"><span class="dot"></span>Word Art</a><a class="active" href="3d.html" aria-current="page"><span class="dot"></span>3D Studio</a></nav></div>
+ <div class="section"><h2>Add to your scene</h2><div class="btnrow"><button class="btn primary" id="addText">＋ Add 3D text</button><button class="btn" id="addImage">＋ Upload img</button></div><input id="imageFile" class="hide" type="file" accept="image/*"><p class="hint">Add multiple text and image objects to one composition.</p></div>
+ <div class="section"><h2>Selected object</h2><div class="field"><label for="objectSelect">Scene object</label><select id="objectSelect"><option value="">No objects yet</option></select></div><div class="btnrow"><button class="btn" id="duplicate">Duplicate</button><button class="btn" id="delete">Delete</button></div></div>
+ <div class="section" id="textSection"><h2>Text settings</h2><div class="field"><label for="textValue">Your text</label><textarea id="textValue">YOUR TEXT</textarea></div><div class="grid2"><div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="number" min="0.2" max="10" step="0.1" value="1.5"></div><div class="field"><label for="depth">Extrusion depth</label><input id="depth" type="number" min="0.02" max="3" step="0.02" value="0.25"></div></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#8d82ff"></div><div class="field"><label for="bevel">Bevel amount <output id="bevelOut">0.04</output></label><input id="bevel" type="range" min="0" max="0.15" step="0.005" value="0.04"></div><p class="hint">Text uses an extruded 3D font. Choose an object above to edit it.</p></div>
+ <div class="section"><h2>3D transform</h2><div class="field"><label>Rotation (degrees)</label><div class="axis"><div class="field"><label for="rotX">X <output id="rotXOut">0°</output></label><input id="rotX" type="range" min="-180" max="180" value="0"></div><div class="field"><label for="rotY">Y <output id="rotYOut">0°</output></label><input id="rotY" type="range" min="-180" max="180" value="0"></div><div class="field"><label for="rotZ">Z <output id="rotZOut">0°</output></label><input id="rotZ" type="range" min="-180" max="180" value="0"></div></div></div><div class="field"><label>Position</label><div class="axis"><div class="field"><label for="posX">X</label><input id="posX" type="number" step="0.1" value="0"></div><div class="field"><label for="posY">Y</label><input id="posY" type="number" step="0.1" value="0"></div><div class="field"><label for="posZ">Z</label><input id="posZ" type="number" step="0.1" value="0"></div></div></div><div class="field"><label for="scale">Overall scale <output id="scaleOut">1.00×</output></label><input id="scale" type="range" min="0.1" max="3" step="0.05" value="1"></div></div>
+ <div class="section"><h2>Scene appearance</h2><div class="grid2"><div class="field"><label for="background">Background</label><input id="background" type="color" value="#111a2d"></div><div class="field"><label for="light">Light intensity</label><input id="light" type="range" min="0.2" max="3" step="0.1" value="1.5"></div></div><div class="field"><label for="imageFit">Uploaded image fit</label><select id="imageFit"><option value="contain">Contain</option><option value="cover">Cover</option></select></div><p class="hint">Drag to orbit • Scroll to zoom • Right-drag to pan</p></div>
+ <div class="section"><h2>Project file</h2><div class="btnrow"><button class="btn" id="exportJson">↓ Export JSON</button><button class="btn" id="importJsonBtn">↑ Import JSON</button></div><input id="importJsonFile" class="hide" type="file" accept=".json,application/json"><p class="hint">Your work auto-saves in this browser. JSON export/import is available for backups and moving projects.</p></div>
+ <div class="section"><h2>Export image</h2><div class="field"><label for="resolution">Image resolution</label><select id="resolution"><option value="1">Standard (current size)</option><option value="2" selected>High (2×)</option><option value="3">Ultra (3×)</option></select></div><div class="field"><label for="exportBg">Export background</label><select id="exportBg"><option value="scene">Use scene background</option><option value="transparent">Transparent PNG</option></select></div><button class="btn export" id="download" style="width:100%">Download PNG</button><p class="hint">Exports the 3D viewport as a PNG image.</p></div>
+</aside>
+<main class="stage"><header class="topbar"><strong>Live 3D workspace</strong><div class="top-actions"><button class="btn" id="resetView">Reset view</button><button class="btn" id="clearScene">Clear scene</button><button class="btn" id="resetEverything" title="Reset the whole studio and delete its saved browser project">↺ Reset everything</button></div></header><div class="viewport" id="viewport"><canvas id="scene"></canvas><div class="overlay">3D PREVIEW · DRAG TO ROTATE VIEW</div></div><footer class="bottom"><span>Tip: rotate the object with the X / Y / Z sliders, or orbit the camera to inspect it.</span><span class="pill" id="status">Ready · Add text or upload an image</span><span class="powered">Powered by <a href="https://niti.com.ng/" target="_blank" rel="noopener noreferrer">Neroitech Inventions</a></span></footer></main>
+</div>
+
+<div class="dialog-backdrop" id="appDialog" aria-hidden="true">
+  <section class="dialog-card" id="appDialogCard" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogMessage" data-kind="info">
+    <div class="dialog-icon" id="appDialogIcon" aria-hidden="true">✦</div>
+    <h3 id="appDialogTitle">Confirm action</h3>
+    <p id="appDialogMessage"></p>
+    <input class="dialog-input" id="appDialogInput" type="text" autocomplete="off">
+    <div class="dialog-actions">
+      <button class="dialog-cancel" id="appDialogCancel" type="button">Cancel</button>
+      <button class="dialog-primary" id="appDialogOk" type="button">Continue</button>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+const $=id=>document.getElementById(id), canvas=$('scene'), viewport=$('viewport');
+
+// Reusable modern dialog helpers: await showAlert(...), showConfirm(...), or showPrompt(...).
+const dialogRoot=$('appDialog'),dialogCard=$('appDialogCard'),dialogTitle=$('appDialogTitle'),
+  dialogMessage=$('appDialogMessage'),dialogInput=$('appDialogInput'),
+  dialogCancel=$('appDialogCancel'),dialogOk=$('appDialogOk'),dialogIcon=$('appDialogIcon');
+let dialogResolver=null,dialogPreviousFocus=null;
+function openAppDialog({title='Notice',message='',kind='info',icon='✦',confirmText='OK',cancelText='Cancel',showCancel=false,input=false,defaultValue=''}={}){
+  if(dialogResolver)dialogResolver(null);
+  dialogPreviousFocus=document.activeElement;
+  dialogCard.dataset.kind=kind;dialogIcon.textContent=icon;dialogTitle.textContent=title;
+  dialogMessage.textContent=message;dialogOk.textContent=confirmText;dialogCancel.textContent=cancelText;
+  dialogCancel.style.display=showCancel?'':'none';
+  dialogInput.style.display=input?'block':'none';dialogInput.value=defaultValue;
+  dialogRoot.classList.add('open');dialogRoot.setAttribute('aria-hidden','false');
+  requestAnimationFrame(()=>input?dialogInput.focus():dialogOk.focus());
+  return new Promise(resolve=>{dialogResolver=resolve});
+}
+function closeAppDialog(value){
+  if(!dialogResolver)return;
+  const resolve=dialogResolver;dialogResolver=null;
+  dialogRoot.classList.remove('open');dialogRoot.setAttribute('aria-hidden','true');
+  resolve(value);if(dialogPreviousFocus?.focus)dialogPreviousFocus.focus();
+}
+function showAlert(message,title='Notice'){
+  return openAppDialog({title,message,kind:'info',icon:'✓',confirmText:'Got it'});
+}
+function showConfirm(message,title='Are you sure?',kind='danger'){
+  return openAppDialog({title,message,kind,icon:kind==='danger'?'!':'?',confirmText:'Confirm',showCancel:true});
+}
+function showPrompt(message,title='Enter a value',defaultValue=''){
+  return openAppDialog({title,message,kind:'info',icon:'✎',confirmText:'Save',showCancel:true,input:true,defaultValue});
+}
+dialogOk.addEventListener('click',()=>closeAppDialog(dialogInput.style.display==='block'?dialogInput.value:true));
+dialogCancel.addEventListener('click',()=>closeAppDialog(null));
+dialogRoot.addEventListener('click',event=>{if(event.target===dialogRoot)closeAppDialog(null)});
+dialogInput.addEventListener('keydown',event=>{if(event.key==='Enter')closeAppDialog(dialogInput.value)});
+document.addEventListener('keydown',event=>{
+  if(!dialogRoot.classList.contains('open'))return;
+  if(event.key==='Escape'){event.preventDefault();closeAppDialog(null)}
+});
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color($('background').value);
+const camera=new THREE.PerspectiveCamera(42,1,.1,1000);camera.position.set(0,2.4,8);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x59627e,1.3));const key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(4,6,7);scene.add(key);const fill=new THREE.DirectionalLight(0x9a8cff,.7);fill.position.set(-5,2,-4);scene.add(fill);
+const objects=[];let selected=null,font=null,nextId=1;
+const LOCAL_PROJECT_KEY='neroitech-3d-studio-autosave-v1';let autosaveTimer=null,autosaveRevision=0,restoringLocalProject=false;
+const materialFor=color=>new THREE.MeshStandardMaterial({color,metalness:.18,roughness:.32});
+const loader=new FontLoader();loader.load('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json',f=>{font=f;status('3D font ready');restoreLocalProject();},undefined,()=>status('Font could not load - check your internet connection'));
+function status(s){$('status').textContent=s}
+function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(viewport);resize();
+function addEntry(obj,type,name){obj.userData.kind=type;obj.userData.name=name;obj.userData.id=nextId++;scene.add(obj);objects.push(obj);selectObject(obj);refreshList();scheduleAutosave()}
+function refreshList(){$('objectSelect').innerHTML='';if(!objects.length){$('objectSelect').add(new Option('No objects yet',''));return}objects.forEach((o,i)=>$('objectSelect').add(new Option(`${o.userData.kind==='text'?'Text':'Image'} ${i+1}: ${o.userData.name}`,String(o.userData.id))));if(selected)$('objectSelect').value=String(selected.userData.id)}
+function selectObject(o){selected=o;$('textSection').classList.toggle('hide',!o||o.userData.kind!=='text');if(!o){refreshList();return}const r=o.rotation;$('rotX').value=Math.round(THREE.MathUtils.radToDeg(r.x));$('rotY').value=Math.round(THREE.MathUtils.radToDeg(r.y));$('rotZ').value=Math.round(THREE.MathUtils.radToDeg(r.z));$('posX').value=o.position.x.toFixed(2);$('posY').value=o.position.y.toFixed(2);$('posZ').value=o.position.z.toFixed(2);$('scale').value=o.scale.x;$('scaleOut').textContent=o.scale.x.toFixed(2)+'×';if(o.userData.kind==='text'){$('textValue').value=o.userData.text;$('fontSize').value=o.userData.size;$('depth').value=o.userData.depth;$('textColor').value=o.userData.color;$('bevel').value=o.userData.bevel||0;$('bevelOut').textContent=Number($('bevel').value).toFixed(3)}refreshList()}
+function makeText(){if(!font){status('3D font is loading - try again in a moment');return}const value=$('textValue').value.trim()||'YOUR TEXT',size=Math.max(.2,Number($('fontSize').value)||1.5),depth=Math.max(.02,Number($('depth').value)||.25),bevel=Number($('bevel').value);const geo=new TextGeometry(value,{font,size,depth,curveSegments:10,bevelEnabled:bevel>0,bevelThickness:bevel,bevelSize:bevel*.6,bevelSegments:3});geo.computeBoundingBox();geo.center();const color=$('textColor').value;const mesh=new THREE.Mesh(geo,materialFor(color));mesh.userData={...mesh.userData,kind:'text',name:value.slice(0,24),text:value,size,depth,color,bevel};return mesh}
+$('addText').onclick=()=>{const m=makeText();if(m){addEntry(m,'text',m.userData.name);status('3D text added')}};
+$('addImage').onclick=()=>$('imageFile').click();$('imageFile').onchange=e=>{const file=e.target.files?.[0];if(!file)return;const url=URL.createObjectURL(file);new THREE.TextureLoader().load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;const img=tex.image;const aspect=img.width/img.height;const geo=new THREE.PlaneGeometry(aspect>=1?3:3*aspect,aspect>=1?3/aspect:3);const mat=new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:.65,metalness:0,transparent:true});const mesh=new THREE.Mesh(geo,mat);mesh.userData.kind='image';mesh.userData.name=file.name;mesh.userData.fileUrl=url;addEntry(mesh,'image',file.name);status('Image uploaded - rotate it in 3D space')},undefined,()=>status('Could not load this image'))};
+$('objectSelect').onchange=()=>{const id=Number($('objectSelect').value);selectObject(objects.find(o=>o.userData.id===id)||null)};
+$('duplicate').onclick=()=>{if(!selected)return;const c=selected.clone();c.position.x+=.35;c.position.y+=.25;c.userData={...selected.userData,id:undefined,name:selected.userData.name+' copy'};if(selected.userData.kind==='text')c.geometry=selected.geometry.clone();addEntry(c,selected.userData.kind,c.userData.name);status('Object duplicated')};
+$('delete').onclick=()=>{if(!selected)return;scene.remove(selected);selected.geometry?.dispose();if(selected.material){if(Array.isArray(selected.material))selected.material.forEach(m=>m.dispose());else selected.material.dispose()}objects.splice(objects.indexOf(selected),1);selected=null;selectObject(objects.at(-1)||null);status('Object deleted');scheduleAutosave()};
+$('clearScene').onclick=()=>{objects.slice().forEach(o=>{scene.remove(o);o.geometry?.dispose()});objects.length=0;selected=null;refreshList();$('textSection').classList.add('hide');status('Scene cleared');scheduleAutosave()};
+$('resetEverything').onclick=async()=>{
+  if(!(await showConfirm('This will remove every object, restore the default settings, and permanently delete this studio’s saved browser project. This cannot be undone.','Reset the entire studio?')))return;
+  clearTimeout(autosaveTimer);autosaveRevision++;restoringLocalProject=true;
+  objects.slice().forEach(o=>{scene.remove(o);o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});
+  objects.length=0;selected=null;nextId=1;
+  try{localStorage.removeItem(LOCAL_PROJECT_KEY)}catch(err){status('Could not clear browser storage: '+err.message);restoringLocalProject=false;return}
+  $('textValue').value='YOUR TEXT';$('fontSize').value='1.5';$('depth').value='0.25';$('textColor').value='#8d82ff';$('bevel').value='0.04';$('bevelOut').textContent='0.040';
+  ['rotX','rotY','rotZ'].forEach(id=>{$(id).value='0';$(id+'Out').textContent='0°'});
+  ['posX','posY','posZ'].forEach(id=>$(id).value='0');$('scale').value='1';$('scaleOut').textContent='1.00×';
+  $('background').value='#111a2d';scene.background=new THREE.Color('#111a2d');$('light').value='1.5';key.intensity=1.5;$('imageFit').value='contain';$('resolution').value='2';$('exportBg').value='scene';$('imageFile').value='';$('importJsonFile').value='';
+  $('textSection').classList.add('hide');refreshList();selectObject(null);
+  camera.position.set(0,2.4,8);controls.target.set(0,0,0);controls.update();
+  restoringLocalProject=false;status('Studio fully reset · saved browser project deleted');
+};
+function rebuildText(){if(!selected||selected.userData.kind!=='text')return;const old=selected,idx=objects.indexOf(old),pos=old.position.clone(),rot=old.rotation.clone(),scale=old.scale.clone();const m=makeText();if(!m)return;m.position.copy(pos);m.rotation.copy(rot);m.scale.copy(scale);m.userData.id=old.userData.id;scene.remove(old);objects[idx]=m;scene.add(m);selected=m;refreshList();scheduleAutosave()}
+$('textValue').oninput=rebuildText;$('fontSize').onchange=rebuildText;$('depth').onchange=rebuildText;$('textColor').oninput=rebuildText;$('bevel').oninput=()=>{$('bevelOut').textContent=Number($('bevel').value).toFixed(3);rebuildText()};
+['rotX','rotY','rotZ'].forEach((id,i)=>$(id).oninput=()=>{if(!selected)return;const v=Number($(id).value);selected.rotation[['x','y','z'][i]]=THREE.MathUtils.degToRad(v);$(id+'Out').textContent=v+'°';scheduleAutosave()});
+['posX','posY','posZ'].forEach((id,i)=>$(id).onchange=()=>{if(selected){selected.position[['x','y','z'][i]]=Number($(id).value)||0;scheduleAutosave()}});$('scale').oninput=()=>{if(!selected)return;const v=Number($('scale').value);selected.scale.setScalar(v);$('scaleOut').textContent=v.toFixed(2)+'×';scheduleAutosave()};
+$('background').oninput=()=>{scene.background=new THREE.Color($('background').value);scheduleAutosave()};$('light').oninput=()=>{key.intensity=Number($('light').value);scheduleAutosave()};
+$('resetView').onclick=()=>{camera.position.set(0,2.4,8);controls.target.set(0,0,0);controls.update()};
+$('download').onclick=()=>{if(!objects.length){status('Add an object before exporting');return}const btn=$('download');btn.disabled=true;const oldSize=new THREE.Vector2();renderer.getSize(oldSize);const oldRatio=renderer.getPixelRatio();const mult=Number($('resolution').value);const transparent=$('exportBg').value==='transparent';const oldBg=scene.background;try{renderer.setPixelRatio(1);renderer.setSize(Math.round(oldSize.x*mult),Math.round(oldSize.y*mult),false);scene.background=transparent?null:new THREE.Color($('background').value);renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(blob){const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='3d-studio-design.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status('PNG exported successfully')}else status('Export failed - try a smaller resolution');scene.background=oldBg;renderer.setPixelRatio(oldRatio);renderer.setSize(oldSize.x,oldSize.y,false);btn.disabled=false},'image/png');}catch(err){scene.background=oldBg;renderer.setPixelRatio(oldRatio);renderer.setSize(oldSize.x,oldSize.y,false);btn.disabled=false;status('Export error: '+err.message)}};
+// Project JSON: stores editable text settings, transforms, scene settings and embedded uploaded images.
+async function imageAsDataURL(obj){
+  const tex=obj.material?.map;if(!tex?.image)return null;
+  const img=tex.image;const c=document.createElement('canvas');c.width=img.naturalWidth||img.videoWidth||img.width;c.height=img.naturalHeight||img.videoHeight||img.height;
+  const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/png');
+}
+async function buildProjectData(){
+  const saved=[];
+  for(const o of objects){
+    const item={kind:o.userData.kind,name:o.userData.name,position:o.position.toArray(),rotation:[o.rotation.x,o.rotation.y,o.rotation.z],scale:o.scale.toArray()};
+    if(o.userData.kind==='text')Object.assign(item,{text:o.userData.text,size:o.userData.size,depth:o.userData.depth,color:o.userData.color,bevel:o.userData.bevel||0});
+    else item.image=await imageAsDataURL(o);
+    saved.push(item);
+  }
+  return {format:'neroitech-3d-studio',version:1,background:$('background').value,light:Number($('light').value),objects:saved};
+}
+function scheduleAutosave(){
+  if(restoringLocalProject)return;
+  clearTimeout(autosaveTimer);const revision=++autosaveRevision;
+  autosaveTimer=setTimeout(async()=>{
+    try{
+      const project=await buildProjectData();
+      if(revision!==autosaveRevision)return;
+      localStorage.setItem(LOCAL_PROJECT_KEY,JSON.stringify(project));
+      status('Auto-saved in this browser');
+    }catch(err){status('Auto-save unavailable: '+err.message+' · Export JSON for backup')}
+  },650);
+}
+async function restoreLocalProject(){
+  let raw;try{raw=localStorage.getItem(LOCAL_PROJECT_KEY)}catch(err){status('Browser storage is unavailable');return}
+  if(!raw)return;
+  try{
+    const project=JSON.parse(raw);if(project.format!=='neroitech-3d-studio'||!Array.isArray(project.objects))throw new Error('Saved project format is invalid');
+    const built=[];
+    for(const item of project.objects){
+      let obj;
+      if(item.kind==='text'){
+        const value=String(item.text??'TEXT'),size=Math.max(.2,Number(item.size)||1.5),depth=Math.max(.02,Number(item.depth)||.25),bevel=Math.max(0,Number(item.bevel)||0),color=/^#[0-9a-f]{6}$/i.test(item.color)?item.color:'#8d82ff';
+        const geo=new TextGeometry(value,{font,size,depth,curveSegments:10,bevelEnabled:bevel>0,bevelThickness:bevel,bevelSize:bevel*.6,bevelSegments:3});geo.computeBoundingBox();geo.center();obj=new THREE.Mesh(geo,materialFor(color));obj.userData={kind:'text',name:String(item.name||value.slice(0,24)),text:value,size,depth,color,bevel};
+      }else if(item.kind==='image'&&typeof item.image==='string'&&item.image.startsWith('data:image/')){
+        const tex=await new Promise((resolve,reject)=>new THREE.TextureLoader().load(item.image,t=>resolve(t),undefined,()=>reject(new Error('A saved image could not be loaded'))));tex.colorSpace=THREE.SRGBColorSpace;
+        const img=tex.image,aspect=img.width/img.height,geo=new THREE.PlaneGeometry(aspect>=1?3:3*aspect,aspect>=1?3/aspect:3);obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:.65,metalness:0,transparent:true}));obj.userData={kind:'image',name:String(item.name||'Saved image')};
+      }else throw new Error('A saved object is missing valid data');
+      if(Array.isArray(item.position)&&item.position.length===3)obj.position.fromArray(item.position.map(Number));
+      if(Array.isArray(item.rotation)&&item.rotation.length===3)obj.rotation.set(...item.rotation.map(Number));
+      if(Array.isArray(item.scale)&&item.scale.length===3)obj.scale.fromArray(item.scale.map(Number));
+      built.push(obj);
+    }
+    restoringLocalProject=true;
+    objects.slice().forEach(o=>{scene.remove(o);o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});objects.length=0;selected=null;
+    built.forEach(o=>{o.userData.id=nextId++;scene.add(o);objects.push(o)});
+    const bg=/^#[0-9a-f]{6}$/i.test(project.background)?project.background:'#111a2d';$('background').value=bg;scene.background=new THREE.Color(bg);
+    if(Number.isFinite(Number(project.light))){$('light').value=THREE.MathUtils.clamp(Number(project.light),.2,3);key.intensity=Number($('light').value)}
+    selectObject(objects.at(-1)||null);if(!objects.length)$('textSection').classList.add('hide');restoringLocalProject=false;
+    status(objects.length?`Restored last session · ${objects.length} object(s)`:'Last session restored');
+  }catch(err){restoringLocalProject=false;status('Could not restore saved session: '+err.message+' · Try importing your JSON backup')}
+}
+$('exportJson').onclick=async()=>{
+  try{
+    const project=await buildProjectData();
+    const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='neroitech-3d-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status('Project JSON exported');
+  }catch(err){status('Could not export project: '+err.message)}
+};
+$('importJsonBtn').onclick=()=>$('importJsonFile').click();
+$('importJsonFile').onchange=async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+    const project=JSON.parse(await file.text());if(project.format!=='neroitech-3d-studio'||!Array.isArray(project.objects))throw new Error('This is not a supported Neroitech 3D project');
+    // Build imported scene off to the side first; only replace current work after validation.
+    const built=[];
+    for(const item of project.objects){
+      let obj;
+      if(item.kind==='text'){
+        if(!font)throw new Error('3D font is still loading. Please try importing again shortly.');
+        const value=String(item.text??'TEXT'),size=Math.max(.2,Number(item.size)||1.5),depth=Math.max(.02,Number(item.depth)||.25),bevel=Math.max(0,Number(item.bevel)||0),color=/^#[0-9a-f]{6}$/i.test(item.color)?item.color:'#8d82ff';
+        const geo=new TextGeometry(value,{font,size,depth,curveSegments:10,bevelEnabled:bevel>0,bevelThickness:bevel,bevelSize:bevel*.6,bevelSegments:3});geo.computeBoundingBox();geo.center();obj=new THREE.Mesh(geo,materialFor(color));obj.userData={kind:'text',name:String(item.name||value.slice(0,24)),text:value,size,depth,color,bevel};
+      }else if(item.kind==='image'&&typeof item.image==='string'&&item.image.startsWith('data:image/')){
+        const tex=await new Promise((resolve,reject)=>new THREE.TextureLoader().load(item.image,t=>resolve(t),undefined,()=>reject(new Error('An embedded image could not be loaded'))));tex.colorSpace=THREE.SRGBColorSpace;
+        const img=tex.image,aspect=img.width/img.height,geo=new THREE.PlaneGeometry(aspect>=1?3:3*aspect,aspect>=1?3/aspect:3);obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:.65,metalness:0,transparent:true}));obj.userData={kind:'image',name:String(item.name||'Imported image')};
+      }else throw new Error('A project object is missing valid text or image data');
+      if(Array.isArray(item.position)&&item.position.length===3)obj.position.fromArray(item.position.map(Number));
+      if(Array.isArray(item.rotation)&&item.rotation.length===3)obj.rotation.set(...item.rotation.map(Number));
+      if(Array.isArray(item.scale)&&item.scale.length===3)obj.scale.fromArray(item.scale.map(Number));
+      built.push(obj);
+    }
+    objects.slice().forEach(o=>{scene.remove(o);o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});objects.length=0;selected=null;
+    built.forEach(o=>{o.userData.id=nextId++;scene.add(o);objects.push(o)});
+    const bg=/^#[0-9a-f]{6}$/i.test(project.background)?project.background:'#111a2d';$('background').value=bg;scene.background=new THREE.Color(bg);if(Number.isFinite(Number(project.light))){$('light').value=THREE.MathUtils.clamp(Number(project.light),.2,3);key.intensity=Number($('light').value)}
+    selectObject(objects.at(-1)||null);if(!objects.length)$('textSection').classList.add('hide');status(`Project imported · ${objects.length} object(s)`);scheduleAutosave();
+  }catch(err){status('Import failed: '+err.message)}finally{e.target.value=''}
+};
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script>
+</body></html>
