@@ -360,6 +360,41 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
   .brand h1{font-size:17px}
   .preview-actions .btn{flex:1}
 }
+
+/* Motion Path Studio promotion card */
+.motion-path-promo{
+  display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:10px 12px;
+  border:1px solid rgba(139,124,255,.30);border-radius:14px;
+  background:linear-gradient(112deg,rgba(139,124,255,.17),rgba(192,132,252,.09) 58%,rgba(56,189,248,.08));
+  color:#f4f1ff;text-decoration:none;position:relative;overflow:hidden;
+  transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.motion-path-promo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.06) 50%,transparent 85%);
+  transform:translateX(-110%);transition:transform .45s ease;
+}
+.motion-path-promo:hover{
+  border-color:rgba(167,139,250,.68);transform:translateY(-1px);
+  box-shadow:0 8px 22px rgba(89,70,180,.18);
+  background:linear-gradient(112deg,rgba(139,124,255,.24),rgba(192,132,252,.13) 58%,rgba(56,189,248,.11));
+}
+.motion-path-promo:hover::after{transform:translateX(110%)}
+.motion-path-promo-icon{
+  flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;
+  background:linear-gradient(135deg,#8274ff,#c084fc);color:#fff;font-size:19px;
+  box-shadow:0 4px 12px rgba(130,116,255,.25)
+}
+.motion-path-promo-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.motion-path-promo-copy strong{font:700 .82rem/1.25 'Space Grotesk',Inter,sans-serif;color:#f5f2ff}
+.motion-path-promo-copy small{font:500 .68rem/1.4 Inter,system-ui,sans-serif;color:#aaa9bd}
+.motion-path-promo-arrow{font-size:19px;color:#c7baff;padding:0 2px;transition:transform .18s ease}
+.motion-path-promo:hover .motion-path-promo-arrow{transform:translate(2px,-2px)}
+@media(max-width:560px){
+  .motion-path-promo{padding:10px 11px;gap:10px}
+  .motion-path-promo-copy small{font-size:.64rem}
+}
+
 </style>
 </head>
 <body>
@@ -394,6 +429,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
   <div class="pbar-sep"></div>
   <span class="autosave-dot" id="autosaveDot">Auto-saved</span>
 </div>
+
 
 <!-- ── SNAPSHOTS MODAL ── -->
 <div class="modal-backdrop hidden" id="snapModal" role="dialog" aria-modal="true" aria-labelledby="snapModalTitle">
@@ -487,6 +523,15 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
       01 · Character Builder
       <span id="characterCount" class="badge">1 character</span>
     </div>
+
+    <a class="motion-path-promo" href="motion-path.html" aria-label="Open Motion Path Studio to draw and animate custom motion paths">
+      <span class="motion-path-promo-icon" aria-hidden="true">〰</span>
+      <span class="motion-path-promo-copy">
+        <strong>Open Motion Path Studio</strong>
+        <small>Draw custom paths and animate text, images and objects</small>
+      </span>
+      <span class="motion-path-promo-arrow" aria-hidden="true">↗</span>
+    </a>
 
     <div class="grid2">
       <div class="field">

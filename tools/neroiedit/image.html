@@ -7693,7 +7693,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
     async function resetWork() {
       if (!(await showAppConfirm('Start a new work? This will clear the current design and saved data.', {title:'Start a new project?', confirmLabel:'Start new work', danger:true}))) return;
 
+      // Start a genuinely fresh workspace: clear both the editor snapshot and
+      // the separately persisted multi-scene/filmstrip workspace.
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(PAGES_STORAGE_KEY);
 
       textInput.value = 'NEON DREAMS';
       showTextToggle.checked = true;
@@ -7756,6 +7759,21 @@ If you want to offset all timestamps of a track such that the first one is zero,
       updateText();
       renderDesignItems();
       updateStage();
+
+      // Discard every previous scene and create one clean starter scene.
+      // This prevents the old filmstrip pages from reappearing after reload.
+      pages = [{
+        id: genPageId(),
+        name: 'Scene 1',
+        state: collectState(),
+        transition: 'none',
+        duration: 3
+      }];
+      currentPageIdx = 0;
+      pagesReady = true;
+      savePagesStorage();
+      renderFilmstrip();
+
       resetEditorHistory();
       if (typeof syncFormatButtons === 'function') syncFormatButtons();
       const hint = document.getElementById('saveHint');
