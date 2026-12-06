@@ -821,6 +821,286 @@ input:focus,select:focus,textarea:focus {
   *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   FILMSTRIP — modern, airy, Canva-quality
+   ═══════════════════════════════════════════════════════════════════ */
+.preview-area { flex-direction: column; }
+
+#filmstrip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #0b0c11;
+  border-top: 1px solid rgba(255,255,255,.055);
+  height: 136px;
+  min-height: 136px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Left fade gradient */
+#filmstrip::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 32px;
+  background: linear-gradient(to right, #0b0c11, transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+#filmstripScroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  flex: 1;
+  height: 100%;
+  padding: 0 24px;
+  scrollbar-width: none; /* hide scrollbar — scroll with mouse wheel or touch */
+}
+#filmstripScroll::-webkit-scrollbar { display: none; }
+
+/* ── Individual thumbnail ── */
+.fs-thumb {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  position: relative;
+  padding: 10px 0 8px;
+  border-radius: 0;
+  transition: transform .18s cubic-bezier(.2,.8,.2,1);
+}
+.fs-thumb:hover { transform: translateY(-3px); }
+.fs-thumb.is-active { transform: translateY(-3px); }
+
+/* Canvas thumbnail */
+.fs-thumb canvas {
+  display: block;
+  width: 128px;
+  height: 72px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,.07);
+  background: #161720;
+  transition: border-color .18s, box-shadow .2s;
+  image-rendering: auto;
+}
+.fs-thumb:hover canvas {
+  border-color: rgba(139,124,255,.5);
+  box-shadow: 0 8px 28px rgba(0,0,0,.55);
+}
+.fs-thumb.is-active canvas {
+  border-color: #8b7cff;
+  box-shadow: 0 0 0 1px rgba(139,124,255,.4), 0 10px 36px rgba(139,124,255,.28);
+}
+
+/* Active indicator bar */
+.fs-thumb.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 32px; height: 2.5px;
+  border-radius: 99px;
+  background: #8b7cff;
+  box-shadow: 0 0 10px rgba(139,124,255,.7);
+}
+
+/* Scene number badge — floats top-left of canvas */
+.fs-thumb-badge {
+  position: absolute;
+  top: 14px; left: 4px;
+  background: rgba(10,10,18,.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.1);
+  color: #9297a5;
+  font: 700 .58rem/1 Inter, system-ui, sans-serif;
+  padding: 2px 5px;
+  border-radius: 5px;
+  pointer-events: none;
+  transition: color .15s;
+  letter-spacing: .03em;
+}
+.fs-thumb.is-active .fs-thumb-badge { color: #c4b5fd; border-color: rgba(139,124,255,.35); }
+
+/* Hover action row — appears on hover */
+.fs-thumb-actions {
+  position: absolute;
+  top: 14px; right: 4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s;
+}
+.fs-thumb:hover .fs-thumb-actions,
+.fs-thumb.is-active .fs-thumb-actions { opacity: 1; pointer-events: auto; }
+.fs-action-btn {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(10,10,18,.85);
+  backdrop-filter: blur(8px);
+  color: #c0c4d0;
+  font-size: .7rem; line-height: 1;
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: background .14s, color .14s, border-color .14s;
+}
+.fs-action-btn:hover { background: rgba(139,124,255,.22); color: #fff; border-color: rgba(139,124,255,.5); }
+.fs-action-btn.danger:hover { background: rgba(239,68,68,.22); color: #fca5a5; border-color: rgba(239,68,68,.45); }
+
+/* Scene name label */
+.fs-thumb-label {
+  font: 500 .67rem/1 Inter, system-ui, sans-serif;
+  color: #565b6e;
+  max-width: 128px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color .15s;
+  letter-spacing: .01em;
+  padding: 0 4px;
+}
+.fs-thumb.is-active .fs-thumb-label { color: #9d94e8; }
+.fs-thumb:hover .fs-thumb-label { color: #9297a5; }
+
+
+/* Scene duration lives in a focused timing popover, not under each thumbnail. */
+#filmstripActions{position:relative}
+.fs-timing-trigger{border-color:rgba(139,124,255,.25);color:#c4b5fd;background:rgba(139,124,255,.08)}
+.fs-timing-trigger span{padding:2px 6px;border-radius:6px;background:rgba(139,124,255,.18);color:#e2dcff;font-size:.64rem}
+.scene-timing-popover{
+  position:absolute;right:0;top:calc(100% + 10px);transform:none;
+  z-index:60;width:238px;padding:15px;border-radius:15px;
+  border:1px solid rgba(167,139,250,.28);
+  background:linear-gradient(145deg,#272536,#191b26);
+  box-shadow:0 18px 55px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.035) inset;
+  backdrop-filter:blur(18px);color:#f4f2ff;
+}
+.scene-timing-popover[hidden]{display:none}
+#stage.scene-playback-paused *,#stage.scene-playback-paused{animation-play-state:paused!important}
+.stp-heading{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.stp-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(139,124,255,.28),rgba(244,114,182,.18));color:#dcd5ff;font-size:20px}
+.stp-heading strong{display:block;font-size:.8rem;letter-spacing:-.02em}
+.stp-heading small{display:block;margin-top:2px;color:#9da1b3;font-size:.66rem}
+.scene-timing-popover label{display:block;margin-bottom:7px;color:#aeb3c5;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase}
+.stp-input-wrap{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(167,139,250,.28);border-radius:10px;background:rgba(8,9,16,.55)}
+.stp-input-wrap input{width:100%;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#fff!important;font-size:1.15rem!important;font-weight:750;text-align:center;padding:3px!important;min-height:34px!important}
+.stp-input-wrap span{color:#a7a5b8;font-size:.72rem;white-space:nowrap}
+.stp-foot{margin-top:10px;color:#858b9e;font-size:.61rem;line-height:1.45}
+.fs-thumb-play{font-size:.68rem}
+.fs-thumb.is-playing canvas{border-color:#34d399;box-shadow:0 0 0 1px rgba(52,211,153,.35),0 0 18px rgba(52,211,153,.18)}
+.fs-thumb-rename {
+  background: rgba(139,124,255,.12);
+  border: 1px solid rgba(139,124,255,.5);
+  border-radius: 5px;
+  color: #fff;
+  font: 500 .67rem/1 Inter, system-ui, sans-serif;
+  outline: none;
+  padding: 3px 6px;
+  width: 110px;
+  text-align: center;
+}
+
+/* ── Add scene tile ── */
+.fs-add-ghost {
+  flex: 0 0 auto;
+  width: 128px;
+  height: 72px;
+  border-radius: 8px;
+  border: 1.5px dashed rgba(139,124,255,.22);
+  background: rgba(139,124,255,.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: rgba(139,124,255,.5);
+  cursor: pointer;
+  transition: all .2s cubic-bezier(.2,.8,.2,1);
+  margin-top: 10px; /* align with canvas top */
+}
+.fs-add-ghost:hover {
+  background: rgba(139,124,255,.09);
+  border-color: rgba(139,124,255,.55);
+  color: #a78bfa;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(139,124,255,.12);
+}
+.fs-add-ghost svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.fs-add-ghost span { font: 600 .62rem Inter, system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+
+/* ── Right-side toolbar (Add + scroll arrows) ── */
+#filmstripActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px 0 6px;
+  flex: 0 0 auto;
+  height: 100%;
+  border-left: 1px solid rgba(255,255,255,.045);
+}
+.fs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px 12px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.04);
+  color: #9297a5;
+  font: 600 .7rem Inter, system-ui, sans-serif;
+  cursor: pointer; white-space: nowrap;
+  transition: all .16s;
+  letter-spacing: .01em;
+  min-width: 100px;
+}
+.fs-btn:hover { background: rgba(139,124,255,.12); border-color: rgba(139,124,255,.35); color: #c4b5fd; }
+.fs-btn-primary {
+  background: linear-gradient(135deg, rgba(130,116,255,.18), rgba(161,139,255,.14));
+  border-color: rgba(139,124,255,.3); color: #c4b5fd;
+}
+.fs-btn-primary:hover { background: linear-gradient(135deg, rgba(130,116,255,.28), rgba(161,139,255,.22)); border-color: rgba(139,124,255,.55); color: #fff; }
+.fs-btn-danger { color: #f87171; border-color: rgba(239,68,68,.2); }
+.fs-btn-danger:hover { background: rgba(239,68,68,.1); border-color: rgba(239,68,68,.4); }
+
+/* Keep stage-wrap filling remaining space */
+.stage-wrap { flex: 1; min-height: 0; }
+
+/* ── Pages sidebar strip (legacy — hidden now) ─────────────────── */
+.page-strip-item {
+  display:flex; align-items:center; gap:8px;
+  padding:7px 10px; border-radius:9px; cursor:pointer;
+  border:1px solid #2e3140; background:#1c1e28;
+  color:#c5c9d6; font:600 .74rem Inter,system-ui,sans-serif;
+  transition:background .14s,border-color .14s;
+  user-select:none; position:relative;
+}
+.page-strip-item:hover { background:#252835; border-color:#424760; }
+.page-strip-item.is-active {
+  border-color:#8b7cff; background:rgba(139,124,255,.18); color:#fff;
+  box-shadow:0 0 0 1px rgba(139,124,255,.22);
+}
+.page-strip-num {
+  flex:0 0 auto; width:22px; height:22px; border-radius:6px;
+  background:rgba(139,124,255,.18); color:#c4b5fd;
+  font-size:.7rem; font-weight:800; display:grid; place-items:center;
+}
+.page-strip-item.is-active .page-strip-num { background:rgba(139,124,255,.32); color:#fff; }
+.page-strip-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.page-strip-dur { color:#6b7280; font-size:.64rem; flex:0 0 auto; }
+.page-strip-item.is-active .page-strip-dur { color:#a78bfa; }
+.page-rename-input {
+  flex:1; background:transparent; border:none; border-bottom:1px solid #8b7cff;
+  color:#fff; font:600 .74rem Inter,system-ui,sans-serif; outline:none; padding:1px 2px;
+  min-width:0;
+}
+
 
 /* Modern app-wide dialogs */
 .app-dialog-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,6,12,.68);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
@@ -939,6 +1219,9 @@ input:focus,select:focus,textarea:focus {
       width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;
       color:#e7e9f1;text-align:left;font:500 .78rem Inter,system-ui,sans-serif;cursor:pointer}
     .toolbar-menu-item:hover:not(:disabled){background:#2b3040}
+    .toolbar-menu-item.theme-toggle{justify-content:flex-start;gap:10px;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#e7e9f1;font:500 .78rem Inter,system-ui,sans-serif;box-shadow:none}
+    .toolbar-menu-item.theme-toggle .theme-toggle-icon{width:16px;text-align:center;font-size:.95rem}
+    .toolbar-menu-item.theme-toggle .theme-toggle-label{color:inherit;font-size:inherit}
     .toolbar-menu-item:disabled{opacity:.38;cursor:not-allowed}
     .toolbar-menu-item span{color:#858da0;font-size:.68rem}
     .preview-size-control{display:flex;align-items:center;gap:7px;margin:0;color:#9da4b4;
@@ -1072,6 +1355,493 @@ input:focus,select:focus,textarea:focus {
       .create-3d-card{padding:10px 11px}
       .create-3d-copy small{font-size:.64rem}
     }
+
+
+/* ── Filmstrip layout refinement ───────────────────────────────────
+   Keep thumbnails in a true horizontal scroller and place all scene
+   controls on one aligned toolbar row contained inside the strip.
+*/
+#filmstrip {
+  height: 158px;
+  min-height: 158px;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0 12px 8px;
+  gap: 2px;
+  background: #101116;
+}
+
+#filmstrip::before { display: none; }
+
+#filmstripScroll {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 8px 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #55506f #20222b;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+}
+
+#filmstripScroll::-webkit-scrollbar {
+  display: block;
+  height: 7px;
+}
+#filmstripScroll::-webkit-scrollbar-track {
+  background: #20222b;
+  border-radius: 999px;
+}
+#filmstripScroll::-webkit-scrollbar-thumb {
+  background: #55506f;
+  border-radius: 999px;
+}
+#filmstripScroll::-webkit-scrollbar-thumb:hover {
+  background: #8274ff;
+}
+
+.fs-thumb { padding: 5px 0 3px; }
+.fs-thumb.is-active,
+.fs-thumb:hover { transform: none; }
+.fs-thumb canvas { width: 128px; height: 72px; }
+.fs-thumb-badge { top: 9px; left: 4px; }
+.fs-thumb-actions { top: 9px; right: 4px; }
+
+.fs-add-ghost {
+  margin-top: 0;
+  flex: 0 0 128px;
+}
+
+#filmstripActions {
+  flex: 0 0 38px;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 5px 8px 0;
+  border-left: 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+#filmstripActions::-webkit-scrollbar { display: none; }
+
+.fs-btn {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 28px;
+  height: 28px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  #filmstrip {
+    height: 158px;
+    min-height: 158px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  #filmstripScroll { gap: 11px; padding-left: 5px; padding-right: 5px; }
+  #filmstripActions { justify-content: flex-start; }
+}
+
+@media (max-width: 540px) {
+  #filmstrip {
+    height: 164px;
+    min-height: 164px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  #filmstripScroll { gap: 9px; }
+  #filmstripActions {
+    gap: 6px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .fs-btn { font-size: .66rem; padding: 5px 9px; }
+}
+
+
+/* Light / dark appearance switch */
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex:0 0 auto;padding:8px 10px;border-radius:9px;
+  border:1px solid #3b3f4b;background:#20232b;color:#e8eaf1;
+  font:650 .7rem Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;
+}
+.theme-toggle:hover{border-color:#8b7cff;background:#292d37}
+.theme-toggle-icon{font-size:1rem;line-height:1}\nbody[data-theme="light"]{
+  --bg:#f4f5f9;--panel:#ffffff;--border:rgba(30,35,50,.14);
+  --text:#202431;--muted:#697184;--surface:#eef0f5;--surface-hover:#e4e7ef;
+  background:#f4f5f9;color:#202431;
+}
+body[data-theme="light"] .sidebar{background:#fff;border-color:#dfe2ea;color:#202431}
+body[data-theme="light"] .preview-area,
+body[data-theme="light"] .stage-wrap{background-color:#eef0f5}
+body[data-theme="light"] .preview-toolbar{background:#fff;border-color:#e1e4eb}
+body[data-theme="light"] .preview-toolbar h2{color:#697184}
+body[data-theme="light"] input[type="text"],
+body[data-theme="light"] input[type="number"],
+body[data-theme="light"] select,
+body[data-theme="light"] textarea{
+  background:#fff;border-color:#d6dae4;color:#202431;
+}
+body[data-theme="light"] .btn-ghost{background:#f1f2f6;color:#41485a;border-color:#d8dce6}
+body[data-theme="light"] .btn-ghost:hover{background:#e7eaf1;color:#202431}
+body[data-theme="light"] .upload-zone{background:#f7f8fb;border-color:#cbd1de;color:#697184}
+body[data-theme="light"] .section-title{color:#596174;border-color:#e1e4eb}
+body[data-theme="light"] label{color:#626b7e}
+body[data-theme="light"] .tool-jump-trigger,
+body[data-theme="light"] .tool-jump-nav,
+body[data-theme="light"] .scene-layers-toggle{background:#f4f5f9;color:#343b4b;border-color:#d8dce6}
+body[data-theme="light"] .scene-layer-row{background:#f1f3f7;color:#343b4b;border-color:#d8dce6}
+body[data-theme="light"] .scene-layer-row:hover{background:#e8ebf2}
+body[data-theme="light"] .scene-layer-eye{background:#f1f3f7;color:#343b4b;border-color:#d8dce6}
+body[data-theme="light"] #filmstrip{background:#e8eaf0;border-color:#d9dce5}
+body[data-theme="light"] #filmstrip::before{background:linear-gradient(to right,#e8eaf0,transparent)}
+body[data-theme="light"] .fs-thumb canvas{background:#fff;border-color:#d2d7e2}
+body[data-theme="light"] .powered{border-color:#e1e4eb;color:#697184}
+body[data-theme="light"] .theme-toggle{background:#fff;color:#343b4b;border-color:#d6dae4}
+body[data-theme="light"] .mobile-close-btn{background:#fff;color:#202431;border-color:#d6dae4}
+body[data-theme="light"] .tool-jump-grid a{color:#4b5365}
+body[data-theme="light"] .tool-jump-grid a:hover{background:#e9ebf2;color:#202431}
+body[data-theme="light"] .hint{color:#737c8f}
+
+/* Native dropdown menus must follow the active appearance (including OS popup menus). */
+:root { color-scheme: dark; }
+body[data-theme="dark"] { color-scheme: dark; }
+body[data-theme="dark"] select,
+body[data-theme="dark"] select option,
+body[data-theme="dark"] select optgroup {
+  color:#f4f5f8; background-color:#20232b;
+}
+body[data-theme="light"] { color-scheme: light; }
+body[data-theme="light"] select,
+body[data-theme="light"] select option,
+body[data-theme="light"] select optgroup {
+  color:#202431 !important; background-color:#fff !important;
+}
+body[data-theme="light"] select:focus { border-color:#8b7cff; }
+
+
+
+/* Scene ordering, transitions and playback controls */
+.fs-thumb[draggable="true"]{cursor:grab}
+.fs-thumb.is-dragging{opacity:.35;cursor:grabbing}
+.fs-thumb.drop-before::before,.fs-thumb.drop-after::after{content:"";position:absolute;top:7px;bottom:7px;width:3px;border-radius:4px;background:#a78bfa;box-shadow:0 0 12px #8b7cff;z-index:8}
+.fs-thumb.drop-before::before{left:-7px}.fs-thumb.drop-after::after{right:-7px}
+#filmstripActions .fs-transition-select{width:100%;min-width:100px;max-width:128px;padding:6px 7px;border-radius:8px;background:#20232b;color:#e5e7ef;border:1px solid #343844;font:600 .66rem Inter,system-ui,sans-serif}
+#filmstripActions .fs-play-btn{border-color:rgba(34,197,94,.28);color:#86efac}\n#filmstripActions .fs-apply-transition-btn:hover{background:rgba(139,124,255,.14);color:#fff}
+#filmstripActions .fs-play-btn.is-playing{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+#stage.scene-transition-fade{animation:sceneFade .48s ease both}
+#stage.scene-transition-slide{animation:sceneSlide .48s cubic-bezier(.2,.8,.2,1) both}
+#stage.scene-transition-zoom{animation:sceneZoom .48s ease both}
+#stage.scene-transition-wipe{animation:sceneWipe .55s ease both}
+@keyframes sceneFade{from{opacity:.12}to{opacity:1}}
+@keyframes sceneSlide{from{opacity:.2;transform:translateX(42px)}to{opacity:1;transform:translateX(0)}}
+@keyframes sceneZoom{from{opacity:.2;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes sceneWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+#stage.scene-transition-blur{animation:sceneBlur .62s cubic-bezier(.2,.8,.2,1) both}
+#stage.scene-transition-flip{animation:sceneFlip .68s cubic-bezier(.2,.8,.2,1) both;transform-style:preserve-3d}
+#stage.scene-transition-cube{animation:sceneCube .68s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+#stage.scene-transition-spin{animation:sceneSpin .62s cubic-bezier(.2,.8,.2,1) both}
+#stage.scene-transition-glitch{animation:sceneGlitch .58s steps(2,end) both}
+#stage.scene-transition-circle{animation:sceneCircle .7s cubic-bezier(.2,.8,.2,1) both}
+#stage.scene-transition-rise{animation:sceneRise .58s cubic-bezier(.2,.8,.2,1) both}
+#stage.scene-transition-pixel{animation:scenePixel .62s ease both}
+@keyframes sceneBlur{from{opacity:.15;filter:blur(18px);transform:scale(1.035)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+@keyframes sceneFlip{from{opacity:0;transform:perspective(900px) rotateY(-72deg) scale(.9)}to{opacity:1;transform:perspective(900px) rotateY(0) scale(1)}}
+@keyframes sceneCube{from{opacity:0;transform:perspective(1000px) rotateX(18deg) rotateY(-55deg) scale(.82)}to{opacity:1;transform:perspective(1000px) rotateX(0) rotateY(0) scale(1)}}
+@keyframes sceneSpin{from{opacity:0;transform:rotate(-9deg) scale(.72)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes sceneGlitch{0%{opacity:0;filter:hue-rotate(90deg) contrast(2);transform:translateX(-12px)}35%{opacity:.8;filter:hue-rotate(-70deg);transform:translateX(8px)}70%{opacity:.9;filter:contrast(1.5);transform:translateX(-3px)}100%{opacity:1;filter:none;transform:none}}
+@keyframes sceneCircle{from{opacity:0;clip-path:circle(0 at 50% 50%)}to{opacity:1;clip-path:circle(75% at 50% 50%)}}
+@keyframes sceneRise{from{opacity:0;transform:translateY(54px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes scenePixel{0%{opacity:0;filter:blur(12px) saturate(1.8);transform:scale(1.04)}55%{opacity:.8;filter:blur(3px) saturate(1.3)}100%{opacity:1;filter:none;transform:scale(1)}}
+
+@media(max-width:700px){#filmstripActions{padding:0 7px;gap:4px}#filmstripActions .fs-btn{min-width:84px;padding:6px 7px;font-size:.64rem}}
+
+/* Additional typography animation presets (shared by main text and text layers). */
+#wordArt.anim-flicker .wordart-glyphs,
+.design-item.anim-flicker.text-layer .layer-text-glyphs { animation: neroFlicker 2.8s infinite; }
+#wordArt.anim-rainbow .wordart-glyphs,
+.design-item.anim-rainbow.text-layer .layer-text-glyphs {
+  background:linear-gradient(90deg,#f472b6,#fbbf24,#4ade80,#38bdf8,#a78bfa,#f472b6);
+  background-size:300% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;
+  animation:neroRainbow 4s linear infinite;
+}
+#wordArt.anim-neon-pulse .wordart-glyphs,
+.design-item.anim-neon-pulse.text-layer .layer-text-glyphs { animation:neroNeon 1.8s ease-in-out infinite; }
+#wordArt.anim-wave-soft .wordart-glyphs,
+.design-item.anim-wave-soft.text-layer .layer-text-glyphs { animation:neroWaveSoft 2.4s ease-in-out infinite; }
+#wordArt.anim-3d .wordart-glyphs,
+.design-item.anim-3d.text-layer .layer-text-glyphs { display:inline-block;animation:neroTilt 3.2s ease-in-out infinite;transform-origin:center; }
+#wordArt.anim-focus .wordart-glyphs,
+.design-item.anim-focus.text-layer .layer-text-glyphs { animation:neroFocus 2.6s ease-in-out infinite; }
+#wordArt.anim-tracking .wordart-glyphs,
+.design-item.anim-tracking.text-layer .layer-text-glyphs { animation:neroTracking 2.8s ease-in-out infinite; }
+#wordArt.anim-spark .wordart-glyphs,
+.design-item.anim-spark.text-layer .layer-text-glyphs { animation:neroSpark 2s ease-in-out infinite; }
+#wordArt.anim-type .wordart-glyphs,
+.design-item.anim-type.text-layer .layer-text-glyphs { display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;animation:neroType 3.2s steps(24,end) infinite; }
+@keyframes neroFlicker {0%,18%,22%,25%,53%,57%,100%{opacity:1;text-shadow:0 0 8px currentColor}20%,24%,55%{opacity:.42;text-shadow:none}}
+@keyframes neroRainbow {to{background-position:300% 50%}}
+@keyframes neroNeon {0%,100%{filter:brightness(1);text-shadow:0 0 5px currentColor,0 0 14px currentColor}50%{filter:brightness(1.6);text-shadow:0 0 10px currentColor,0 0 28px currentColor,0 0 42px #a78bfa}}
+@keyframes neroWaveSoft {0%,100%{filter:drop-shadow(0 0 0 transparent);transform:translateY(0)}50%{filter:drop-shadow(0 5px 9px rgba(167,139,250,.55));transform:translateY(-5px)}}
+@keyframes neroTilt {0%,100%{transform:perspective(500px) rotateY(-9deg) rotateX(3deg)}50%{transform:perspective(500px) rotateY(9deg) rotateX(-3deg)}}
+@keyframes neroFocus {0%,100%{filter:blur(0);opacity:1}50%{filter:blur(2px);opacity:.72}}
+@keyframes neroTracking {0%,100%{letter-spacing:0}50%{letter-spacing:.16em}}
+@keyframes neroSpark {0%,100%{filter:brightness(1) drop-shadow(0 0 0 transparent)}35%{filter:brightness(1.35) drop-shadow(0 0 9px #fef08a)}65%{filter:brightness(1.1) drop-shadow(0 0 5px #f0abfc)}}
+@keyframes neroType {0%{max-width:0}55%,100%{max-width:100%}}
+#wordArt.anim-rotating-word .wordart-glyphs,
+.design-item.anim-rotating-word.text-layer .layer-text-glyphs {
+  display:inline-block;
+  transform-style:preserve-3d;
+  backface-visibility:visible;
+  animation:neroRotatingWord 3.6s cubic-bezier(.65,0,.35,1) infinite;
+}
+@keyframes neroRotatingWord {
+  0%,12% { transform:perspective(700px) rotateY(0deg) scale(1); }
+  42% { transform:perspective(700px) rotateY(180deg) scale(.92); }
+  50% { transform:perspective(700px) rotateY(180deg) scale(.92); }
+  88%,100% { transform:perspective(700px) rotateY(360deg) scale(1); }
+}
+@media(prefers-reduced-motion:reduce){#wordArt[class*="anim-"] .wordart-glyphs,.design-item.text-layer[class*="anim-"] .layer-text-glyphs{animation:none!important}}
+
+/* Numeric field usability: keep number inputs easy to focus, select, and replace. */
+input[type="number"] {
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+  user-select: text;
+  touch-action: manipulation;
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+input[type="number"]:focus {
+  outline: 2px solid rgba(139,124,255,.32);
+  outline-offset: 1px;
+  border-color: #8b7cff;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { opacity: 1; }
+#layerFontSize { width:100%; min-width:0; }
+
+/* Light appearance: strengthen contrast for secondary text, controls and disabled states. */
+body[data-theme="light"] .btn,
+body[data-theme="light"] button { text-shadow:none; }
+body[data-theme="light"] .btn-ghost,
+body[data-theme="light"] .toolbar-menu-item,
+body[data-theme="light"] .theme-toggle,
+body[data-theme="light"] .fs-btn,
+body[data-theme="light"] #filmstripActions button {
+  color:#30384a;
+}
+body[data-theme="light"] button:disabled,
+body[data-theme="light"] .btn:disabled,
+body[data-theme="light"] .scene-layers-pager .btn:disabled,
+body[data-theme="light"] #sendLayerBackwardBtn:disabled,
+body[data-theme="light"] #bringLayerForwardBtn:disabled,
+body[data-theme="light"] #sendLayerToBackBtn:disabled,
+body[data-theme="light"] #bringLayerToFrontBtn:disabled {
+  opacity:.68;
+  color:#626b7d;
+  background:#e9ecf3;
+  border-color:#cbd1de;
+}
+body[data-theme="light"] .hint,
+body[data-theme="light"] .powered,
+body[data-theme="light"] .slp-info,
+body[data-theme="light"] .scene-layers-toggle .slt-meta,
+body[data-theme="light"] .preview-toolbar h2,
+body[data-theme="light"] .logo span {
+  color:#596477;
+}
+body[data-theme="light"] .scene-layer-row .sl-meta { color:#596477; }
+body[data-theme="light"] .scene-layer-row.is-selected .sl-meta { color:#5144a8; }
+body[data-theme="light"] .fs-thumb canvas { border-color:#c4cad7; }
+body[data-theme="light"] .fs-thumb .fs-label,
+body[data-theme="light"] .fs-thumb .fs-name { color:#343b4b; }
+body[data-theme="light"] .toolbar-menu-panel {
+  background:#fff;color:#202431;border-color:#d6dae4;
+  box-shadow:0 16px 42px rgba(25,32,48,.18);
+}
+body[data-theme="light"] .toolbar-menu-label { color:#626b7e; }
+body[data-theme="light"] .toolbar-menu-item:hover { background:#eef0f6;color:#202431; }
+body[data-theme="light"] .fs-transition-select {
+  background:#fff!important;color:#202431!important;border-color:#cbd1de!important;
+}
+
+
+/* Day mode: intentional, premium surfaces for the three key editor panels. */
+body[data-theme="light"] .tool-jump-disclosure{filter:drop-shadow(0 8px 18px rgba(49,58,95,.09))}
+body[data-theme="light"] .tool-jump-trigger{
+  min-height:52px;padding:12px 15px;border:1px solid #d8d9ff;border-radius:15px;
+  color:#29264d;background:linear-gradient(115deg,#f0edff 0%,#e8f4ff 52%,#fff0f7 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 5px 16px rgba(85,79,160,.08);
+  font-size:.8rem;letter-spacing:.01em
+}
+body[data-theme="light"] .tool-jump-trigger:hover,
+body[data-theme="light"] .tool-jump-disclosure[open] .tool-jump-trigger{
+  border-color:#aaa2ff;background:linear-gradient(115deg,#e9e4ff,#e2f2ff 55%,#ffe8f3);
+}
+body[data-theme="light"] .tool-jump-trigger-meta{color:#626887;font-weight:650}
+body[data-theme="light"] .tool-jump-chevron{color:#6657d9}
+body[data-theme="light"] .tool-jump-disclosure .tool-jump-nav{
+  padding:13px;border:1px solid #d9dcf1;border-top:0;border-radius:0 0 15px 15px;
+  background:linear-gradient(145deg,#fbfaff,#f4f8ff);box-shadow:0 12px 22px rgba(49,58,95,.08)
+}
+body[data-theme="light"] .tool-jump-grid a{
+  min-height:39px;padding:8px 10px;border:1px solid #e0e3f0;border-radius:10px;
+  background:linear-gradient(145deg,#fff,#f7f8ff);color:#454b67;font-size:.68rem;
+  box-shadow:0 2px 5px rgba(49,58,95,.035);transition:transform .18s,box-shadow .18s,border-color .18s
+}
+body[data-theme="light"] .tool-jump-grid a:hover,
+body[data-theme="light"] .tool-jump-grid a:focus-visible{
+  color:#4035a6;background:linear-gradient(135deg,#efedff,#eaf5ff);
+  border-color:#aaa2ff;box-shadow:0 6px 14px rgba(89,78,190,.12);transform:translateY(-2px)
+}
+body[data-theme="light"] .tool-jump-heading{color:#514b83}
+body[data-theme="light"] .tool-jump-hint{color:#7b8298}
+body[data-theme="light"] .create-3d-card{
+  min-height:72px;margin-top:12px;padding:13px 15px;border:1px solid #d8d3ff;border-radius:16px;
+  color:#27254a;background:linear-gradient(115deg,#eeeaff 0%,#e8f4ff 55%,#fceafa 100%);
+  box-shadow:0 8px 20px rgba(75,73,145,.10),inset 0 1px 0 rgba(255,255,255,.95)
+}
+body[data-theme="light"] .create-3d-card:hover{
+  border-color:#a69aff;background:linear-gradient(115deg,#e4ddff,#def0ff 55%,#f9e1f3);
+  box-shadow:0 12px 26px rgba(75,73,145,.16);transform:translateY(-3px)
+}
+body[data-theme="light"] .create-3d-icon{
+  width:42px;height:42px;flex-basis:42px;border-radius:13px;
+  background:linear-gradient(140deg,#6558df,#9872ed 58%,#56a9e8);
+  box-shadow:0 7px 16px rgba(103,87,220,.25);font-weight:850;letter-spacing:-.06em
+}
+body[data-theme="light"] .create-3d-copy strong{color:#29264f;font-size:.83rem}
+body[data-theme="light"] .create-3d-copy small{color:#656b88;font-size:.69rem}
+body[data-theme="light"] .create-3d-arrow{color:#6255c8}
+body[data-theme="light"] #tool-canvas{
+  position:relative;margin:15px 0 10px;padding:13px 14px 13px 42px;
+  border:1px solid #d9def0;border-radius:14px;color:#3b4160;
+  background:linear-gradient(110deg,#edf0ff,#eef8ff 60%,#fff1f7);
+  box-shadow:0 5px 14px rgba(49,58,95,.06);font-size:.73rem;letter-spacing:.09em
+}
+body[data-theme="light"] #tool-canvas::before{
+  content:"▦";position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:19px;height:19px;display:grid;place-items:center;border-radius:6px;
+  color:#fff;background:linear-gradient(135deg,#6e63dc,#57a4dc);font-size:.78rem
+}
+body[data-theme="light"] #tool-canvas + .control-group{
+  padding:13px;border:1px solid #e0e4ef;border-radius:14px;
+  background:linear-gradient(145deg,#fff,#f8faff);
+  box-shadow:0 5px 16px rgba(49,58,95,.055)
+}
+body[data-theme="light"] #tool-canvas + .control-group label{color:#59627b}
+body[data-theme="light"] #tool-canvas + .control-group select,
+body[data-theme="light"] #tool-canvas + .control-group input[type="text"],
+body[data-theme="light"] #tool-canvas + .control-group input[type="number"]{
+  border-color:#d6dced;background:#fff
+}
+
+/* Additional modern text treatments. These run on the glyph wrappers so they
+   work for both the main WordArt and individual design-element text. */
+#wordArt.anim-shimmer .wordart-glyphs,
+.design-item.anim-shimmer.text-layer .layer-text-glyphs{
+  color:transparent!important;background:linear-gradient(105deg,#7c3aed 0%,#38bdf8 28%,#fff 48%,#ec4899 63%,#7c3aed 100%);
+  background-size:250% 100%;background-clip:text;-webkit-background-clip:text;
+  animation:neroShimmer 2.8s ease-in-out infinite
+}
+#wordArt.anim-blur-breathe .wordart-glyphs,
+.design-item.anim-blur-breathe.text-layer .layer-text-glyphs{animation:neroBlurBreathe 3s ease-in-out infinite}
+#wordArt.anim-elastic .wordart-glyphs,
+.design-item.anim-elastic.text-layer .layer-text-glyphs{display:inline-block;transform-origin:center;animation:neroElastic 2.4s ease-in-out infinite}
+#wordArt.anim-scanline .wordart-glyphs,
+.design-item.anim-scanline.text-layer .layer-text-glyphs{
+  text-shadow:0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(80,90,160,.22);
+  animation:neroScanline 2.7s linear infinite
+}
+#wordArt.anim-kinetic .wordart-glyphs,
+.design-item.anim-kinetic.text-layer .layer-text-glyphs{display:inline-block;animation:neroKinetic 2.5s cubic-bezier(.2,.8,.2,1) infinite}
+#wordArt.anim-glass .wordart-glyphs,
+.design-item.anim-glass.text-layer .layer-text-glyphs{display:inline-block;animation:neroGlass 3.2s ease-in-out infinite}
+@keyframes neroShimmer{0%,100%{background-position:100% 50%;filter:drop-shadow(0 0 0 transparent)}50%{background-position:0 50%;filter:drop-shadow(0 0 8px rgba(129,140,248,.42))}}
+@keyframes neroBlurBreathe{0%,100%{filter:blur(0) brightness(1);opacity:1}50%{filter:blur(1.7px) brightness(1.25);opacity:.82}}
+@keyframes neroElastic{0%,100%{transform:scale(1) skewX(0)}35%{transform:scale(1.08,.92) skewX(-2deg)}55%{transform:scale(.97,1.05) skewX(1deg)}72%{transform:scale(1.02,.99)}}
+@keyframes neroScanline{0%,100%{filter:brightness(1);text-shadow:0 1px 0 rgba(255,255,255,.25)}50%{filter:brightness(1.3);text-shadow:0 0 8px rgba(56,189,248,.65),0 3px 0 rgba(80,90,160,.2)}}
+@keyframes neroKinetic{0%,100%{transform:translateY(0) rotate(0);letter-spacing:inherit}35%{transform:translateY(-7px) rotate(-1deg);letter-spacing:.035em}65%{transform:translateY(2px) rotate(1deg)}}
+@keyframes neroGlass{0%,100%{opacity:1;filter:brightness(1) drop-shadow(0 0 0 transparent)}50%{opacity:.88;filter:brightness(1.35) drop-shadow(0 0 10px rgba(125,211,252,.55))}}
+@media(prefers-reduced-motion:reduce){
+ #wordArt.anim-shimmer .wordart-glyphs,.design-item.anim-shimmer.text-layer .layer-text-glyphs,
+ #wordArt.anim-blur-breathe .wordart-glyphs,.design-item.anim-blur-breathe.text-layer .layer-text-glyphs,
+ #wordArt.anim-elastic .wordart-glyphs,.design-item.anim-elastic.text-layer .layer-text-glyphs,
+ #wordArt.anim-scanline .wordart-glyphs,.design-item.anim-scanline.text-layer .layer-text-glyphs,
+ #wordArt.anim-kinetic .wordart-glyphs,.design-item.anim-kinetic.text-layer .layer-text-glyphs,
+ #wordArt.anim-glass .wordart-glyphs,.design-item.anim-glass.text-layer .layer-text-glyphs{animation:none!important}
+}
+
+
+/* Motion controls: modern, responsive studio treatment */
+#tool-motion + .row,
+#tool-motion + .row + .row,
+#tool-motion + .row + .row + .row,
+#tool-motion + .row + .row + .row + .row,
+#tool-motion + .row + .row + .row + .row + .btn-row {
+  gap:10px;
+}
+#tool-motion ~ .row .control-group,
+#layerMotionControls .row > div,
+#tool-image ~ .row .control-group { min-width:0; }
+#motionMode,#enterEffect,#exitEffect,
+#imgMotionMode,#imgEnterEffect,#imgExitEffect,
+#layerMotionMode,#layerEnterEffect,#layerExitEffect {
+  min-height:40px;
+  border-radius:11px;
+  border:1px solid rgba(139,124,255,.25);
+  background:linear-gradient(145deg,#242633,#1b1d27);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  font-weight:600;
+}
+#motionMode:focus,#enterEffect:focus,#exitEffect:focus,
+#imgMotionMode:focus,#imgEnterEffect:focus,#imgExitEffect:focus,
+#layerMotionMode:focus,#layerEnterEffect:focus,#layerExitEffect:focus {
+  border-color:#9b8cff;
+  box-shadow:0 0 0 3px rgba(139,124,255,.17),0 8px 24px rgba(0,0,0,.18);
+}
+#layerMotionControls {
+  padding:13px;
+  border:1px solid rgba(139,124,255,.2);
+  border-radius:14px;
+  background:radial-gradient(ellipse at 0 0,rgba(139,124,255,.13),transparent 65%),#191b24;
+}
+#layerMotionControls > label:first-child {
+  color:#e4ddff;
+  font-size:.72rem;
+  letter-spacing:.075em;
+}
+@media(max-width:540px) {
+  #layerMotionControls .row { display:grid; grid-template-columns:minmax(0,1fr); }
+  #motionMode,#enterEffect,#exitEffect,
+  #imgMotionMode,#imgEnterEffect,#imgExitEffect,
+  #layerMotionMode,#layerEnterEffect,#layerExitEffect { width:100%; }
+}
+
 </style>
 </head>
 <body>
@@ -1103,16 +1873,18 @@ input:focus,select:focus,textarea:focus {
         <nav class="tool-jump-nav" aria-label="Jump to editor tools">
           <div class="tool-jump-grid">
             <a href="#tool-position">Text Position</a>
+            <a href="#tool-precise-position">Precise Object Position</a>
             <a href="#tool-counter">Counter Elements</a>
             <a href="#tool-motion">Text Motion</a>
             <a href="#tool-colors">Custom Colors</a>
             <a href="#tool-background-image">Background Image</a>
-            <a href="#tool-position">Text Position</a>
+            <a href="#tool-layer-order">Canvas items</a>
             <a href="#tool-image">Image</a>
             <a href="#tool-elements">Design Elements</a>
             <a href="#tool-layer-order">Scene Layer Order</a>
             <a href="#tool-canvas">Canvas &amp; Export</a>
             <a href="#tool-project">Project file</a>
+            <a href="#tool-video-pages">Video from Pages</a>
           </div>
         </nav>
       </details>
@@ -1124,7 +1896,16 @@ input:focus,select:focus,textarea:focus {
             <button class="btn btn-ghost btn-sm" type="button" id="removeTextBtn">Delete</button>             <button class="btn btn-ghost btn-sm active" type="button" data-view="preview">Preview</button>
           </span>
         </label>
-        <textarea id="textInput" placeholder="Type something cool...">NEON DREAMS</textarea>
+        <textarea id="textInput" placeholder="Type something cool... (use Enter for a new line)">NEON DREAMS</textarea>
+        <div class="control-group" style="margin-top:7px">
+          <label for="mainTextCase">Text case</label>
+          <select id="mainTextCase">
+            <option value="none">As typed</option>
+            <option value="uppercase">UPPERCASE</option>
+            <option value="lowercase">lowercase</option>
+            <option value="capitalize">Title Case</option>
+          </select>
+        </div>
         <a class="create-3d-card" href="3d.html" aria-label="Create 3D text and images in 3D Studio">
           <span class="create-3d-icon" aria-hidden="true">3D</span>
           <span class="create-3d-copy">
@@ -1211,6 +1992,22 @@ input:focus,select:focus,textarea:focus {
             <option value="anim-flip">Flip</option>
             <option value="anim-slide">Slide</option>
             <option value="anim-blur">Blur Pulse</option>
+            <option value="anim-shimmer">Shimmer Sweep</option>
+            <option value="anim-blur-breathe">Blur Breathe</option>
+            <option value="anim-elastic">Elastic Pop</option>
+            <option value="anim-scanline">Scanline</option>
+            <option value="anim-kinetic">Kinetic Lift</option>
+            <option value="anim-glass">Glass Reveal</option>
+            <option value="anim-flicker">Flicker</option>
+            <option value="anim-type">Typewriter Reveal</option>
+            <option value="anim-rainbow">Rainbow Flow</option>
+            <option value="anim-neon-pulse">Neon Pulse</option>
+            <option value="anim-wave-soft">Soft Wave</option>
+            <option value="anim-3d">3D Tilt</option>
+            <option value="anim-focus">Focus Reveal</option>
+            <option value="anim-tracking">Letter Spacing</option>
+            <option value="anim-spark">Sparkle</option>
+            <option value="anim-rotating-word">Rotating Word (3D)</option>
           </select>
         </div>
         <div class="control-group">
@@ -1231,7 +2028,7 @@ input:focus,select:focus,textarea:focus {
         </select>
       </div>
       <label class="ctr-check" style="font-size:.78rem"><input type="checkbox" id="ctrOn"> Enable counter effect</label>
-      <div class="hint">Put <b>{counter}</b> in main text <em>or any design text layer</em> (e.g. "Day {counter}"). Each target has its own settings — pick it above to edit. Use Disappear at (0 = stay forever) to hide after a time.</div>
+      <div class="hint">Put <b>{counter}</b> in main text <em>or any design text layer</em> (e.g. "Day {counter}"). Each target has its own settings - pick it above to edit. Use Disappear at (0 = stay forever) to hide after a time.</div>
       <div class="row">
         <div class="control-group"><label>Type</label>
           <select id="ctrMode"><option value="number">Number</option><option value="date">Date</option></select></div>
@@ -1309,7 +2106,47 @@ input:focus,select:focus,textarea:focus {
         </div>
         <div class="control-group">
           <label>Enter Effect</label>
-          <select id="enterEffect">
+          <select id="enterEffect" aria-label="enter effect">
+            <option value="letter-spin">Rotating Letters</option>
+            <option value="tumble">Tumble In</option>
+            <option value="pendulum">Pendulum Drop</option>
+            <option value="boomerang">Boomerang</option>
+            <option value="rocket">Rocket Launch</option>
+            <option value="cork-pop">Corkscrew Pop</option>
+            <option value="vanish">Vanish</option>
+            <option value="stretch">Stretch In</option>
+            <option value="squash">Squash & Release</option>
+            <option value="bounce-drop">Bounce Drop</option>
+            <option value="rise-spin">Rise & Spin</option>
+            <option value="vortex">Vortex</option>
+            <option value="diagonal-flip">Diagonal Flip</option>
+            <option value="zoom-through">Zoom Through</option>
+            <option value="scanline">Scanline Reveal</option>
+            <option value="curtain-up">Curtain Up</option>
+            <option value="curtain-down">Curtain Down</option>
+            <option value="split">Split Reveal</option>
+            <option value="pulse-pop">Pulse Pop</option>
+            <option value="wave-zoom">Wave Zoom</option>
+            <option value="curtain">Curtain Reveal</option>
+            <option value="corkscrew">Corkscrew</option>
+            <option value="drop">Drop In</option>
+            <option value="rise">Rise In</option>
+            <option value="diagonal">Diagonal Sweep</option>
+            <option value="slingshot">Slingshot</option>
+            <option value="fold">3D Fold</option>
+            <option value="teleport">Teleport</option>
+            <option value="bounce-wide">Big Bounce</option>
+            <option value="zoom-blur">Zoom + Blur</option>
+            <option value="drift">Cinematic Drift</option>
+            <option value="elastic">Elastic Spring</option>
+            <option value="spiral">Spiral Reveal</option>
+            <option value="whip">Whip Pan</option>
+            <option value="orbit">Orbit In</option>
+            <option value="glide">Smooth Glide</option>
+            <option value="bounce">Bounce In</option>
+            <option value="snap">Snap Zoom</option>
+            <option value="swing">Pendulum Swing</option>
+            <option value="focus">Focus Pull</option>
             <option value="none">None (no enter effect)</option>
             <option value="fade">Fade In</option>
             <option value="slide-up" selected>Slide Up</option>
@@ -1324,13 +2161,68 @@ input:focus,select:focus,textarea:focus {
             <option value="wipe">Wipe Reveal</option>
             <option value="rotate">Rotate In</option>
             <option value="flip">Flip In</option>
+            <option value="magnetic">Magnetic Pull</option>
+            <option value="prism">Prism Flip</option>
+            <option value="ripple">Ripple Reveal</option>
+            <option value="shutter">Camera Shutter</option>
+            <option value="pixel-burst">Pixel Burst</option>
+            <option value="glitch-burst">Glitch Burst</option>
+            <option value="flash">Flash Pop</option>
+            <option value="elastic-slide">Elastic Slide</option>
+            <option value="cube-roll">Cube Roll</option>
+            <option value="paper-fold">Paper Fold</option>
+            <option value="mask-reveal">Mask Reveal</option>
+            <option value="spotlight">Spotlight Reveal</option>
+            <option value="confetti">Confetti Burst</option>
+            <option value="pendulum-arc">Pendulum Arc</option>
+            <option value="zoom-snap">Zoom Snap</option>
           </select>
         </div>
       </div>
       <div class="row">
         <div class="control-group">
           <label>Exit Effect</label>
-          <select id="exitEffect">
+          <select id="exitEffect" aria-label="exit effect">
+            <option value="letter-spin">Rotating Letters</option>
+            <option value="tumble">Tumble In</option>
+            <option value="pendulum">Pendulum Drop</option>
+            <option value="boomerang">Boomerang</option>
+            <option value="rocket">Rocket Launch</option>
+            <option value="cork-pop">Corkscrew Pop</option>
+            <option value="vanish">Vanish</option>
+            <option value="stretch">Stretch In</option>
+            <option value="squash">Squash & Release</option>
+            <option value="bounce-drop">Bounce Drop</option>
+            <option value="rise-spin">Rise & Spin</option>
+            <option value="vortex">Vortex</option>
+            <option value="diagonal-flip">Diagonal Flip</option>
+            <option value="zoom-through">Zoom Through</option>
+            <option value="scanline">Scanline Reveal</option>
+            <option value="curtain-up">Curtain Up</option>
+            <option value="curtain-down">Curtain Down</option>
+            <option value="split">Split Reveal</option>
+            <option value="pulse-pop">Pulse Pop</option>
+            <option value="wave-zoom">Wave Zoom</option>
+            <option value="curtain">Curtain Reveal</option>
+            <option value="corkscrew">Corkscrew</option>
+            <option value="drop">Drop In</option>
+            <option value="rise">Rise In</option>
+            <option value="diagonal">Diagonal Sweep</option>
+            <option value="slingshot">Slingshot</option>
+            <option value="fold">3D Fold</option>
+            <option value="teleport">Teleport</option>
+            <option value="bounce-wide">Big Bounce</option>
+            <option value="zoom-blur">Zoom + Blur</option>
+            <option value="drift">Cinematic Drift</option>
+            <option value="elastic">Elastic Spring</option>
+            <option value="spiral">Spiral Reveal</option>
+            <option value="whip">Whip Pan</option>
+            <option value="orbit">Orbit In</option>
+            <option value="glide">Smooth Glide</option>
+            <option value="bounce">Bounce In</option>
+            <option value="snap">Snap Zoom</option>
+            <option value="swing">Pendulum Swing</option>
+            <option value="focus">Focus Pull</option>
             <option value="none">None (no exit effect)</option>
             <option value="fade">Fade Out</option>
             <option value="slide-down" selected>Slide Down</option>
@@ -1344,6 +2236,21 @@ input:focus,select:focus,textarea:focus {
             <option value="wipe">Wipe Out</option>
             <option value="rotate">Rotate Out</option>
             <option value="flip">Flip Out</option>
+            <option value="magnetic">Magnetic Pull</option>
+            <option value="prism">Prism Flip</option>
+            <option value="ripple">Ripple Reveal</option>
+            <option value="shutter">Camera Shutter</option>
+            <option value="pixel-burst">Pixel Burst</option>
+            <option value="glitch-burst">Glitch Burst</option>
+            <option value="flash">Flash Pop</option>
+            <option value="elastic-slide">Elastic Slide</option>
+            <option value="cube-roll">Cube Roll</option>
+            <option value="paper-fold">Paper Fold</option>
+            <option value="mask-reveal">Mask Reveal</option>
+            <option value="spotlight">Spotlight Reveal</option>
+            <option value="confetti">Confetti Burst</option>
+            <option value="pendulum-arc">Pendulum Arc</option>
+            <option value="zoom-snap">Zoom Snap</option>
           </select>
         </div>
         <div class="control-group">
@@ -1371,7 +2278,7 @@ input:focus,select:focus,textarea:focus {
       <div class="btn-row">
         <button class="btn btn-ghost btn-sm" type="button" id="replayMotionBtn">↻ Replay text motion</button>
       </div>
-      <div class="hint">Enter and exit motion also render in MP4. Use Disappear at to hide the text after a time (0 = stay forever).</div>
+      <div class="hint">Choose from cinematic, 3D, directional, bounce, reveal and blur transitions. Enter and exit motion also render in MP4. Use Disappear at to hide the text after a time (0 = stay forever).</div>
 
       <div class="row">
         <div class="control-group">
@@ -1401,7 +2308,7 @@ input:focus,select:focus,textarea:focus {
       </div>
       <div class="row" style="align-items:center;margin-top:6px;">
         <div class="control-group">
-          <label for="textBgColor">Text Background Color</label>
+          <label for="textBgColor">Text Bg Color</label>
           <div style="display:flex;gap:6px;align-items:center;">
             <input type="color" id="textBgColor" value="#111827" style="width:36px;height:30px;padding:0;border:none;background:transparent;cursor:pointer;">
             <input type="text" id="textBgColorHex" value="#111827" placeholder="#hex" style="flex:1;">
@@ -1499,14 +2406,25 @@ input:focus,select:focus,textarea:focus {
 
       <div class="section-title" id="tool-position">Text Position</div>
       <div class="pos-btns">
-        <button class="btn btn-ghost btn-sm" data-pos="center">Center</button>
-        <button class="btn btn-ghost btn-sm" data-pos="left">Left</button>
-        <button class="btn btn-ghost btn-sm" data-pos="right">Right</button>
-        <button class="btn btn-ghost btn-sm" data-pos="top">Top</button>
-        <button class="btn btn-ghost btn-sm" data-pos="bottom">Bottom</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-pos="center" title="Center the selected canvas object">Center</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-pos="left" title="Move the selected canvas object to the left edge">Left</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-pos="right" title="Move the selected canvas object to the right edge">Right</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-pos="top" title="Move the selected canvas object to the top edge">Top</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-pos="bottom" title="Move the selected canvas object to the bottom edge">Bottom</button>
       </div>
       <div class="hint">Or drag the text freely on the canvas</div>
-
+      <div class="section-title" id="tool-precise-position">Precise Object Position</div>
+      <div class="row" style="gap:8px">
+        <div class="control-group" style="flex:1;min-width:0">
+          <label for="objectPosX">X position (%)</label>
+          <input type="number" id="objectPosX" min="-100" max="200" step="0.1" value="50">
+        </div>
+        <div class="control-group" style="flex:1;min-width:0">
+          <label for="objectPosY">Y position (%)</label>
+          <input type="number" id="objectPosY" min="-100" max="200" step="0.1" value="50">
+        </div>
+      </div>
+      <div class="hint" id="objectPositionHint">Select an object, then enter its centre position as a percentage of the canvas.</div>
 
       <div class="section-title" id="tool-image">Image</div>
 
@@ -1583,7 +2501,7 @@ input:focus,select:focus,textarea:focus {
         </div>
         <div class="control-group">
           <label>Enter effect</label>
-          <select id="imgEnterEffect">
+          <select id="imgEnterEffect" aria-label="Image Enter effect">
             <option value="fade">Fade</option>
             <option value="slide-up">Slide up</option>
             <option value="slide-down">Slide down</option>
@@ -1593,14 +2511,73 @@ input:focus,select:focus,textarea:focus {
             <option value="pop">Pop</option>
             <option value="blur">Blur</option>
             <option value="rotate">Rotate</option>
+            <option value="drift">Cinematic Drift</option>
+            <option value="elastic">Elastic Spring</option>
+            <option value="spiral">Spiral Reveal</option>
+            <option value="whip">Whip Pan</option>
+            <option value="orbit">Orbit In</option>
+            <option value="glide">Smooth Glide</option>
+            <option value="bounce">Bounce In</option>
+            <option value="snap">Snap Zoom</option>
+            <option value="swing">Pendulum Swing</option>
+            <option value="focus">Focus Pull</option>
             <option value="none">None</option>
+            <option value="letter-spin">Rotating Letters</option>
+            <option value="tumble">Tumble In</option>
+            <option value="pendulum">Pendulum Drop</option>
+            <option value="boomerang">Boomerang</option>
+            <option value="rocket">Rocket Launch</option>
+            <option value="cork-pop">Corkscrew Pop</option>
+            <option value="vanish">Vanish</option>
+            <option value="stretch">Stretch In</option>
+            <option value="squash">Squash & Release</option>
+            <option value="bounce-drop">Bounce Drop</option>
+            <option value="rise-spin">Rise & Spin</option>
+            <option value="vortex">Vortex</option>
+            <option value="diagonal-flip">Diagonal Flip</option>
+            <option value="zoom-through">Zoom Through</option>
+            <option value="scanline">Scanline Reveal</option>
+            <option value="curtain-up">Curtain Up</option>
+            <option value="curtain-down">Curtain Down</option>
+            <option value="split">Split Reveal</option>
+            <option value="pulse-pop">Pulse Pop</option>
+            <option value="wave-zoom">Wave Zoom</option>
+            <option value="curtain">Curtain Reveal</option>
+            <option value="corkscrew">Corkscrew</option>
+            <option value="drop">Drop In</option>
+            <option value="rise">Rise In</option>
+            <option value="diagonal">Diagonal Sweep</option>
+            <option value="slingshot">Slingshot</option>
+            <option value="fold">3D Fold</option>
+            <option value="teleport">Teleport</option>
+            <option value="bounce-wide">Big Bounce</option>
+            <option value="zoom-blur">Zoom + Blur</option>
+            <option value="typewriter">Typewriter</option>
+            <option value="typewriter-cursor">Typewriter + Cursor</option>
+            <option value="wipe">Wipe Reveal</option>
+            <option value="flip">Flip In</option>
+            <option value="magnetic">Magnetic Pull</option>
+            <option value="prism">Prism Flip</option>
+            <option value="ripple">Ripple Reveal</option>
+            <option value="shutter">Camera Shutter</option>
+            <option value="pixel-burst">Pixel Burst</option>
+            <option value="glitch-burst">Glitch Burst</option>
+            <option value="flash">Flash Pop</option>
+            <option value="elastic-slide">Elastic Slide</option>
+            <option value="cube-roll">Cube Roll</option>
+            <option value="paper-fold">Paper Fold</option>
+            <option value="mask-reveal">Mask Reveal</option>
+            <option value="spotlight">Spotlight Reveal</option>
+            <option value="confetti">Confetti Burst</option>
+            <option value="pendulum-arc">Pendulum Arc</option>
+            <option value="zoom-snap">Zoom Snap</option>
           </select>
         </div>
       </div>
       <div class="row" style="margin-top:6px">
         <div class="control-group">
           <label>Exit effect</label>
-          <select id="imgExitEffect">
+          <select id="imgExitEffect" aria-label="Image Exit effect">
             <option value="fade">Fade</option>
             <option value="slide-up">Slide up</option>
             <option value="slide-down">Slide down</option>
@@ -1610,7 +2587,66 @@ input:focus,select:focus,textarea:focus {
             <option value="pop">Pop</option>
             <option value="blur">Blur</option>
             <option value="rotate">Rotate</option>
+            <option value="drift">Cinematic Drift</option>
+            <option value="elastic">Elastic Spring</option>
+            <option value="spiral">Spiral Reveal</option>
+            <option value="whip">Whip Pan</option>
+            <option value="orbit">Orbit In</option>
+            <option value="glide">Smooth Glide</option>
+            <option value="bounce">Bounce In</option>
+            <option value="snap">Snap Zoom</option>
+            <option value="swing">Pendulum Swing</option>
+            <option value="focus">Focus Pull</option>
             <option value="none">None</option>
+            <option value="letter-spin">Rotating Letters</option>
+            <option value="tumble">Tumble In</option>
+            <option value="pendulum">Pendulum Drop</option>
+            <option value="boomerang">Boomerang</option>
+            <option value="rocket">Rocket Launch</option>
+            <option value="cork-pop">Corkscrew Pop</option>
+            <option value="vanish">Vanish</option>
+            <option value="stretch">Stretch In</option>
+            <option value="squash">Squash & Release</option>
+            <option value="bounce-drop">Bounce Drop</option>
+            <option value="rise-spin">Rise & Spin</option>
+            <option value="vortex">Vortex</option>
+            <option value="diagonal-flip">Diagonal Flip</option>
+            <option value="zoom-through">Zoom Through</option>
+            <option value="scanline">Scanline Reveal</option>
+            <option value="curtain-up">Curtain Up</option>
+            <option value="curtain-down">Curtain Down</option>
+            <option value="split">Split Reveal</option>
+            <option value="pulse-pop">Pulse Pop</option>
+            <option value="wave-zoom">Wave Zoom</option>
+            <option value="curtain">Curtain Reveal</option>
+            <option value="corkscrew">Corkscrew</option>
+            <option value="drop">Drop In</option>
+            <option value="rise">Rise In</option>
+            <option value="diagonal">Diagonal Sweep</option>
+            <option value="slingshot">Slingshot</option>
+            <option value="fold">3D Fold</option>
+            <option value="teleport">Teleport</option>
+            <option value="bounce-wide">Big Bounce</option>
+            <option value="zoom-blur">Zoom + Blur</option>
+            <option value="typewriter">Typewriter</option>
+            <option value="typewriter-cursor">Typewriter + Cursor</option>
+            <option value="wipe">Wipe Reveal</option>
+            <option value="flip">Flip In</option>
+            <option value="magnetic">Magnetic Pull</option>
+            <option value="prism">Prism Flip</option>
+            <option value="ripple">Ripple Reveal</option>
+            <option value="shutter">Camera Shutter</option>
+            <option value="pixel-burst">Pixel Burst</option>
+            <option value="glitch-burst">Glitch Burst</option>
+            <option value="flash">Flash Pop</option>
+            <option value="elastic-slide">Elastic Slide</option>
+            <option value="cube-roll">Cube Roll</option>
+            <option value="paper-fold">Paper Fold</option>
+            <option value="mask-reveal">Mask Reveal</option>
+            <option value="spotlight">Spotlight Reveal</option>
+            <option value="confetti">Confetti Burst</option>
+            <option value="pendulum-arc">Pendulum Arc</option>
+            <option value="zoom-snap">Zoom Snap</option>
           </select>
         </div>
         <div class="control-group">
@@ -1692,7 +2728,16 @@ input:focus,select:focus,textarea:focus {
       </div>
       <div id="textLayerControls" style="display:none;margin-top:6px">
         <label>Layer text</label>
-        <input type="text" id="layerTextInput" placeholder="Extra text…" maxlength="80">
+        <textarea id="layerTextInput" placeholder="Extra text… (use Enter for a new line)" maxlength="400" rows="3" style="min-height:76px;resize:vertical"></textarea>
+        <div class="control-group" style="margin-top:6px">
+          <label for="layerTextCase">Text case</label>
+          <select id="layerTextCase">
+            <option value="none">As typed</option>
+            <option value="uppercase">UPPERCASE</option>
+            <option value="lowercase">lowercase</option>
+            <option value="capitalize">Title Case</option>
+          </select>
+        </div>
         <div class="row" style="margin-top:6px">
           <div>
             <label>Font</label>
@@ -1757,7 +2802,7 @@ input:focus,select:focus,textarea:focus {
           </div>
           <div>
             <label>Size (px)</label>
-            <input type="number" id="layerFontSize" min="12" max="160" value="36">
+            <input type="number" id="layerFontSize" min="12" max="160" step="1" inputmode="numeric" value="36">
           </div>
         </div>
         <div class="row" style="align-items:center;margin-top:7px;">
@@ -1787,18 +2832,34 @@ input:focus,select:focus,textarea:focus {
           <div>
             <label>Animation</label>
             <select id="layerAnim">
-              <option value="none">None</option>
-              <option value="anim-bounce">Bounce</option>
-              <option value="anim-float">Float</option>
-              <option value="anim-pulse">Pulse</option>
-              <option value="anim-spin">Spin</option>
-              <option value="anim-shake">Shake</option>
-              <option value="anim-swing">Swing</option>
-              <option value="anim-zoom">Zoom</option>
-              <option value="anim-slide">Slide</option>
-              <option value="anim-glow">Glow</option>
-              <option value="anim-heartbeat">Heartbeat</option>
-            </select>
+            <option value="none">None</option>
+            <option value="anim-bounce">Bounce</option>
+            <option value="anim-float">Float</option>
+            <option value="anim-pulse">Pulse</option>
+            <option value="anim-spin">Spin</option>
+            <option value="anim-shake">Shake</option>
+            <option value="anim-swing">Swing</option>
+            <option value="anim-zoom">Zoom</option>
+            <option value="anim-slide">Slide</option>
+            <option value="anim-glow">Glow</option>
+            <option value="anim-heartbeat">Heartbeat</option>
+            <option value="anim-shimmer">Shimmer Sweep</option>
+            <option value="anim-blur-breathe">Blur Breathe</option>
+            <option value="anim-elastic">Elastic Pop</option>
+            <option value="anim-scanline">Scanline</option>
+            <option value="anim-kinetic">Kinetic Lift</option>
+            <option value="anim-glass">Glass Reveal</option>
+            <option value="anim-flicker">Flicker</option>
+            <option value="anim-type">Typewriter Reveal</option>
+            <option value="anim-rainbow">Rainbow Flow</option>
+            <option value="anim-neon-pulse">Neon Pulse</option>
+            <option value="anim-wave-soft">Soft Wave</option>
+            <option value="anim-3d">3D Tilt</option>
+            <option value="anim-focus">Focus Reveal</option>
+            <option value="anim-tracking">Letter Spacing</option>
+            <option value="anim-spark">Sparkle</option>
+            <option value="anim-rotating-word">Rotating Word (3D)</option>
+          </select>
           </div>
           <div>
             <label>Weight</label>
@@ -1821,35 +2882,145 @@ input:focus,select:focus,textarea:focus {
           </div>
           <div>
             <label>Enter</label>
-            <select id="layerEnterEffect">
-              <option value="fade">Fade</option>
-              <option value="slide-up">Slide up</option>
-              <option value="slide-down">Slide down</option>
-              <option value="slide-left">Slide left</option>
-              <option value="slide-right">Slide right</option>
-              <option value="zoom">Zoom</option>
-              <option value="pop">Pop</option>
-              <option value="blur">Blur</option>
-              <option value="rotate">Rotate</option>
-              <option value="none">None</option>
-            </select>
+            <select id="layerEnterEffect" aria-label="Selected layer Enter effect">
+            <option value="letter-spin">Rotating Letters</option>
+            <option value="tumble">Tumble In</option>
+            <option value="pendulum">Pendulum Drop</option>
+            <option value="boomerang">Boomerang</option>
+            <option value="rocket">Rocket Launch</option>
+            <option value="cork-pop">Corkscrew Pop</option>
+            <option value="vanish">Vanish</option>
+            <option value="stretch">Stretch In</option>
+            <option value="squash">Squash & Release</option>
+            <option value="bounce-drop">Bounce Drop</option>
+            <option value="rise-spin">Rise & Spin</option>
+            <option value="vortex">Vortex</option>
+            <option value="diagonal-flip">Diagonal Flip</option>
+            <option value="zoom-through">Zoom Through</option>
+            <option value="scanline">Scanline Reveal</option>
+            <option value="curtain-up">Curtain Up</option>
+            <option value="curtain-down">Curtain Down</option>
+            <option value="split">Split Reveal</option>
+            <option value="pulse-pop">Pulse Pop</option>
+            <option value="wave-zoom">Wave Zoom</option>
+            <option value="curtain">Curtain Reveal</option>
+            <option value="corkscrew">Corkscrew</option>
+            <option value="drop">Drop In</option>
+            <option value="rise">Rise In</option>
+            <option value="diagonal">Diagonal Sweep</option>
+            <option value="slingshot">Slingshot</option>
+            <option value="fold">3D Fold</option>
+            <option value="teleport">Teleport</option>
+            <option value="bounce-wide">Big Bounce</option>
+            <option value="zoom-blur">Zoom + Blur</option>
+            <option value="fade">Fade</option>
+            <option value="slide-up">Slide up</option>
+            <option value="slide-down">Slide down</option>
+            <option value="slide-left">Slide left</option>
+            <option value="slide-right">Slide right</option>
+            <option value="zoom">Zoom</option>
+            <option value="pop">Pop</option>
+            <option value="blur">Blur</option>
+            <option value="rotate">Rotate</option>
+            <option value="drift">Cinematic Drift</option>
+            <option value="elastic">Elastic Spring</option>
+            <option value="spiral">Spiral Reveal</option>
+            <option value="whip">Whip Pan</option>
+            <option value="orbit">Orbit In</option>
+            <option value="glide">Smooth Glide</option>
+            <option value="bounce">Bounce In</option>
+            <option value="snap">Snap Zoom</option>
+            <option value="swing">Pendulum Swing</option>
+            <option value="focus">Focus Pull</option>
+            <option value="none">None</option>
+            <option value="magnetic">Magnetic Pull</option>
+            <option value="prism">Prism Flip</option>
+            <option value="ripple">Ripple Reveal</option>
+            <option value="shutter">Camera Shutter</option>
+            <option value="pixel-burst">Pixel Burst</option>
+            <option value="glitch-burst">Glitch Burst</option>
+            <option value="flash">Flash Pop</option>
+            <option value="elastic-slide">Elastic Slide</option>
+            <option value="cube-roll">Cube Roll</option>
+            <option value="paper-fold">Paper Fold</option>
+            <option value="mask-reveal">Mask Reveal</option>
+            <option value="spotlight">Spotlight Reveal</option>
+            <option value="confetti">Confetti Burst</option>
+            <option value="pendulum-arc">Pendulum Arc</option>
+            <option value="zoom-snap">Zoom Snap</option>
+          </select>
           </div>
         </div>
         <div class="row" style="margin-top:6px">
           <div>
             <label>Exit</label>
-            <select id="layerExitEffect">
-              <option value="fade">Fade</option>
-              <option value="slide-up">Slide up</option>
-              <option value="slide-down">Slide down</option>
-              <option value="slide-left">Slide left</option>
-              <option value="slide-right">Slide right</option>
-              <option value="zoom">Zoom</option>
-              <option value="pop">Pop</option>
-              <option value="blur">Blur</option>
-              <option value="rotate">Rotate</option>
-              <option value="none">None</option>
-            </select>
+            <select id="layerExitEffect" aria-label="Selected layer Exit effect">
+            <option value="letter-spin">Rotating Letters</option>
+            <option value="tumble">Tumble In</option>
+            <option value="pendulum">Pendulum Drop</option>
+            <option value="boomerang">Boomerang</option>
+            <option value="rocket">Rocket Launch</option>
+            <option value="cork-pop">Corkscrew Pop</option>
+            <option value="vanish">Vanish</option>
+            <option value="stretch">Stretch In</option>
+            <option value="squash">Squash & Release</option>
+            <option value="bounce-drop">Bounce Drop</option>
+            <option value="rise-spin">Rise & Spin</option>
+            <option value="vortex">Vortex</option>
+            <option value="diagonal-flip">Diagonal Flip</option>
+            <option value="zoom-through">Zoom Through</option>
+            <option value="scanline">Scanline Reveal</option>
+            <option value="curtain-up">Curtain Up</option>
+            <option value="curtain-down">Curtain Down</option>
+            <option value="split">Split Reveal</option>
+            <option value="pulse-pop">Pulse Pop</option>
+            <option value="wave-zoom">Wave Zoom</option>
+            <option value="curtain">Curtain Reveal</option>
+            <option value="corkscrew">Corkscrew</option>
+            <option value="drop">Drop In</option>
+            <option value="rise">Rise In</option>
+            <option value="diagonal">Diagonal Sweep</option>
+            <option value="slingshot">Slingshot</option>
+            <option value="fold">3D Fold</option>
+            <option value="teleport">Teleport</option>
+            <option value="bounce-wide">Big Bounce</option>
+            <option value="zoom-blur">Zoom + Blur</option>
+            <option value="fade">Fade</option>
+            <option value="slide-up">Slide up</option>
+            <option value="slide-down">Slide down</option>
+            <option value="slide-left">Slide left</option>
+            <option value="slide-right">Slide right</option>
+            <option value="zoom">Zoom</option>
+            <option value="pop">Pop</option>
+            <option value="blur">Blur</option>
+            <option value="rotate">Rotate</option>
+            <option value="drift">Cinematic Drift</option>
+            <option value="elastic">Elastic Spring</option>
+            <option value="spiral">Spiral Reveal</option>
+            <option value="whip">Whip Pan</option>
+            <option value="orbit">Orbit In</option>
+            <option value="glide">Smooth Glide</option>
+            <option value="bounce">Bounce In</option>
+            <option value="snap">Snap Zoom</option>
+            <option value="swing">Pendulum Swing</option>
+            <option value="focus">Focus Pull</option>
+            <option value="none">None</option>
+            <option value="magnetic">Magnetic Pull</option>
+            <option value="prism">Prism Flip</option>
+            <option value="ripple">Ripple Reveal</option>
+            <option value="shutter">Camera Shutter</option>
+            <option value="pixel-burst">Pixel Burst</option>
+            <option value="glitch-burst">Glitch Burst</option>
+            <option value="flash">Flash Pop</option>
+            <option value="elastic-slide">Elastic Slide</option>
+            <option value="cube-roll">Cube Roll</option>
+            <option value="paper-fold">Paper Fold</option>
+            <option value="mask-reveal">Mask Reveal</option>
+            <option value="spotlight">Spotlight Reveal</option>
+            <option value="confetti">Confetti Burst</option>
+            <option value="pendulum-arc">Pendulum Arc</option>
+            <option value="zoom-snap">Zoom Snap</option>
+          </select>
           </div>
           <div>
             <label>Duration (s)</label>
@@ -1989,6 +3160,11 @@ input:focus,select:focus,textarea:focus {
       <div class="hint">Every frame is drawn at full Width × Height (not screen-recorded), so text stays razor sharp.</div>
       <button class="btn btn-primary" id="downloadMp4Btn" style="margin-top:6px;">Download MP4</button>
       <div class="hint" id="saveHint" style="margin-top:4px;">Autosaved locally</div>
+
+      <!-- Export scenes individually to keep every clip's layout independent. -->
+      <div class="section-title" id="tool-video-pages">🎬 Download Scenes Individually</div>
+      <div class="hint" style="margin-bottom:6px;">Each scene is exported as a separate MP4 file. The scenes are not combined into one video, so download them individually and use a video editor to compile them into a single video.</div>
+
       <div class="powered">
         Powered by <a href="https://niti.com.ng/" target="_blank" rel="noopener noreferrer">Neroitech Inventions</a>
       </div>
@@ -2017,6 +3193,10 @@ input:focus,select:focus,textarea:focus {
           <div class="toolbar-menu" data-menu="view">
             <button class="btn btn-ghost btn-sm toolbar-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">View <span aria-hidden="true">▾</span></button>
             <div class="toolbar-menu-panel" role="menu">
+              <div class="toolbar-menu-label">Appearance</div>
+              <button class="toolbar-menu-item theme-toggle" id="themeToggle" type="button" role="menuitem" aria-label="Switch to light mode" title="Switch to light mode">
+                <span class="theme-toggle-icon" aria-hidden="true">☀</span><span class="theme-toggle-label">Light mode</span>
+              </button>
               <div class="toolbar-menu-label">Canvas guides</div>
               <button class="toolbar-menu-item" id="togglePositionMarkersBtn" type="button" role="menuitem" aria-pressed="true" title="Show or hide position marker lines">Markers: On</button>
             </div>
@@ -2056,6 +3236,34 @@ input:focus,select:focus,textarea:focus {
           <div class="position-marker-line v" id="positionMarkerV"></div>
           <div class="position-marker-line h" id="positionMarkerH"></div>
           <div class="position-marker-badge" id="positionMarkerBadge"></div>
+        </div>
+      </div>
+
+      <!-- ═══ FILMSTRIP ═══ -->
+      <div id="filmstrip">
+        <div id="filmstripScroll">
+          <!-- thumbnails injected by JS -->
+        </div>
+        <div id="filmstripActions">
+          <button class="fs-btn fs-play-btn" id="playAllScenesBtn" title="Play all scenes in order">▶ Play All</button>
+          <button class="fs-btn fs-timing-trigger" id="sceneTimingToggle" type="button" aria-expanded="false" title="Set duration for the selected scene">◷ Timing <span id="sceneTimingValue">3s</span></button>
+          <div class="scene-timing-popover" id="sceneTimingPopover" hidden>
+            <div class="stp-heading"><span class="stp-icon">◷</span><div><strong>Scene timing</strong><small id="sceneTimingName">Scene 1</small></div></div>
+            <label for="sceneDurationEditor">Display this scene for</label>
+            <div class="stp-input-wrap"><input id="sceneDurationEditor" type="number" min="0.5" max="60" step="0.5" value="3"><span>seconds</span></div>
+            <div class="stp-foot">0.5–60 seconds · Applies to Play Scene, Play All and export</div>
+          </div>
+          <button class="fs-btn fs-btn-primary" id="downloadCurrentSceneMp4Btn" type="button" title="Download the selected scene as an MP4">⬇ Download MP4</button>
+          <button class="fs-btn fs-btn-primary" id="downloadCurrentScenePngBtn" type="button" title="Download the selected scene as a PNG">⬇ Download PNG</button>
+          <button class="fs-btn fs-btn-primary" id="pageAddBtn" title="Add a new blank scene">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
+            New Scene
+          </button>
+          <button class="fs-btn" id="pageDupBtn" title="Duplicate this scene">⧉ Duplicate</button>
+          <button class="fs-btn" id="pageMoveUpBtn" title="Move scene left">← Mv Left</button>
+          <button class="fs-btn" id="pageMoveDownBtn" title="Move scene right">Mv Right →</button>
+          <button class="fs-btn" id="pageMoveToBtn" title="Move selected scene to a chosen position">↕ Move to…</button>
+          <button class="fs-btn fs-btn-danger" id="pageDeleteBtn" title="Delete this scene">✕ Delete</button>
         </div>
       </div>
     </main>
@@ -2102,8 +3310,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
         appDialogMessage.textContent = String(message ?? '');
         appDialogIcon.textContent = kind === 'confirm' ? '!' : kind === 'prompt' ? '✎' : '✦';
         appDialogInput.hidden = kind !== 'prompt';
+        appDialogInput.type = options.inputType || 'text';
         appDialogInput.value = options.value || '';
         appDialogInput.placeholder = options.placeholder || '';
+        appDialogInput.inputMode = options.inputType === 'number' ? 'numeric' : 'text';
+        if (options.inputType === 'number') { appDialogInput.step = '1'; appDialogInput.min = '1'; } else { appDialogInput.removeAttribute('min'); appDialogInput.removeAttribute('step'); }
         appDialogActions.replaceChildren();
 
         const addButton = (label, value, className) => {
@@ -2504,6 +3715,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       positionMarkerBadge.style.left=Math.max(6,Math.min(sr.width-220,cx+8))+'px';
       positionMarkerBadge.style.top=Math.max(6,Math.min(sr.height-26,cy+8))+'px';
       positionMarkerBadge.style.display='block';
+      syncObjectPositionInputs();
     }
     togglePositionMarkersBtn?.addEventListener('click',()=>{
       positionMarkersEnabled=!positionMarkersEnabled;
@@ -3136,6 +4348,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if(it && it.type==='text'){
         panel.style.display='block';
         document.getElementById('layerTextInput').value=it.text||'';
+        const layerCase=document.getElementById('layerTextCase'); if(layerCase) layerCase.value=it.textCase||'none';
         document.getElementById('layerAnim').value=it.anim||'none';
         document.getElementById('layerFontSize').value=it.fontSize||36;
         document.getElementById('layerFont').value=it.font||'font-space';
@@ -3216,6 +4429,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
         if(item.type==='text'){
           const glyphs=document.createElement('span');
           glyphs.className='layer-text-glyphs'+(item.style && item.style!=='style-solid'?' '+item.style:'');
+          glyphs.style.textTransform=item.textCase||'none';
           glyphs.textContent=item.text||'';
           el.appendChild(glyphs);
           el.style.fontSize=(item.fontSize||36)+'px';
@@ -3315,10 +4529,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
     function addTextLayer(){
       // Use the main text as a starting point, but never copy its special counter token.
       // Counters are opt-in and belong to the selected layer only.
-      const sourceText=(textInput.value||'NEW TEXT').replace(/\\{counter\\}/gi,'').replace(/\\s{2,}/g,' ').trim();
-      const t=(sourceText||'NEW TEXT').slice(0,40);
+      const sourceText=(textInput.value||'NEW TEXT').replace(/\\\\{counter\\\\}/gi,'').trim();
+      const t=(sourceText||'NEW TEXT').slice(0,400);
       const item={id:nextDesignId++,type:'text',text:t,x:30,y:55,w:200,h:60,
-        color:'#f472b6',fontSize:36,opacity:1,anim:'anim-bounce',
+        color:'#f472b6',fontSize:36,opacity:1,anim:'anim-none',
         font:'font-space', style:'style-solid', weight:700,
         fontFamily:"'Space Grotesk', sans-serif",
         textBgColor:'#111827',textBgEnabled:false,textBgRadius:10,
@@ -3406,15 +4620,37 @@ If you want to offset all timestamps of a track such that the first one is zero,
       scheduleSave();
     });
     document.getElementById('layerTextInput')?.addEventListener('change',pushEditorHistory);
+    document.getElementById('layerTextCase')?.addEventListener('change',e=>{
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
+      it.textCase=e.target.value;
+      renderDesignItems(); pushEditorHistory(); scheduleSave();
+    });
     document.getElementById('layerAnim')?.addEventListener('change',e=>{
       const it=designItems.find(x=>x.id===selectedDesignId); if(!it) return;
-      it.anim=e.target.value; renderDesignItems(); pushEditorHistory();
+      it.anim=e.target.value; renderDesignItems(); pushEditorHistory(); scheduleSave();
     });
-    document.getElementById('layerFontSize')?.addEventListener('input',e=>{
-      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
-      it.fontSize=Math.max(12,Math.min(160,+e.target.value||36)); renderDesignItems();
+    const layerFontSizeInput = document.getElementById('layerFontSize');
+    layerFontSizeInput?.addEventListener('input', e => {
+      const it = designItems.find(x => x.id === selectedDesignId);
+      if (!it || it.type !== 'text') return;
+      // Do not force a fallback/clamp while the user is midway through typing.
+      if (e.target.value === '') return;
+      const typed = Number(e.target.value);
+      if (!Number.isFinite(typed)) return;
+      it.fontSize = Math.max(12, Math.min(160, typed));
+      renderDesignItems();
     });
-    document.getElementById('layerFontSize')?.addEventListener('change',pushEditorHistory);
+    layerFontSizeInput?.addEventListener('change', e => {
+      const it = designItems.find(x => x.id === selectedDesignId);
+      if (it && it.type === 'text') {
+        const value = Number(e.target.value);
+        it.fontSize = Math.max(12, Math.min(160, Number.isFinite(value) && e.target.value !== '' ? value : 36));
+        e.target.value = it.fontSize;
+        renderDesignItems();
+        scheduleSave();
+      }
+      pushEditorHistory();
+    });
     document.getElementById('layerFont')?.addEventListener('change',e=>{
       const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
       it.font=e.target.value;
@@ -3475,8 +4711,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
     document.getElementById('layerTextBgRadius')?.addEventListener('input',updateSelectedLayerTextBackground);
     document.getElementById('layerTextBgRadius')?.addEventListener('change',()=>{updateSelectedLayerTextBackground();pushEditorHistory();});
     document.getElementById('layerWeight')?.addEventListener('input',e=>{
-      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text') return;
-      it.weight=Math.max(100,Math.min(900,+e.target.value||700)); renderDesignItems();
+      const it=designItems.find(x=>x.id===selectedDesignId); if(!it||it.type!=='text'||e.target.value==='') return;
+      const typed=Number(e.target.value); if(!Number.isFinite(typed)) return;
+      it.weight=Math.max(100,Math.min(900,typed)); renderDesignItems();
     });
     document.getElementById('layerWeight')?.addEventListener('change',pushEditorHistory);
     function updateSelectedLayerMotion(key, val){
@@ -3538,7 +4775,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
         rot: (a.rot || 0) + (m.rot || 0),
         blur: (a.blur || 0) + (m.blur || 0),
         bright: a.bright == null ? 1 : a.bright,
-        hue: a.hue || 0
+        hue: a.hue || 0,
+        reveal: m.reveal == null ? 1 : m.reveal,
+        cursor: !!m.cursor
       };
     }
 
@@ -3597,11 +4836,15 @@ If you want to offset all timestamps of a track such that the first one is zero,
         const previewTextEl = it.type === 'text'
           ? Array.from(designLayers.querySelectorAll('.design-item')).find(el => el.dataset.id === String(it.id))
           : null;
-        const textBox = previewTextEl ? {
-          left: previewTextEl.offsetLeft,
-          top: previewTextEl.offsetTop,
-          width: previewTextEl.offsetWidth,
-          height: previewTextEl.offsetHeight
+        // Measure the live text layer in stage coordinates. offsetLeft/offsetTop can
+        // be relative to a different offset parent on responsive layouts, which made
+        // design text export at an incorrect position (or outside the PNG).
+        const previewRect = previewTextEl ? previewTextEl.getBoundingClientRect() : null;
+        const textBox = previewRect && previewRect.width > 0 && previewRect.height > 0 ? {
+          left: previewRect.left - sr.left,
+          top: previewRect.top - sr.top,
+          width: previewRect.width,
+          height: previewRect.height
         } : null;
         const textCenterX = textBox ? (textBox.left + textBox.width / 2) * kx : x + 6 * kx;
         const textCenterY = textBox ? (textBox.top + textBox.height / 2) * ky : y + 4 * ky;
@@ -3615,6 +4858,18 @@ If you want to offset all timestamps of a track such that the first one is zero,
           ctx.scale((s.scale || 1) * foreshorten, (s.scale || 1) * foreshorten);
           ctx.translate(-pivotX, -pivotY);
         }
+        // Keep reveal-style enter/exit effects (wipe, curtain, scanline, mask)
+        // consistent in MP4 as well as the live DOM preview.
+        if (s.reveal != null && s.reveal < 0.999) {
+          const revealWidth = Math.max(0, Math.min(1, s.reveal));
+          const clipX = it.type === 'text' && textBox ? textBox.left * kx : x;
+          const clipY = it.type === 'text' && textBox ? textBox.top * ky : y;
+          const clipW = it.type === 'text' && textBox ? textBox.width * kx : w;
+          const clipH = it.type === 'text' && textBox ? textBox.height * ky : h;
+          ctx.beginPath();
+          ctx.rect(clipX, clipY, clipW * revealWidth, clipH);
+          ctx.clip();
+        }
         ctx.fillStyle = it.color;
         if(it.type==='text'){
           let text = it.text || '';
@@ -3622,6 +4877,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
             const cc = it.counter || defaultLayerCounter();
             text = resolveCounterText(text, t || 0, cc);
           }
+          text = applyTextCase(text, it.textCase || 'none');
           const fs = (it.fontSize || 36) * kx;
           const ff = (typeof LAYER_FONT_CSS !== 'undefined' && LAYER_FONT_CSS[it.font]) || it.fontFamily || 'Space Grotesk, sans-serif';
           const wt = it.weight || 700;
@@ -3632,7 +4888,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
           const styleKey = it.style || 'style-solid';
           const spec = (typeof TEXT_STYLES !== 'undefined' && TEXT_STYLES[styleKey]) || null;
           const contentMax = textBox ? Math.max(fs, (textBox.width - 12) * kx) : sr.width * kx * 0.9;
-          const sourceLines = text.split(/\\r?\\n/);
+          const sourceLines = text.split(/\r?\n/);
           const lines = [];
           sourceLines.forEach(sourceLine => {
             const words = sourceLine.split(/\\s+/).filter(Boolean);
@@ -3783,6 +5039,12 @@ If you want to offset all timestamps of a track such that the first one is zero,
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(x, y, iw, ih, 3 * kx); else ctx.rect(x, y, iw, ih);
       ctx.clip();
+      // Apply reveal effects to the image's own bounds after its motion transform.
+      if (s.reveal != null && s.reveal < 0.999) {
+        ctx.beginPath();
+        ctx.rect(x, y, iw * Math.max(0, Math.min(1, s.reveal)), ih);
+        ctx.clip();
+      }
       ctx.drawImage(img, x, y, iw, ih);
       ctx.restore();
     }
@@ -3936,6 +5198,75 @@ If you want to offset all timestamps of a track such that the first one is zero,
       wordArt.style.top = top + 'px';
     }
 
+    function getPositionTargetKey(){
+      return selectedSceneLayer || 'mainText';
+    }
+    function getPositionTarget(){
+      const key=getPositionTargetKey();
+      if(key==='mainText') return wordArt;
+      if(key==='uploadedImage') return userImage;
+      if(key.startsWith('design:')) return designLayers.querySelector('.design-item[data-id="'+Number(key.slice(7))+'"]');
+      return wordArt;
+    }
+    function syncObjectPositionInputs(){
+      const xInput=document.getElementById('objectPosX'),yInput=document.getElementById('objectPosY');
+      if(!xInput||!yInput||document.activeElement===xInput||document.activeElement===yInput)return;
+      const el=getPositionTarget(),hint=document.getElementById('objectPositionHint');
+      if(!el||!el.isConnected||!stage.contains(el)){ if(hint)hint.textContent='Select an object on the canvas or in the Layers panel.'; return; }
+      const sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect();
+      xInput.value=(Math.round(((r.left-sr.left+r.width/2)/sr.width)*1000)/10).toString();
+      yInput.value=(Math.round(((r.top-sr.top+r.height/2)/sr.height)*1000)/10).toString();
+      if(hint)hint.textContent='Editing: '+sceneLayerLabel(getPositionTargetKey())+' · coordinates are measured from the canvas centre.';
+    }
+    function setSelectedObjectCenterPercent(xPercent,yPercent,record=true){
+      const key=getPositionTargetKey(),el=getPositionTarget();
+      if(!el||!el.isConnected||!stage.contains(el))return;
+      const stageW=stage.clientWidth,stageH=stage.clientHeight;
+      // Use untransformed layout dimensions. getBoundingClientRect() includes animation
+      // transforms (bounce/zoom/rotation), which can offset the object after alignment.
+      const objectW=el.offsetWidth,objectH=el.offsetHeight;
+      const left=(Number(xPercent)/100)*stageW-objectW/2;
+      const top=(Number(yPercent)/100)*stageH-objectH/2;
+      if(key==='mainText'){
+        setTextFree();
+        wordArt.style.left=left+'px';
+        wordArt.style.top=top+'px';
+      }else if(key==='uploadedImage'){
+        userImage.style.left=left+'px';
+        userImage.style.top=top+'px';
+      }else if(key.startsWith('design:')){
+        const item=designItems.find(it=>it.id===Number(key.slice(7)));
+        if(!item)return;
+        // Design item x/y are the top-left anchor in stage percentages.
+        item.x=(left/stageW)*100;
+        item.y=(top/stageH)*100;
+        renderDesignItems();
+      }
+      requestAnimationFrame(()=>{updatePositionMarker();updateSelectionFrame();syncObjectPositionInputs();});
+      scheduleSave();
+      if(record)pushEditorHistory();
+    }
+    function positionSelectedObject(pos){
+      const key=getPositionTargetKey(),el=getPositionTarget();
+      if(!el||!el.isConnected||!stage.contains(el))return;
+      const stageW=stage.clientWidth,stageH=stage.clientHeight;
+      const objectW=el.offsetWidth,objectH=el.offsetHeight,pad=16;
+      let cx=stageW/2,cy=stageH/2;
+      if(pos==='left')cx=pad+objectW/2;
+      else if(pos==='right')cx=stageW-pad-objectW/2;
+      else if(pos==='top')cy=pad+objectH/2;
+      else if(pos==='bottom')cy=stageH-pad-objectH/2;
+      setSelectedObjectCenterPercent(cx/stageW*100,cy/stageH*100);
+    }
+    ['objectPosX','objectPosY'].forEach(id=>{
+      const input=document.getElementById(id);
+      input?.addEventListener('change',()=>{
+        const x=Number(document.getElementById('objectPosX').value);
+        const y=Number(document.getElementById('objectPosY').value);
+        if(Number.isFinite(x)&&Number.isFinite(y))setSelectedObjectCenterPercent(x,y);
+      });
+    });
+
     // Weight ranges actually loaded from Google Fonts (other fonts have a single weight)
     const WEIGHT_RANGES = {
       'font-space': [300, 700], 'font-orbitron': [400, 900], 'font-oswald': [200, 700],
@@ -3995,14 +5326,23 @@ If you want to offset all timestamps of a track such that the first one is zero,
       updateWeightUI(font);
 
       const glyphs = document.createElement('span');
+      glyphs.style.textTransform = document.getElementById('mainTextCase')?.value || 'none';
       glyphs.className = `wordart-glyphs ${style}` + (anim === 'anim-gradient-shift' ? ' anim-gradient-shift' : '');
       if (ctrOn()) {
         const lay = ctrLayout(), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         glyphs.innerHTML = esc(lay.pre) + lay.fin.split('').map(ch => `<span>${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('') + esc(lay.post);
       } else if (anim === 'anim-wave') {
-        glyphs.innerHTML = text.split('').map((ch, i) =>
-          `<span style="animation-delay:${i * 0.05}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
-        ).join('');
+        // Keep explicit newlines as real line breaks while animating each visible glyph.
+        let glyphIndex = 0;
+        text.split(/\\r?\\n/).forEach((line, lineIndex) => {
+          if (lineIndex) glyphs.appendChild(document.createElement('br'));
+          Array.from(line).forEach(ch => {
+            const span = document.createElement('span');
+            span.style.animationDelay = `${glyphIndex++ * 0.05}s`;
+            span.textContent = ch;
+            glyphs.appendChild(span);
+          });
+        });
       } else {
         glyphs.textContent = text;
       }
@@ -4021,6 +5361,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
       applyTextRotation();
       updateVideoHint();
     }
+
+    document.getElementById('mainTextCase')?.addEventListener('change',()=>{
+      updateText(); pushEditorHistory(); scheduleSave();
+    });
 
     function applyTextRotation() { wordArt.style.transform = wordArt.classList.contains("free-pos") ? "none" : "translate(-50%, -50%)"; wordArt.style.opacity = "1"; }
 
@@ -4197,9 +5541,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
     wordArt.addEventListener('pointerup', () => { draggingText = false; hideGuides(); updatePositionMarker(); });
     wordArt.addEventListener('pointercancel', () => { draggingText = false; hideGuides(); updatePositionMarker(); });
 
-    // Position buttons
+    // Position buttons align whichever canvas object is currently selected.
     document.querySelectorAll('[data-pos]').forEach(btn => {
-      btn.addEventListener('click', () => positionText(btn.dataset.pos));
+      btn.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        positionSelectedObject(btn.dataset.pos);
+      });
     });
 
     // ----- Image dragging -----
@@ -4441,36 +5789,70 @@ If you want to offset all timestamps of a track such that the first one is zero,
     };
 
     // Reads the real line breaks and character positions of the text from the preview
+    function applyTextCase(str, mode) {
+      str = str == null ? '' : String(str);
+      mode = mode || 'none';
+      if (mode === 'uppercase') return str.toUpperCase();
+      if (mode === 'lowercase') return str.toLowerCase();
+      if (mode === 'capitalize') {
+        // Match CSS text-transform: capitalize (uppercase word starts without
+        // forcibly lowercasing the rest of the user's original casing).
+        return str.replace(/(^|[^\p{L}\p{N}])([\p{L}])/gu, (_, boundary, first) => boundary + first.toUpperCase());
+      }
+      return str;
+    }
+
     function measureTextLines(el) {
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      // Read both text nodes and BR elements. Wave animation wraps characters
+      // in spans and uses BR nodes for explicit user-entered line breaks.
+      const walker = document.createTreeWalker(
+        el,
+        NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT
+      );
       const range = document.createRange();
       const lines = [];
-      let node, nodeIdx = -1;
+      let node, nodeIdx = -1, forceNextLine = false;
+
       while ((node = walker.nextNode())) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.tagName === 'BR') forceNextLine = true;
+          continue;
+        }
+
         nodeIdx++;
-        const s = node.nodeValue;
-        for (let i = 0; i < s.length; i++) {
-          let ch = s[i];
+        const value = node.nodeValue || '';
+        for (let i = 0; i < value.length; i++) {
+          const originalChar = value[i];
+          if (originalChar === '\n' || originalChar === '\r') {
+            forceNextLine = true;
+            continue;
+          }
+
           range.setStart(node, i);
           range.setEnd(node, i + 1);
           const rects = range.getClientRects();
           if (!rects.length || rects[0].height === 0) continue;
-          const r = rects[0];
-          if (ch === '\u00a0' || ch === '\n' || ch === '\r') ch = ' ';
-          const cy = r.top + r.height / 2;
+
+          const rect = rects[0];
+          const ch = originalChar === '\u00a0' ? ' ' : originalChar;
+          const cy = rect.top + rect.height / 2;
           let line = lines[lines.length - 1];
-          if (!line || Math.abs(cy - line.cy) > r.height * 0.5) {
-            line = { text: '', left: r.left, right: r.right, cy, chars: [] };
+
+          if (forceNextLine || !line || Math.abs(cy - line.cy) > rect.height * 0.5) {
+            line = { text: '', left: rect.left, right: rect.right, cy, chars: [] };
             lines.push(line);
+            forceNextLine = false;
           }
+
           line.text += ch;
-          line.chars.push({ ch, left: r.left, idx: nodeIdx });
-          line.left = Math.min(line.left, r.left);
-          line.right = Math.max(line.right, r.right);
+          line.chars.push({ ch, left: rect.left, idx: nodeIdx });
+          line.left = Math.min(line.left, rect.left);
+          line.right = Math.max(line.right, rect.right);
         }
       }
-      lines.forEach(l => { l.text = l.text.replace(/\s+$/, ''); });
-      return lines.filter(l => l.text.length);
+
+      lines.forEach(line => { line.text = line.text.replace(/\s+$/, ''); });
+      return lines.filter(line => line.text.length);
     }
 
     // ---------- Animation model (mirrors the CSS keyframes, evaluated at any time t) ----------
@@ -4570,6 +5952,61 @@ If you want to offset all timestamps of a track such that the first one is zero,
         if (effect === 'blur') { s.opacity = e; s.blur = 12 * (1 - e); }
         if (effect === 'rotate') { s.rot = -35 * (1 - e); s.scale = 0.75 + 0.25 * e; }
         if (effect === 'flip') { s.rot = 0; s.scale = 0.2 + 0.8 * e; }
+        if (effect === 'drift') { s.tx = 150 * (1-e); s.ty = -48 * (1-e); s.rot = -7 * (1-e); s.opacity=e; }
+        if (effect === 'elastic') { s.scale = 0.28 + 0.72 * easeOutBack(p); s.opacity=e; }
+        if (effect === 'spiral') { s.scale = 0.12 + 0.88*e; s.rot = -170*(1-e); s.opacity=e; }
+        if (effect === 'whip') { s.tx = 260*(1-e); s.rot = -16*(1-e); s.scale=.92+.08*e; s.opacity=e; }
+        if (effect === 'orbit') { s.tx = Math.cos(p*Math.PI*1.5)*90*(1-e); s.ty = 70*(1-e); s.rot=-100*(1-e); s.scale=.72+.28*e; s.opacity=e; }
+        if (effect === 'glide') { s.tx=85*(1-e); s.scale=.94+.06*e; s.opacity=e; }
+        if (effect === 'bounce') { s.ty=-85*(1-e); s.scale=.82+.18*easeOutBack(p); s.opacity=e; }
+        if (effect === 'snap') { s.scale=.12+.88*easeOutBack(p); s.opacity=e; }
+        if (effect === 'swing') { s.rot=-58*(1-e); s.tx=-28*(1-e); s.opacity=e; }
+        if (effect === 'focus') { s.blur=24*(1-e); s.scale=1.14-.14*e; s.opacity=e; }
+        if (effect === 'curtain') { s.reveal=e; s.opacity=1; }
+        if (effect === 'corkscrew') { s.tx=105*(1-e); s.ty=42*(1-e); s.rot=-540*(1-e); s.scale=.35+.65*e; s.opacity=e; }
+        if (effect === 'drop') { s.ty=-175*(1-e); s.rot=8*(1-e); s.scale=.9+.1*e; s.opacity=e; }
+        if (effect === 'rise') { s.ty=175*(1-e); s.rot=-6*(1-e); s.scale=.92+.08*e; s.opacity=e; }
+        if (effect === 'diagonal') { s.tx=190*(1-e); s.ty=-115*(1-e); s.rot=-9*(1-e); s.opacity=e; }
+        if (effect === 'slingshot') { s.tx=-230*(1-e); s.scale=.42+.58*easeOutBack(p); s.opacity=e; }
+        if (effect === 'fold') { s.rot=-88*(1-e); s.scale=.55+.45*e; s.opacity=e; }
+        if (effect === 'teleport') { s.blur=28*(1-e); s.scale=.18+.82*e; s.rot=18*(1-e); s.opacity=e; }
+        if (effect === 'bounce-wide') { s.ty=-145*(1-e); s.scale=.72+.28*easeOutBack(p); s.opacity=e; }
+        if (effect === 'zoom-blur') { s.scale=.18+.82*e; s.blur=20*(1-e); s.opacity=e; }
+        if (effect === 'letter-spin') { s.rot=-360*(1-e); s.scale=.65+.35*e; s.opacity=e; }
+        if (effect === 'tumble') { s.rot=-300*(1-e); s.tx=95*(1-e); s.ty=-75*(1-e); s.scale=.55+.45*e; s.opacity=e; }
+        if (effect === 'pendulum') { s.rot=-82*(1-e); s.ty=-35*(1-e); s.opacity=e; }
+        if (effect === 'boomerang') { s.tx=240*Math.pow(1-e,2); s.ty=-65*(1-e); s.rot=-24*(1-e); s.opacity=e; }
+        if (effect === 'rocket') { s.ty=260*(1-e); s.scale=.72+.28*e; s.opacity=e; }
+        if (effect === 'cork-pop') { s.rot=-720*(1-e); s.scale=.08+.92*easeOutBack(p); s.opacity=e; }
+        if (effect === 'vanish') { s.blur=34*(1-e); s.scale=1.7-.7*e; s.opacity=e; }
+        if (effect === 'stretch') { s.scale=.08+.92*e; s.ty=-22*(1-e); s.opacity=e; }
+        if (effect === 'squash') { s.scale=.25+.75*easeOutBack(p); s.opacity=e; }
+        if (effect === 'bounce-drop') { s.ty=-230*(1-e); s.scale=.8+.2*easeOutBack(p); s.opacity=e; }
+        if (effect === 'rise-spin') { s.ty=180*(1-e); s.rot=260*(1-e); s.scale=.6+.4*e; s.opacity=e; }
+        if (effect === 'vortex') { s.rot=-900*(1-e); s.scale=.04+.96*e; s.opacity=e; }
+        if (effect === 'diagonal-flip') { s.tx=150*(1-e); s.ty=130*(1-e); s.rot=-180*(1-e); s.scale=.65+.35*e; s.opacity=e; }
+        if (effect === 'zoom-through') { s.scale=2.8-1.8*e; s.blur=16*(1-e); s.opacity=e; }
+        if (effect === 'scanline') { s.reveal=e; s.ty=24*(1-e); s.opacity=1; }
+        if (effect === 'curtain-up') { s.reveal=e; s.ty=28*(1-e); s.opacity=1; }
+        if (effect === 'curtain-down') { s.reveal=e; s.ty=-28*(1-e); s.opacity=1; }
+        if (effect === 'split') { s.scale=.82+.18*e; s.rotY=0; s.reveal=e; s.opacity=1; }
+        if (effect === 'pulse-pop') { s.scale=.15+.85*easeOutBack(p); s.opacity=e; }
+        if (effect === 'wave-zoom') { s.ty=38*(1-e); s.scale=.45+.55*e; s.rot=-12*(1-e); s.opacity=e; }
+        if (effect === 'magnetic') { s.tx= Math.sin(p*Math.PI*2)*42*(1-e); s.ty=-90*(1-e); s.scale=.55+.45*e; s.opacity=e; }
+        if (effect === 'prism') { s.rot=-240*(1-e); s.scale=.2+.8*e; s.blur=9*(1-e); s.opacity=e; }
+        if (effect === 'ripple') { s.scale=.55+.45*e; s.blur=18*(1-e); s.opacity=e; s.ty=18*(1-e); }
+        if (effect === 'shutter') { s.scale=.18+.82*e; s.rot=90*(1-e); s.opacity=e; }
+        if (effect === 'pixel-burst') { s.scale=.12+.88*e; s.rot=110*(1-e); s.blur=10*(1-e); s.opacity=e; }
+        if (effect === 'glitch-burst') { s.tx=Math.sin(p*34)*24*(1-e); s.ty=Math.cos(p*27)*12*(1-e); s.rot=8*(1-e); s.blur=4*(1-e); s.opacity=e; }
+        if (effect === 'flash') { s.scale=.7+.3*e; s.blur=15*(1-e); s.opacity=Math.min(1,p*3); }
+        if (effect === 'elastic-slide') { s.tx=180*(1-e); s.scale=.88+.12*easeOutBack(p); s.opacity=e; }
+        if (effect === 'cube-roll') { s.tx=130*(1-e); s.rot=-90*(1-e); s.scale=.72+.28*e; s.opacity=e; }
+        if (effect === 'paper-fold') { s.rot=-125*(1-e); s.scale=.62+.38*e; s.blur=3*(1-e); s.opacity=e; }
+        if (effect === 'mask-reveal') { s.reveal=e; s.scale=.96+.04*e; s.opacity=1; }
+        if (effect === 'spotlight') { s.scale=1.35-.35*e; s.blur=22*(1-e); s.opacity=e; }
+        if (effect === 'confetti') { s.tx=Math.sin(p*13)*70*(1-e); s.ty=-150*(1-e); s.rot=540*(1-e); s.scale=.35+.65*e; s.opacity=e; }
+        if (effect === 'pendulum-arc') { s.rot=-115*(1-e); s.tx=45*(1-e); s.ty=-45*(1-e); s.scale=.86+.14*e; s.opacity=e; }
+        if (effect === 'zoom-snap') { s.scale=2.2-1.2*easeOutBack(p); s.blur=12*(1-e); s.opacity=e; }
       } else {
         const q = 1 - e;
         s.opacity = effect === 'fade' ? q : Math.max(0, 1 - p * 1.8);
@@ -4581,6 +6018,61 @@ If you want to offset all timestamps of a track such that the first one is zero,
         if (effect === 'blur') { s.opacity = q; s.blur = 12 * e; }
         if (effect === 'rotate') { s.rot = 35 * e; s.scale = 1 - 0.25 * e; }
         if (effect === 'flip') s.scale = 1 - 0.8 * e;
+        if (effect === 'drift') { s.tx=-150*e; s.ty=48*e; s.rot=7*e; s.opacity=1-e; }
+        if (effect === 'elastic') { s.scale=1-.72*e; s.opacity=1-e; }
+        if (effect === 'spiral') { s.scale=1-.88*e; s.rot=170*e; s.opacity=1-e; }
+        if (effect === 'whip') { s.tx=-260*e; s.rot=16*e; s.scale=1-.08*e; s.opacity=1-e; }
+        if (effect === 'orbit') { s.tx=-Math.cos(p*Math.PI*1.5)*90*e; s.ty=-70*e; s.rot=100*e; s.scale=1-.28*e; s.opacity=1-e; }
+        if (effect === 'glide') { s.tx=-85*e; s.scale=1-.06*e; s.opacity=1-e; }
+        if (effect === 'bounce') { s.ty=85*e; s.scale=1-.18*e; s.opacity=1-e; }
+        if (effect === 'snap') { s.scale=1-.88*e; s.opacity=1-e; }
+        if (effect === 'swing') { s.rot=58*e; s.tx=28*e; s.opacity=1-e; }
+        if (effect === 'focus') { s.blur=24*e; s.scale=1+.14*e; s.opacity=1-e; }
+        if (effect === 'curtain') { s.reveal=1-e; s.opacity=1; }
+        if (effect === 'corkscrew') { s.tx=-105*e; s.ty=-42*e; s.rot=540*e; s.scale=1-.65*e; s.opacity=1-e; }
+        if (effect === 'drop') { s.ty=175*e; s.rot=-8*e; s.scale=1-.1*e; s.opacity=1-e; }
+        if (effect === 'rise') { s.ty=-175*e; s.rot=6*e; s.scale=1-.08*e; s.opacity=1-e; }
+        if (effect === 'diagonal') { s.tx=-190*e; s.ty=115*e; s.rot=9*e; s.opacity=1-e; }
+        if (effect === 'slingshot') { s.tx=230*e; s.scale=1-.58*e; s.opacity=1-e; }
+        if (effect === 'fold') { s.rot=88*e; s.scale=1-.45*e; s.opacity=1-e; }
+        if (effect === 'teleport') { s.blur=28*e; s.scale=1-.82*e; s.rot=-18*e; s.opacity=1-e; }
+        if (effect === 'bounce-wide') { s.ty=145*e; s.scale=1-.28*e; s.opacity=1-e; }
+        if (effect === 'zoom-blur') { s.scale=1-.82*e; s.blur=20*e; s.opacity=1-e; }
+        if (effect === 'magnetic') { s.tx=-Math.sin(p*Math.PI*2)*42*e; s.ty=90*e; s.scale=1-.45*e; s.opacity=1-e; }
+        if (effect === 'prism') { s.rot=240*e; s.scale=1-.8*e; s.blur=9*e; s.opacity=1-e; }
+        if (effect === 'ripple') { s.scale=1+.65*e; s.blur=18*e; s.opacity=1-e; s.ty=-18*e; }
+        if (effect === 'shutter') { s.scale=1-.82*e; s.rot=-90*e; s.opacity=1-e; }
+        if (effect === 'pixel-burst') { s.scale=1-.88*e; s.rot=-110*e; s.blur=10*e; s.opacity=1-e; }
+        if (effect === 'glitch-burst') { s.tx=-Math.sin(p*34)*24*e; s.ty=-Math.cos(p*27)*12*e; s.rot=-8*e; s.blur=4*e; s.opacity=1-e; }
+        if (effect === 'flash') { s.scale=1+.3*e; s.blur=15*e; s.opacity=1-p; }
+        if (effect === 'elastic-slide') { s.tx=-180*e; s.scale=1-.12*e; s.opacity=1-e; }
+        if (effect === 'cube-roll') { s.tx=-130*e; s.rot=90*e; s.scale=1-.28*e; s.opacity=1-e; }
+        if (effect === 'paper-fold') { s.rot=125*e; s.scale=1-.38*e; s.blur=3*e; s.opacity=1-e; }
+        if (effect === 'mask-reveal') { s.reveal=1-e; s.scale=1-.04*e; s.opacity=1; }
+        if (effect === 'spotlight') { s.scale=1+.35*e; s.blur=22*e; s.opacity=1-e; }
+        if (effect === 'confetti') { s.tx=-Math.sin(p*13)*70*e; s.ty=150*e; s.rot=-540*e; s.scale=1-.65*e; s.opacity=1-e; }
+        if (effect === 'pendulum-arc') { s.rot=115*e; s.tx=-45*e; s.ty=45*e; s.scale=1-.14*e; s.opacity=1-e; }
+        if (effect === 'zoom-snap') { s.scale=1+1.2*e; s.blur=12*e; s.opacity=1-e; }
+        if (effect === 'letter-spin') { s.rot=360*e; s.scale=1-.35*e; s.opacity=1-e; }
+        if (effect === 'tumble') { s.rot=300*e; s.tx=-95*e; s.ty=75*e; s.scale=1-.45*e; s.opacity=1-e; }
+        if (effect === 'pendulum') { s.rot=82*e; s.ty=35*e; s.opacity=1-e; }
+        if (effect === 'boomerang') { s.tx=-240*Math.pow(e,2); s.ty=65*e; s.rot=24*e; s.opacity=1-e; }
+        if (effect === 'rocket') { s.ty=-260*e; s.scale=1-.28*e; s.opacity=1-e; }
+        if (effect === 'cork-pop') { s.rot=720*e; s.scale=1-.92*e; s.opacity=1-e; }
+        if (effect === 'vanish') { s.blur=34*e; s.scale=1+.7*e; s.opacity=1-e; }
+        if (effect === 'stretch') { s.scale=1-.92*e; s.ty=22*e; s.opacity=1-e; }
+        if (effect === 'squash') { s.scale=1-.75*e; s.opacity=1-e; }
+        if (effect === 'bounce-drop') { s.ty=230*e; s.scale=1-.2*e; s.opacity=1-e; }
+        if (effect === 'rise-spin') { s.ty=-180*e; s.rot=-260*e; s.scale=1-.4*e; s.opacity=1-e; }
+        if (effect === 'vortex') { s.rot=900*e; s.scale=1-.96*e; s.opacity=1-e; }
+        if (effect === 'diagonal-flip') { s.tx=-150*e; s.ty=-130*e; s.rot=180*e; s.scale=1-.35*e; s.opacity=1-e; }
+        if (effect === 'zoom-through') { s.scale=1+1.8*e; s.blur=16*e; s.opacity=1-e; }
+        if (effect === 'scanline') { s.reveal=1-e; s.ty=-24*e; s.opacity=1; }
+        if (effect === 'curtain-up') { s.reveal=1-e; s.ty=-28*e; s.opacity=1; }
+        if (effect === 'curtain-down') { s.reveal=1-e; s.ty=28*e; s.opacity=1; }
+        if (effect === 'split') { s.scale=1-.18*e; s.reveal=1-e; s.opacity=1; }
+        if (effect === 'pulse-pop') { s.scale=1-.85*e; s.opacity=1-e; }
+        if (effect === 'wave-zoom') { s.ty=-38*e; s.scale=1-.55*e; s.rot=12*e; s.opacity=1-e; }
       }
       return s;
     }
@@ -4597,13 +6089,16 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
     function applyMotionToEl(el, s, baseOpacity) {
       if (!el) return;
+      const state = s || {};
       const bo = baseOpacity == null ? 1 : baseOpacity;
-      el.style.opacity = String(s.opacity * bo);
-      el.style.translate = `${s.tx}px ${s.ty}px`;
-      el.style.scale = String(s.scale);
-      el.style.rotate = `${s.rot}deg`;
-      // keep existing filter effects if any (blur motion overrides temporarily)
-      if (s.blur) el.style.filter = `blur(${s.blur}px)`;
+      el.style.opacity = String((state.opacity == null ? 1 : state.opacity) * bo);
+      el.style.translate = `${Number(state.tx) || 0}px ${Number(state.ty) || 0}px`;
+      el.style.scale = String(state.scale == null ? 1 : state.scale);
+      el.style.rotate = `${Number(state.rot) || 0}deg`;
+      el.style.filter = state.blur ? `blur(${state.blur}px)` : '';
+      el.style.clipPath = state.reveal != null && state.reveal < 0.999
+        ? `inset(0 ${(1 - Math.max(0, state.reveal)) * 100}% 0 0)` : '';
+      el.dataset.motionCursor = state.cursor ? '1' : '0';
     }
 
     let motionPreviewStart = performance.now();
@@ -4624,36 +6119,25 @@ If you want to offset all timestamps of a track such that the first one is zero,
       const mainDis = mainDisappearAt ? parseFloat(mainDisappearAt.value) || 0 : 0;
       if (mainDis > 0 && t >= mainDis) s.opacity = 0;
       if (window.__ctrFreeze) { motionRaf = requestAnimationFrame(applyMotionPreview); return; }
-      wordArt.style.opacity = String(s.opacity);
-      wordArt.style.translate = `${s.tx}px ${s.ty}px`;
-      wordArt.style.scale = String(s.scale);
-      wordArt.style.rotate = `${s.rot}deg`;
-      wordArt.style.filter = s.blur ? `blur(${s.blur}px)` : '';
-      wordArt.style.clipPath = s.reveal < 0.999 ? `inset(0 ${(1 - s.reveal) * 100}% 0 0)` : '';
-      wordArt.dataset.motionCursor = s.cursor ? '1' : '0';
+      applyMotionToEl(wordArt, s, 1);
 
-      // uploaded image
+      // Main uploaded image: always write a complete state so switching Playback
+      // to None cannot leave stale transforms or opacity behind.
       if (imgDataUrl && userImage.style.display !== 'none') {
         const imMode = imgMotionMode ? imgMotionMode.value : 'none';
-        if (imMode && imMode !== 'none') {
-          const is = motionStateFrom(t, {
-            mode: imMode,
-            enter: imgEnterEffect ? imgEnterEffect.value : 'fade',
-            exit: imgExitEffect ? imgExitEffect.value : 'fade',
-            dur: imgMotionDur ? imgMotionDur.value : 1.2,
-            hold: 1,
-            delay: imgMotionDelay ? imgMotionDelay.value : 0
-          });
-          const imgDis = imgDisappearAt ? parseFloat(imgDisappearAt.value) || 0 : 0;
-          if (imgDis > 0 && t >= imgDis) is.opacity = 0;
-          const baseOp = (parseFloat(imgOpacity.value) || 100) / 100;
-          applyMotionToEl(userImage, is, baseOp);
-        } else {
-          const imgDis = imgDisappearAt ? parseFloat(imgDisappearAt.value) || 0 : 0;
-          if (imgDis > 0) {
-            userImage.style.opacity = (t >= imgDis) ? '0' : String((parseFloat(imgOpacity.value) || 100) / 100);
-          }
-        }
+        const is = (imMode && imMode !== 'none') ? motionStateFrom(t, {
+          mode: imMode,
+          enter: imgEnterEffect ? imgEnterEffect.value : 'fade',
+          exit: imgExitEffect ? imgExitEffect.value : 'fade',
+          dur: imgMotionDur ? imgMotionDur.value : 1.2,
+          hold: 1,
+          delay: imgMotionDelay ? imgMotionDelay.value : 0
+        }) : { opacity: 1, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0, reveal: 1, cursor: false };
+        const imgDis = imgDisappearAt ? parseFloat(imgDisappearAt.value) || 0 : 0;
+        if (imgDis > 0 && t >= imgDis) is.opacity = 0;
+        const rawOpacity = parseFloat(imgOpacity.value);
+        const baseOp = Number.isFinite(rawOpacity) ? Math.max(0, Math.min(100, rawOpacity)) / 100 : 1;
+        applyMotionToEl(userImage, is, baseOp);
       }
 
       // design layers with motion + disappear
@@ -4669,11 +6153,10 @@ If you want to offset all timestamps of a track such that the first one is zero,
           dur: it.motionDur || 1.2,
           hold: 1,
           delay: it.motionDelay || 0
-        }) : { opacity: 1, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0 };
+        }) : { opacity: 1, tx: 0, ty: 0, scale: 1, rot: 0, blur: 0, reveal: 1, cursor: false };
         if (it.disappearAt > 0 && t >= it.disappearAt) ls.opacity = 0;
-        if (hasMotion || it.disappearAt > 0) {
-          applyMotionToEl(el, ls, it.opacity == null ? 1 : it.opacity);
-        }
+        const layerOpacity = it.opacity == null ? 1 : Math.max(0, Math.min(1, Number(it.opacity)));
+        applyMotionToEl(el, ls, Number.isFinite(layerOpacity) ? layerOpacity : 1);
       });
 
       try { ctrPreviewFrame(t); } catch (e) { console.warn(e); }
@@ -4708,7 +6191,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
       'anim-swing':          { dur: 2.5,  ease: 'ease-in-out', kf: [[0, { rot: -4 }], [0.5, { rot: 4 }], [1, { rot: -4 }]] },
       'anim-heartbeat':      { dur: 1.4,  ease: 'ease-in-out', kf: [[0, { scale: 1 }], [0.15, { scale: 1.12 }], [0.3, { scale: 1 }], [0.45, { scale: 1.08 }], [1, { scale: 1 }]] },
       'anim-blur':           { dur: 3,    ease: 'ease-in-out', filter: true, kf: [[0, { blur: 0 }], [0.5, { blur: 2.5 }], [1, { blur: 0 }]] },
-      'anim-slide':          { dur: 3,    ease: 'ease-in-out', kf: [[0, { tx: 0 }], [0.5, { tx: 12 }], [1, { tx: 0 }]] }
+      'anim-slide':          { dur: 3,    ease: 'ease-in-out', kf: [[0, { tx: 0 }], [0.5, { tx: 12 }], [1, { tx: 0 }]] },
+      'anim-rotating-word':  { dur: 3.6,  ease: 'ease-in-out', kf: [[0, { flip: 0 }], [0.42, { flip: 180 }], [0.5, { flip: 180 }], [1, { flip: 360 }]] }
     };
 
     function animState(key, t) {
@@ -4760,11 +6244,22 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
       const raw = measureTextLines(wordArt);
       if (!raw.length) return null;
-      const lineItems = raw.map(l => ({ t: l.text, x: (l.left - sr.left) * kx, y: (l.cy - sr.top) * ky + adj }));
+      const caseMode = document.getElementById('mainTextCase')?.value || 'none';
+      const lineItems = raw.map(l => ({ t: applyTextCase(l.text, caseMode), x: (l.left - sr.left) * kx, y: (l.cy - sr.top) * ky + adj }));
       const charItems = [];
-      raw.forEach(l => l.chars.forEach(c => {
-        if (c.ch.trim()) charItems.push({ t: c.ch, x: (c.left - sr.left) * kx, y: (l.cy - sr.top) * ky + adj, idx: c.idx });
-      }));
+      raw.forEach(l => {
+        // Apply case to the complete line before splitting into animated glyphs.
+        // Applying 'capitalize' to each individual character incorrectly made
+        // every character uppercase in exported wave/counter text.
+        const casedChars = Array.from(applyTextCase(l.text, caseMode));
+        let visibleIndex = 0;
+        l.chars.forEach(c => {
+          if (!c.ch.trim()) { visibleIndex++; return; }
+          const glyph = casedChars[visibleIndex] ?? applyTextCase(c.ch, caseMode);
+          charItems.push({ t: glyph, x: (c.left - sr.left) * kx, y: (l.cy - sr.top) * ky + adj, idx: c.idx });
+          visibleIndex++;
+        });
+      });
 
       // Pick style (same logic as updateText)
       const mode = textColorMode ? textColorMode.value : 'style';
@@ -4970,11 +6465,34 @@ If you want to offset all timestamps of a track such that the first one is zero,
         await drawBackground(ctx, w, h, kx);
         const transparent = document.getElementById('transparentBg')?.checked;
         if (transparent) ctx.clearRect(0, 0, w, h);
+        // Reconcile the saved layer stack with every layer that currently exists.
+        // This prevents newly-added or restored objects from being silently omitted
+        // when the stored sceneLayerOrder is stale or incomplete.
         ensureSceneLayerOrder();
-        for (const key of sceneLayerOrder) {
-          if (key === 'uploadedImage') await drawUserImage(ctx, sr, kx, ky);
-          else if (key === 'mainText' && showTextToggle.checked) await drawText(ctx, sr, kx, ky);
-          else if (key.startsWith('design:')) drawDesignItems(ctx, sr, kx, ky, 0, key.slice(7));
+        const pngLayerOrder = [...sceneLayerOrder];
+        liveSceneLayerKeys().forEach(key => {
+          if (!pngLayerOrder.includes(key)) pngLayerOrder.push(key);
+        });
+
+        // Design images may still be loading when the user clicks Download PNG.
+        // Resolve them before drawing so every visible object is included.
+        await Promise.all(designItems
+          .filter(it => it.type === 'image' && it.src && !it._img)
+          .map(async it => {
+            try { it._img = await loadImg(it.src); }
+            catch (e) { console.warn('Could not load a design image for PNG export:', e); }
+          }));
+
+        for (const key of pngLayerOrder) {
+          if (key === 'uploadedImage') {
+            // Use the same rest-position-aware renderer as the video exporter;
+            // getBoundingClientRect alone can include CSS animation offsets.
+            await drawUserImageAt(ctx, sr, kx, ky, 0);
+          } else if (key === 'mainText' && showTextToggle.checked) {
+            await drawText(ctx, sr, kx, ky);
+          } else if (key.startsWith('design:')) {
+            drawDesignItems(ctx, sr, kx, ky, 0, key.slice(7));
+          }
         }
 
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
@@ -5209,7 +6727,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
           const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
-          link.download = `wordart-${w}x${h}-${p.fps}fps-${Date.now()}.mp4`;
+          const sceneName = (pagesReady && pages[currentPageIdx]?.name ? pages[currentPageIdx].name : 'scene')
+            .normalize('NFKD').replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'scene';
+          link.download = `wordart-${sceneName}-${w}x${h}-${p.fps}fps-${Date.now()}.mp4`;
           link.href = url;
           document.body.appendChild(link);
           link.click();
@@ -5793,6 +7313,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       return {
         ctr: ctrGet(),
         text: textInput.value,
+        mainTextCase: document.getElementById('mainTextCase')?.value || 'none',
         showText: showTextToggle.checked,
         font: fontSelect.value,
         style: styleSelect.value,
@@ -5859,24 +7380,16 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
     function saveState() {
       try {
+        // Keep the full state, including embedded images and custom fonts.
+        // Never silently strip assets: report quota errors instead.
         const state = collectState();
-        // Avoid huge storage errors - if image is too big, skip it
-        const json = JSON.stringify(state);
-        if (json.length > 4_500_000) {
-          state.imgDataUrl = null;
-          state.bgImageDataUrl = null;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          const hint = document.getElementById('saveHint');
-          if (hint) hint.textContent = 'Saved (image skipped - too large)';
-        } else {
-          localStorage.setItem(STORAGE_KEY, json);
-          const hint = document.getElementById('saveHint');
-          if (hint) hint.textContent = 'Autosaved locally';
-        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const hint = document.getElementById('saveHint');
+        if (hint) hint.textContent = 'Autosaved locally';
       } catch (e) {
         console.warn('Save failed', e);
         const hint = document.getElementById('saveHint');
-        if (hint) hint.textContent = 'Could not save (storage full?)';
+        if (hint) hint.textContent = 'Could not save all data locally (storage limit reached)';
       }
     }
 
@@ -5896,6 +7409,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
         if (!s || typeof s !== 'object') return false;
 
         if (s.text != null) textInput.value = s.text;
+        if (s.mainTextCase && document.getElementById('mainTextCase')) document.getElementById('mainTextCase').value=s.mainTextCase;
         showTextToggle.checked = s.showText !== false;
         ctrSet(s.ctr);
         if (s.font) fontSelect.value = s.font;
@@ -6052,40 +7566,54 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
     function exportProject() {
       try {
-        // The project file is a complete portable snapshot: image data URLs and
-        // custom-font data stay embedded. Only runtime Image instances (_img)
-        // are omitted; they are rebuilt from each layer's saved src on import.
-        const portableState = JSON.parse(JSON.stringify(collectState(), (key, value) => {
-          if (key === '_img') return undefined;
-          return value;
-        }));
+        // Flush the latest editor and scene state before building the portable file.
+        saveState();
+        if (typeof savePagesStorage === 'function') savePagesStorage();
+        // Persist the live canvas into its page before taking the portable snapshot.
+        const activeState = collectState();
+        const allPages = (typeof pages !== 'undefined' && pages.length)
+          ? pages.map((page, index) => ({
+              id: page.id || ('pg_' + index),
+              name: page.name || ('Scene ' + (index + 1)),
+              state: index === currentPageIdx ? activeState : page.state,
+              transition: page.transition || 'none'
+            }))
+          : [{ id: 'pg_1', name: 'Scene 1', state: activeState }];
+        const clean = value => JSON.parse(JSON.stringify(value, (key, item) => key === '_img' ? undefined : item));
+        const portablePages = clean(allPages);
+        const portableState = clean(activeState);
         const project = {
           format: PROJECT_FORMAT,
           version: PROJECT_VERSION,
           exportedAt: new Date().toISOString(),
+          currentPageIdx: Math.max(0, Math.min(Number(currentPageIdx) || 0, portablePages.length - 1)),
+          pages: portablePages,
+          workspace: {
+            compileSecsPerPage: document.getElementById('compileSecsPerPage')?.value || '3',
+            compileFps: document.getElementById('compileFps')?.value || '30'
+          },
           contents: {
+            pages: portablePages.length,
             backgroundImage: !!portableState.bgImageDataUrl,
             foregroundImage: !!portableState.imgDataUrl,
             designElements: Array.isArray(portableState.designItems) ? portableState.designItems.length : 0,
             embeddedCustomFont: !!portableState.customFontData
           },
+          // Keep state for compatibility with older project readers.
           state: portableState
         };
-        const json = JSON.stringify(project, null, 2);
-        const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+        const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const slug = (textInput.value || 'project').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase().slice(0, 40) || 'project';
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'wordart-' + slug + '.json';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.download = 'neroiedit-' + slug + '.json';
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        setSaveHint('Project exported as JSON');
+        setSaveHint('Complete workspace exported · ' + portablePages.length + ' page(s)');
       } catch (e) {
         console.warn('Export failed', e);
-        showAppAlert('Sorry, the project could not be exported.', { title: 'Export failed' });
+        showAppAlert('Sorry, the complete workspace could not be exported.', { title: 'Export failed' });
       }
     }
 
@@ -6093,30 +7621,61 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (!file) return;
       try {
         const data = JSON.parse(await file.text());
-        // Accept this app's wrapped project, earlier wrapped state files, or a bare state object.
         if (data && data.format && data.format !== PROJECT_FORMAT) throw new Error('Unrecognized project format');
-        if (data && data.format === PROJECT_FORMAT && Number(data.version || 1) > PROJECT_VERSION) {
-          throw new Error('This project was created by a newer NeroiEdit version');
-        }
-        const state = data && data.format === PROJECT_FORMAT ? data.state : (data && data.state ? data.state : data);
-        if (!state || typeof state !== 'object' || Array.isArray(state) ||
-            !('text' in state || 'font' in state || 'designItems' in state || 'bgImageDataUrl' in state)) {
-          throw new Error('Not a project file');
-        }
-        if (!(await showAppConfirm('Import "' + file.name + '"? This replaces your current project, including its images, layers and settings.', { title: 'Import complete project?', confirmLabel: 'Import project' }))) return;
-        // Keep a rollback snapshot so a malformed/partially readable file never
-        // leaves the editor in a half-imported state.
-        const previousState = collectState();
-        if (!applyState(state)) {
-          applyState(previousState);
-          throw new Error('Could not apply project');
+        if (data && data.format === PROJECT_FORMAT && Number(data.version || 1) > PROJECT_VERSION) throw new Error('This project was created by a newer NeroiEdit version');
+        const importedPages = data && Array.isArray(data.pages) && data.pages.length
+          ? data.pages
+          : null;
+        const fallbackState = data && data.format === PROJECT_FORMAT ? data.state : (data && data.state ? data.state : data);
+        const validState = state => state && typeof state === 'object' && !Array.isArray(state) &&
+          ('text' in state || 'font' in state || 'designItems' in state || 'bgImageDataUrl' in state);
+        if (importedPages) {
+          if (!importedPages.every(page => page && validState(page.state))) throw new Error('One or more pages are invalid');
+        } else if (!validState(fallbackState)) throw new Error('Not a project file');
+
+        if (!(await showAppConfirm('Import "' + file.name + '"? This replaces your current workspace, including all pages, images, layers and settings.', { title: 'Import complete workspace?', confirmLabel: 'Import workspace' }))) return;
+
+        if (importedPages) {
+          const nextPages = importedPages.map((page, index) => ({
+            id: page.id || genPageId(),
+            name: page.name || ('Scene ' + (index + 1)),
+            state: page.state,
+            transition: page.transition || 'none'
+          }));
+          const nextIndex = Math.max(0, Math.min(Number(data.currentPageIdx) || 0, nextPages.length - 1));
+          const targetState = nextPages[nextIndex].state;
+          const previousState = collectState();
+          if (!applyState(targetState)) {
+            applyState(previousState);
+            throw new Error('Could not apply imported workspace');
+          }
+          pages = nextPages;
+          currentPageIdx = nextIndex;
+          pagesReady = true;
+          if (data.workspace) {
+            const secs = document.getElementById('compileSecsPerPage');
+            const fps = document.getElementById('compileFps');
+            if (secs && data.workspace.compileSecsPerPage != null) secs.value = data.workspace.compileSecsPerPage;
+            if (fps && data.workspace.compileFps != null) fps.value = data.workspace.compileFps;
+          }
+          savePagesStorage();
+          renderFilmstrip();
+        } else {
+          if (!applyState(fallbackState)) throw new Error('Could not apply project');
+          if (typeof pages !== 'undefined') {
+            pages = [{ id: genPageId(), name: 'Scene 1', state: collectState(), duration: 3 }];
+            currentPageIdx = 0;
+            pagesReady = true;
+            savePagesStorage();
+            renderFilmstrip();
+          }
         }
         saveState();
         if (typeof syncFormatButtons === 'function') syncFormatButtons();
-        setSaveHint('Project imported');
+        setSaveHint('Complete workspace imported');
       } catch (e) {
         console.warn('Import failed', e);
-        showAppAlert('That file is not a valid project file. Please choose a .json file exported from this app.', { title: 'Import failed' });
+        showAppAlert('That file is not a valid NeroiEdit project. Please choose a .json file exported from this app.', { title: 'Import failed' });
       }
     }
 
@@ -6207,8 +7766,23 @@ If you want to offset all timestamps of a track such that the first one is zero,
     let saveTimer = null;
     function scheduleSave() {
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(saveState, 400);
+      saveTimer = setTimeout(() => {
+        saveState();
+        // Keep the multi-scene workspace in sync with the same autosave cycle.
+        if (typeof pagesReady !== 'undefined' && pagesReady && typeof savePagesStorage === 'function') savePagesStorage();
+      }, 400);
     }
+
+    // Safety net: persist every editable control, including newer controls added
+    // after the original per-control autosave wiring was written.
+    document.addEventListener('input', event => {
+      if (event.target && event.target.matches('input,select,textarea') &&
+          !['file','button','submit','reset'].includes((event.target.type || '').toLowerCase())) scheduleSave();
+    }, true);
+    document.addEventListener('change', event => {
+      if (event.target && event.target.matches('input,select,textarea') &&
+          !['file','button','submit','reset'].includes((event.target.type || '').toLowerCase())) scheduleSave();
+    }, true);
 
     document.getElementById('newWorkBtn').addEventListener('click', resetWork);
     // The File menu offers the same confirmed reset action as the sidebar shortcut.
@@ -6332,6 +7906,721 @@ If you want to offset all timestamps of a track such that the first one is zero,
     window.addEventListener('resize', () => {
       updateStage();
     });
+
+    // ═══════════════════════════════════════════════════════════════════
+    // PAGES / SCENES SYSTEM
+    // Each page stores a full snapshot of the editor state (collectState).
+    // Switching pages saves the current state then loads the target.
+    // ═══════════════════════════════════════════════════════════════════
+    const PAGES_STORAGE_KEY = 'wordart_pages_v1';
+
+    // Pages array: [{id, name, state}]
+    let pages = [];
+    let currentPageIdx = 0;
+    let pagesReady = false;
+
+    function genPageId() { return 'pg_' + Date.now() + '_' + Math.random().toString(36).slice(2,7); }
+
+    function savePagesStorage() {
+      try {
+        // Save current page's live state before persisting
+        if (pagesReady && pages.length > 0) {
+          pages[currentPageIdx].state = collectState();
+        }
+        const slim = pages.map(p => ({ id: p.id, name: p.name, state: p.state, transition: p.transition || 'none', duration: Math.max(0.5, Math.min(60, Number(p.duration) || 3)) }));
+        const json = JSON.stringify({
+          pages: slim, currentPageIdx,
+          workspace: {
+            compileSecsPerPage: document.getElementById('compileSecsPerPage')?.value || '3',
+            compileFps: document.getElementById('compileFps')?.value || '30'
+          }
+        });
+        if (json.length < 20_000_000) {
+          localStorage.setItem(PAGES_STORAGE_KEY, json);
+        }
+      } catch(e) { console.warn('Pages save failed', e); }
+    }
+
+    function loadPagesStorage() {
+      try {
+        const raw = localStorage.getItem(PAGES_STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (!Array.isArray(data.pages) || data.pages.length === 0) return false;
+        pages = data.pages;
+        currentPageIdx = Math.min(data.currentPageIdx || 0, pages.length - 1);
+        if (data.workspace) {
+          const secs = document.getElementById('compileSecsPerPage');
+          const fps = document.getElementById('compileFps');
+          if (secs && data.workspace.compileSecsPerPage != null) secs.value = data.workspace.compileSecsPerPage;
+          if (fps && data.workspace.compileFps != null) fps.value = data.workspace.compileFps;
+        }
+        return true;
+      } catch(e) { return false; }
+    }
+
+    // ── Filmstrip thumbnail renderer ────────────────────────────────
+    // Renders each page's state onto a small off-screen canvas for the thumbnail.
+    async function renderThumbnailForPage(page) {
+      const TW = 224, TH = 126; // 2× for sharpness
+      const canvas = document.createElement('canvas');
+      canvas.width = TW; canvas.height = TH;
+      const ctx = canvas.getContext('2d');
+      if (!page.state) {
+        ctx.fillStyle = '#1a1b24';
+        ctx.fillRect(0, 0, TW, TH);
+        return canvas;
+      }
+      try {
+        // Apply state to stage temporarily, draw it, then we'll restore
+        // We draw from the stage DOM which applyState already populated
+        await drawBackground(ctx, TW, TH, TW / (parseInt(page.state.resW) || 1280)).catch(() => {});
+        // Draw a simple text label as fallback content
+        ctx.save();
+        ctx.font = 'bold 13px Inter, system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const label = page.state.text || '';
+        if (label) {
+          ctx.fillText(label.slice(0, 20), TW / 2, TH / 2);
+        }
+        ctx.restore();
+      } catch(e) {}
+      return canvas;
+    }
+
+    function renderFilmstrip() {
+      updateCompilePagePicker();
+      const timingPage = pages[currentPageIdx];
+      if (timingPage) syncSceneDurationToMp4Length(currentPageIdx);
+      if (timingPage) {
+        const timingValue = Math.max(0.5, Math.min(60, Number(timingPage.duration) || 3));
+        const timingValueEl = document.getElementById('sceneTimingValue');
+        const timingNameEl = document.getElementById('sceneTimingName');
+        const timingInputEl = document.getElementById('sceneDurationEditor');
+        if (timingValueEl) timingValueEl.textContent = `${timingValue}s`;
+        if (timingNameEl) timingNameEl.textContent = timingPage.name || `Scene ${currentPageIdx + 1}`;
+        if (timingInputEl && document.activeElement !== timingInputEl) timingInputEl.value = String(timingValue);
+      }
+      const scroll = document.getElementById('filmstripScroll');
+      if (!scroll) return;
+      scroll.innerHTML = '';
+
+      pages.forEach((page, idx) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'fs-thumb' + (idx === currentPageIdx ? ' is-active' : '');
+        thumb.dataset.idx = idx;
+        thumb.draggable = true;
+        thumb.addEventListener('dragstart', e => { e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain', String(idx)); thumb.classList.add('is-dragging'); });
+        thumb.addEventListener('dragend', () => { thumb.classList.remove('is-dragging'); scroll.querySelectorAll('.drop-before,.drop-after').forEach(n=>n.classList.remove('drop-before','drop-after')); });
+        thumb.addEventListener('dragover', e => { e.preventDefault(); const r=thumb.getBoundingClientRect(); const after=e.clientX>r.left+r.width/2; thumb.classList.toggle('drop-after',after); thumb.classList.toggle('drop-before',!after); e.dataTransfer.dropEffect='move'; });
+        thumb.addEventListener('dragleave', () => thumb.classList.remove('drop-before','drop-after'));
+        thumb.addEventListener('drop', e => { e.preventDefault(); const from=Number(e.dataTransfer.getData('text/plain')); const r=thumb.getBoundingClientRect(); const to=idx+(e.clientX>r.left+r.width/2?1:0); reorderPage(from,to); });
+
+        // ── Canvas thumbnail ──
+        const cnv = document.createElement('canvas');
+        cnv.width = 256; cnv.height = 144;
+        drawPageThumbnail(page, cnv);
+
+        // ── Scene number badge (top-left overlay) ──
+        const badge = document.createElement('div');
+        badge.className = 'fs-thumb-badge';
+        badge.textContent = idx + 1;
+
+        // ── Hover action buttons (top-right overlay) ──
+        const actions = document.createElement('div');
+        actions.className = 'fs-thumb-actions';
+
+        const playBtn = document.createElement('button');
+        playBtn.className = 'fs-action-btn fs-thumb-play';
+        playBtn.title = 'Play this scene';
+        playBtn.textContent = scenePlaybackRunning && singleScenePlayback && currentPageIdx === idx ? (scenePlaybackPaused ? '▶' : 'Ⅱ') : '▶';
+        playBtn.title = scenePlaybackRunning && singleScenePlayback && currentPageIdx === idx ? (scenePlaybackPaused ? 'Resume this scene' : 'Pause this scene') : 'Play this scene';
+        playBtn.addEventListener('click', (e) => { e.stopPropagation(); playSingleScene(idx); });
+
+        const timeBtn = document.createElement('button');
+        timeBtn.className = 'fs-action-btn fs-thumb-time';
+        timeBtn.title = 'Edit this scene duration';
+        timeBtn.textContent = `${Math.max(0.5, Math.min(60, Number(page.duration) || 3))}s`;
+        timeBtn.style.cssText = 'width:auto;min-width:27px;padding:0 4px;font-size:.58rem;font-weight:700;color:#d8d0ff';
+        timeBtn.addEventListener('click', e => { e.stopPropagation(); openSceneTiming(idx); });
+
+        const dupBtn = document.createElement('button');
+        dupBtn.className = 'fs-action-btn';
+        dupBtn.title = 'Duplicate scene';
+        dupBtn.textContent = '⧉';
+        dupBtn.addEventListener('click', (e) => { e.stopPropagation(); addPage(idx); });
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'fs-action-btn danger';
+        delBtn.title = 'Delete scene';
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', (e) => { e.stopPropagation(); deletePage(); });
+
+        actions.appendChild(playBtn);
+        actions.appendChild(timeBtn);
+        actions.appendChild(dupBtn);
+        actions.appendChild(delBtn);
+
+        // ── Name label (below canvas, double-click to rename) ──
+        const nameWrap = document.createElement('div');
+        nameWrap.style.cssText = 'display:flex;align-items:center;width:128px;justify-content:center;';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'fs-thumb-label';
+        nameEl.textContent = page.name || `Scene ${idx + 1}`;
+        nameWrap.appendChild(nameEl);
+
+        // Double-click = rename
+        nameEl.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          nameEl.style.display = 'none';
+          const inp = document.createElement('input');
+          inp.className = 'fs-thumb-rename';
+          inp.type = 'text';
+          inp.value = page.name || `Scene ${idx + 1}`;
+          nameWrap.appendChild(inp);
+          inp.focus(); inp.select();
+          const commit = () => {
+            const val = inp.value.trim() || `Scene ${idx + 1}`;
+            pages[idx].name = val;
+            savePagesStorage();
+            renderFilmstrip();
+          };
+          inp.addEventListener('blur', commit);
+          inp.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); }
+            if (ev.key === 'Escape') { inp.value = page.name || `Scene ${idx+1}`; inp.blur(); }
+          });
+        });
+
+
+        thumb.appendChild(cnv);
+        thumb.appendChild(badge);
+        thumb.appendChild(actions);
+        thumb.appendChild(nameWrap);
+
+        // Click = switch to this scene
+        thumb.addEventListener('click', (e) => {
+          if (e.target.tagName === 'INPUT' || e.target.closest('.fs-thumb-actions')) return;
+          switchToPage(idx);
+        });
+
+        scroll.appendChild(thumb);
+      });
+
+      // ── Ghost "add" tile at the end ──
+      const ghost = document.createElement('div');
+      ghost.className = 'fs-add-ghost';
+      ghost.title = 'Add a new scene';
+      ghost.innerHTML = `<svg viewBox="0 0 14 14"><line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/></svg><span>Scene</span>`;
+      ghost.addEventListener('click', () => addPage(null));
+      scroll.appendChild(ghost);
+
+      // Scroll active into view
+      requestAnimationFrame(() => {
+        const active = scroll.querySelector('.fs-thumb.is-active');
+        if (active) active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      });
+
+      updateCompileHint();
+    }
+
+    // Draw a scene's thumbnail onto a canvas element
+    async function drawPageThumbnail(page, cnv) {
+      const TW = cnv.width, TH = cnv.height;
+      const ctx = cnv.getContext('2d');
+      ctx.fillStyle = '#12131a';
+      ctx.fillRect(0, 0, TW, TH);
+      if (!page.state) return;
+
+      const s = page.state;
+      // Background colour / gradient
+      try {
+        const bg = s.bg || 'solid';
+        const bgMode = s.bgColorMode || 'solid';
+        if (bgMode === 'solid' && s.bgColor) {
+          ctx.fillStyle = s.bgColor;
+          ctx.fillRect(0, 0, TW, TH);
+        } else if (bgMode === 'gradient' && s.bgGrad1 && s.bgGrad2) {
+          const gr = ctx.createLinearGradient(0, 0, TW, TH);
+          gr.addColorStop(0, s.bgGrad1);
+          gr.addColorStop(1, s.bgGrad2);
+          ctx.fillStyle = gr;
+          ctx.fillRect(0, 0, TW, TH);
+        } else {
+          // Atmospheric preset - just show a dark tone
+          ctx.fillStyle = '#0d0e18';
+          ctx.fillRect(0, 0, TW, TH);
+        }
+      } catch(e) {}
+
+      // Text label centred
+      try {
+        const txt = (s.text || '').trim();
+        if (txt) {
+          await document.fonts.ready.catch(() => {});
+          const fontSize = Math.min(TH * 0.22, TW * 0.09);
+          ctx.save();
+          ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          // Try to use the text colour
+          const colorMode = s.textColorMode || 'solid';
+          if (colorMode === 'gradient' && s.textGrad1 && s.textGrad2) {
+            const tg = ctx.createLinearGradient(TW * 0.1, 0, TW * 0.9, 0);
+            tg.addColorStop(0, s.textGrad1);
+            tg.addColorStop(1, s.textGrad2);
+            ctx.fillStyle = tg;
+          } else {
+            ctx.fillStyle = s.textColor || '#ffffff';
+          }
+          const display = txt.length > 18 ? txt.slice(0, 16) + '…' : txt;
+          ctx.fillText(display, TW / 2, TH / 2);
+          ctx.restore();
+        }
+      } catch(e) {}
+    }
+
+    // Refresh just the thumbnail for the current active page (after edits)
+    function refreshActiveThumbnail() {
+      const scroll = document.getElementById('filmstripScroll');
+      if (!scroll) return;
+      const active = scroll.querySelector(`.fs-thumb[data-idx="${currentPageIdx}"] canvas`);
+      if (active && pages[currentPageIdx]) {
+        drawPageThumbnail(pages[currentPageIdx], active);
+      }
+    }
+
+    function reorderPage(from, to) {
+      if (!Number.isInteger(from) || from < 0 || from >= pages.length) return;
+      to = Math.max(0, Math.min(pages.length, to));
+      if (to === from || to === from + 1) return;
+      if (pagesReady && pages[currentPageIdx]) pages[currentPageIdx].state = collectState();
+      const activeId = pages[currentPageIdx]?.id;
+      const [moved] = pages.splice(from, 1);
+      if (to > from) to--;
+      pages.splice(to, 0, moved);
+      currentPageIdx = Math.max(0, pages.findIndex(p => p.id === activeId));
+      savePagesStorage(); renderFilmstrip();
+    }
+
+    let scenePlaybackTimer = null;
+    let scenePlaybackRunning = false;
+    let singleScenePlayback = false;
+    let scenePlaybackPaused = false;
+    let scenePlaybackDeadline = 0;
+    let scenePlaybackRemaining = 0;
+    function setScenePlaybackButtons() {
+      const allBtn = document.getElementById('playAllScenesBtn');
+      if (allBtn) {
+        allBtn.textContent = scenePlaybackRunning && !singleScenePlayback ? '■ Stop' : '▶ Play All';
+        allBtn.classList.toggle('is-playing', scenePlaybackRunning && !singleScenePlayback);
+      }
+      document.querySelectorAll('.fs-thumb').forEach((el, i) => {
+        const active = scenePlaybackRunning && singleScenePlayback && i === currentPageIdx;
+        el.classList.toggle('is-playing', active);
+        const btn = el.querySelector('.fs-thumb-play');
+        if (btn && active) { btn.textContent = scenePlaybackPaused ? '▶' : 'Ⅱ'; btn.title = scenePlaybackPaused ? 'Resume this scene' : 'Pause this scene'; }
+        else if (btn) { btn.textContent = '▶'; btn.title = 'Play this scene'; }
+      });
+    }
+    function clearPlaybackPauseVisual() { document.getElementById('stage')?.classList.remove('scene-playback-paused'); }
+    function stopScenePlayback() {
+      scenePlaybackRunning = false; singleScenePlayback = false; scenePlaybackPaused = false;
+      if (scenePlaybackTimer) clearTimeout(scenePlaybackTimer);
+      scenePlaybackTimer = null; scenePlaybackRemaining = 0;
+      clearPlaybackPauseVisual(); setScenePlaybackButtons();
+    }
+    function sceneDurationMs(page) { return Math.max(500, Math.min(60000, (Number(page?.duration) || 3) * 1000)); }
+    function armScenePlaybackTimer(ms) {
+      if (scenePlaybackTimer) clearTimeout(scenePlaybackTimer);
+      scenePlaybackRemaining = ms; scenePlaybackDeadline = Date.now() + ms;
+      scenePlaybackTimer = setTimeout(stopScenePlayback, ms);
+    }
+    function playSingleScene(idx) {
+      if (scenePlaybackRunning && singleScenePlayback && currentPageIdx === idx) {
+        if (scenePlaybackPaused) {
+          scenePlaybackPaused = false; clearPlaybackPauseVisual();
+          armScenePlaybackTimer(scenePlaybackRemaining || sceneDurationMs(pages[idx]));
+        } else {
+          scenePlaybackPaused = true;
+          scenePlaybackRemaining = Math.max(0, scenePlaybackDeadline - Date.now());
+          if (scenePlaybackTimer) clearTimeout(scenePlaybackTimer);
+          scenePlaybackTimer = null;
+          document.getElementById('stage')?.classList.add('scene-playback-paused');
+        }
+        setScenePlaybackButtons(); return;
+      }
+      if (scenePlaybackRunning) stopScenePlayback();
+      if (!pages[idx]) return;
+      if (pagesReady && pages[currentPageIdx]) pages[currentPageIdx].state = collectState();
+      singleScenePlayback = true; scenePlaybackRunning = true; scenePlaybackPaused = false;
+      switchToPage(idx); clearPlaybackPauseVisual();
+      // Start this scene's text/image/layer/counter motion from time zero,
+      // exactly like the editor's Replay controls.
+      restartMotionPreview();
+      const effect = pages[idx]?.transition || 'none';
+      const stage = document.getElementById('stage');
+      if (stage && effect !== 'none') {
+        stage.classList.remove('scene-transition-fade','scene-transition-slide','scene-transition-zoom','scene-transition-wipe','scene-transition-blur','scene-transition-flip','scene-transition-cube','scene-transition-spin','scene-transition-glitch','scene-transition-circle','scene-transition-rise','scene-transition-pixel');
+        void stage.offsetWidth; stage.classList.add('scene-transition-' + effect);
+        setTimeout(() => stage.classList.remove('scene-transition-' + effect), 650);
+      }
+      armScenePlaybackTimer(sceneDurationMs(pages[idx])); setScenePlaybackButtons();
+    }
+    function playAllScenes() {
+      if (scenePlaybackRunning) { stopScenePlayback(); return; }
+      if (!pages.length) return;
+
+      // Persist edits on the currently visible scene before changing scenes.
+      if (pagesReady && pages[currentPageIdx]) pages[currentPageIdx].state = collectState();
+
+      singleScenePlayback = false;
+      scenePlaybackRunning = true;
+      scenePlaybackPaused = false;
+      clearPlaybackPauseVisual();
+
+      // Always run the complete filmstrip from its first scene, once, in order.
+      let current = 0;
+      const transitionClasses = [
+        'scene-transition-fade','scene-transition-slide','scene-transition-zoom',
+        'scene-transition-wipe','scene-transition-blur','scene-transition-flip',
+        'scene-transition-cube','scene-transition-spin','scene-transition-glitch',
+        'scene-transition-circle','scene-transition-rise','scene-transition-pixel'
+      ];
+
+      const showScene = (idx) => {
+        if (!scenePlaybackRunning || !pages[idx]) return;
+        if (idx !== currentPageIdx) switchToPage(idx);
+        currentPageIdx = idx;
+        restartMotionPreview();
+        const stage = document.getElementById('stage');
+        const effect = pages[idx]?.transition || 'none';
+        if (stage) {
+          stage.classList.remove(...transitionClasses);
+          if (effect !== 'none') {
+            void stage.offsetWidth;
+            stage.classList.add('scene-transition-' + effect);
+            setTimeout(() => stage.classList.remove('scene-transition-' + effect), 650);
+          }
+        }
+        setScenePlaybackButtons();
+      };
+
+      const advance = () => {
+        if (!scenePlaybackRunning) return;
+        if (current >= pages.length - 1) {
+          stopScenePlayback();
+          return;
+        }
+        current += 1;
+        showScene(current);
+        // Use exactly one timeout for the next scene. Do not call
+        // armScenePlaybackTimer here: it also schedules a stop timeout.
+        scenePlaybackTimer = setTimeout(advance, sceneDurationMs(pages[current]));
+      };
+
+      showScene(current);
+      // One timer drives the sequence; this avoids the old stop timer firing
+      // over the advance timer after the first scene.
+      scenePlaybackTimer = setTimeout(advance, sceneDurationMs(pages[current]));
+    }
+
+    document.getElementById('playAllScenesBtn')?.addEventListener('click', playAllScenes);
+    const sceneTimingToggle = document.getElementById('sceneTimingToggle');
+    const sceneTimingPopover = document.getElementById('sceneTimingPopover');
+    const sceneDurationEditor = document.getElementById('sceneDurationEditor');
+    let sceneTimingTargetIdx = currentPageIdx;
+    function syncSceneDurationToMp4Length(idx) {
+      const page = pages[idx == null ? currentPageIdx : idx];
+      if (!page || !vidDur) return;
+      const duration = Math.max(0.5, Math.min(60, Number(page.duration) || 3));
+      vidDur.value = String(duration);
+      if (typeof updateVideoHint === 'function') updateVideoHint();
+    }
+    function syncSceneTimingEditor() {
+      const page = pages[sceneTimingTargetIdx]; if (!page) return;
+      const duration = Math.max(0.5, Math.min(60, Number(page.duration) || 3));
+      sceneDurationEditor.value = String(duration);
+      document.getElementById('sceneTimingValue').textContent = `${duration}s`;
+      document.getElementById('sceneTimingName').textContent = page.name || `Scene ${sceneTimingTargetIdx + 1}`;
+      syncSceneDurationToMp4Length(sceneTimingTargetIdx);
+    }
+    function openSceneTiming(idx) {
+      sceneTimingTargetIdx = Number.isInteger(idx) ? idx : currentPageIdx;
+      syncSceneTimingEditor(); sceneTimingPopover.hidden = false;
+      sceneTimingToggle.setAttribute('aria-expanded', 'true');
+      sceneDurationEditor.focus(); sceneDurationEditor.select();
+    }
+    sceneTimingToggle?.addEventListener('click', () => {
+      if (!sceneTimingPopover.hidden) {
+        sceneTimingPopover.hidden = true; sceneTimingToggle.setAttribute('aria-expanded', 'false');
+      } else openSceneTiming(currentPageIdx);
+    });
+    function applySceneDuration(rawValue) {
+      const page = pages[sceneTimingTargetIdx]; if (!page) return;
+      const value = Math.max(0.5, Math.min(60, Number(rawValue) || 3));
+      page.duration = value; sceneDurationEditor.value = String(value); syncSceneDurationToMp4Length(sceneTimingTargetIdx);
+      document.getElementById('sceneTimingValue').textContent = `${value}s`;
+      savePagesStorage(); updateCompileHint();
+      const thumb = document.querySelector(`.fs-thumb[data-idx="${sceneTimingTargetIdx}"] .fs-thumb-time`);
+      if (thumb) thumb.textContent = `${value}s`;
+    }
+    sceneDurationEditor?.addEventListener('input', e => {
+      const page = pages[sceneTimingTargetIdx];
+      const typed = Number(e.target.value);
+      if (!page || !e.target.value.trim() || !Number.isFinite(typed) || typed <= 0) return;
+      page.duration = Math.max(0.5, Math.min(60, typed)); syncSceneDurationToMp4Length(sceneTimingTargetIdx);
+      document.getElementById('sceneTimingValue').textContent = `${page.duration}s`;
+      const thumb = document.querySelector(`.fs-thumb[data-idx="${sceneTimingTargetIdx}"] .fs-thumb-time`);
+      if (thumb) thumb.textContent = `${page.duration}s`;
+      savePagesStorage(); updateCompileHint();
+    });
+    sceneDurationEditor?.addEventListener('change', e => applySceneDuration(e.target.value));
+    document.addEventListener('pointerdown', e => {
+      if (!sceneTimingPopover || sceneTimingPopover.hidden) return;
+      if (!sceneTimingPopover.contains(e.target) && !sceneTimingToggle.contains(e.target) && !e.target.closest('.fs-thumb-time')) {
+        sceneTimingPopover.hidden = true; sceneTimingToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Export the currently selected scene as a PNG from the filmstrip action bar.
+    document.getElementById('downloadCurrentScenePngBtn')?.addEventListener('click', () => {
+      const page = pages[currentPageIdx];
+      if (!page) return;
+      if (pagesReady) page.state = collectState();
+      document.getElementById('downloadBtn')?.click();
+    });
+
+    // Export the currently selected scene from the filmstrip action bar.
+    document.getElementById('downloadCurrentSceneMp4Btn')?.addEventListener('click', () => {
+      if (mp4Busy) {
+        showAppAlert('A video export is already in progress. Please wait for it to finish.');
+        return;
+      }
+      const page = pages[currentPageIdx];
+      if (!page) return;
+      if (pagesReady) page.state = collectState();
+      syncSceneDurationToMp4Length(currentPageIdx);
+      const hint = document.getElementById('individualExportHint');
+      if (hint) hint.textContent = `Starting MP4 export for ${page.name || `Scene ${currentPageIdx + 1}`}…`;
+      document.getElementById('downloadMp4Btn')?.click();
+    });
+
+    function switchToPage(idx) {
+      if (idx === currentPageIdx && pagesReady) return;
+      // Save current page
+      if (pagesReady && pages.length > 0) {
+        pages[currentPageIdx].state = collectState();
+      }
+      currentPageIdx = idx;
+      syncSceneDurationToMp4Length(currentPageIdx);
+      // Load target page
+      const target = pages[currentPageIdx];
+      if (target && target.state) {
+        applyState(target.state);
+        updateColorModeUI();
+        updateText();
+        updateStage();
+        refreshSceneLayerPanel && refreshSceneLayerPanel();
+        refreshCounterTargetOptions && refreshCounterTargetOptions();
+        ctrUI && ctrUI();
+        syncFormatButtons && syncFormatButtons();
+        updateVideoHint && updateVideoHint();
+      }
+      savePagesStorage();
+      renderFilmstrip();
+      // Scroll active into view
+      requestAnimationFrame(() => {
+        const strip = document.getElementById('pageStrip');
+        const active = strip && strip.querySelector('.page-strip-item.is-active');
+        if (active) active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    }
+
+    function addPage(copyOfIdx) {
+      // Save current state first
+      if (pagesReady && pages.length > 0) pages[currentPageIdx].state = collectState();
+      const newState = (copyOfIdx != null && pages[copyOfIdx]) ? JSON.parse(JSON.stringify(pages[copyOfIdx].state)) : null;
+      const newPage = {
+        id: genPageId(),
+        name: `Scene ${pages.length + 1}`,
+        state: newState
+      };
+      const insertAt = currentPageIdx + 1;
+      pages.splice(insertAt, 0, newPage);
+      currentPageIdx = insertAt;
+      if (newState) {
+        applyState(newState);
+        updateColorModeUI(); updateText(); updateStage();
+        refreshSceneLayerPanel && refreshSceneLayerPanel();
+        syncFormatButtons && syncFormatButtons();
+      } else {
+        // Reset to defaults for a truly blank page
+        try {
+          textInput.value = 'Scene ' + pages.length;
+          updateText(); updateStage();
+        } catch(e) {}
+      }
+      savePagesStorage();
+      renderFilmstrip();
+    }
+
+    function deletePage() {
+      if (pages.length <= 1) {
+        showAppAlert('You need at least one page.');
+        return;
+      }
+      showAppConfirm(`Delete "${pages[currentPageIdx].name}"?`, { title: 'Delete page?', confirmLabel: 'Delete' }).then(ok => {
+        if (!ok) return;
+        pages.splice(currentPageIdx, 1);
+        currentPageIdx = Math.min(currentPageIdx, pages.length - 1);
+        const target = pages[currentPageIdx];
+        if (target && target.state) {
+          applyState(target.state);
+          updateColorModeUI(); updateText(); updateStage();
+          refreshSceneLayerPanel && refreshSceneLayerPanel();
+          syncFormatButtons && syncFormatButtons();
+        }
+        savePagesStorage();
+        renderFilmstrip();
+      });
+    }
+
+    function movePage(dir) {
+      const to = currentPageIdx + dir;
+      if (to < 0 || to >= pages.length) return;
+      if (pagesReady) pages[currentPageIdx].state = collectState();
+      const tmp = pages[currentPageIdx];
+      pages[currentPageIdx] = pages[to];
+      pages[to] = tmp;
+      currentPageIdx = to;
+      savePagesStorage();
+      renderFilmstrip();
+    }
+
+    // ── Export scenes one at a time ──────────────────────────────────
+    // Each scene uses the existing single-scene MP4 renderer. No multi-scene
+    // frame composition or shared output canvas is performed.
+    function updateCompilePagePicker() {
+      const list = document.getElementById('individualSceneExportList');
+      if (!list) return;
+      list.innerHTML = '';
+      if (!pages.length) {
+        list.textContent = 'No scenes available.';
+        return;
+      }
+      pages.forEach((page, idx) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid #343844;border-radius:8px;background:#20232b;';
+        const label = document.createElement('span');
+        label.style.cssText = 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e7e9f1;font-size:.72rem;font-weight:600;';
+        label.textContent = `${idx + 1}. ${page.name || `Scene ${idx + 1}`}`;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-primary btn-sm';
+        button.style.cssText = 'width:auto;flex:0 0 auto;';
+        button.textContent = 'Download MP4';
+        button.title = `Open scene ${idx + 1} and export it as a separate MP4`;
+        button.addEventListener('click', async () => {
+          if (mp4Busy) {
+            showAppAlert('A video export is already in progress. Please wait for it to finish.');
+            return;
+          }
+          if (pagesReady && pages[currentPageIdx]) pages[currentPageIdx].state = collectState();
+          if (idx !== currentPageIdx) switchToPage(idx);
+          const hint = document.getElementById('individualExportHint');
+          if (hint) hint.textContent = `Preparing ${page.name || `Scene ${idx + 1}`}…`;
+          button.disabled = true;
+          try {
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            document.getElementById('downloadMp4Btn')?.click();
+            if (hint) hint.textContent = `Export started for ${page.name || `Scene ${idx + 1}`}. The MP4 will download separately.`;
+          } finally {
+            // The main MP4 button owns the actual async export lifecycle.
+            setTimeout(() => { if (button.isConnected) button.disabled = false; }, 1200);
+          }
+        });
+        row.append(label, button);
+        list.appendChild(row);
+      });
+      updateCompileHint();
+    }
+
+    function updateCompileHint() {
+      const hint = document.getElementById('individualExportHint');
+      if (hint && !hint.textContent) hint.textContent = 'Choose a scene below to open it and download its MP4.';
+    }
+
+    // Wire up page buttons
+    document.getElementById('pageAddBtn')?.addEventListener('click', () => addPage(null));
+    document.getElementById('pageDupBtn')?.addEventListener('click', () => addPage(currentPageIdx));
+    document.getElementById('pageDeleteBtn')?.addEventListener('click', deletePage);
+    document.getElementById('pageMoveUpBtn')?.addEventListener('click', () => movePage(-1));
+    document.getElementById('pageMoveDownBtn')?.addEventListener('click', () => movePage(1));
+    document.getElementById('pageMoveToBtn')?.addEventListener('click', async () => {
+      if (pages.length < 2) return;
+      const current = currentPageIdx + 1;
+      const answer = await showAppPrompt(
+        'Choose the new position for this scene. Scenes are numbered from 1 to ' + pages.length + '.',
+        { title: 'Move scene', value: String(current), placeholder: 'Scene position', confirmLabel: 'Move', inputType: 'number' }
+      );
+      if (answer === null || String(answer).trim() === '') return;
+      const position = Number(answer);
+      if (!Number.isInteger(position) || position < 1 || position > pages.length) {
+        showAppAlert('Enter a whole-number position from 1 to ' + pages.length + '.');
+        return;
+      }
+      const targetIndex = position - 1;
+      reorderPage(currentPageIdx, targetIndex > currentPageIdx ? targetIndex + 1 : targetIndex);
+    });
+
+    // Auto-save pages when the main editor saves
+    const _origScheduleSave = typeof scheduleSave === 'function' ? scheduleSave : null;
+    // Patch scheduleSave to also persist pages
+    const _origSaveState = saveState;
+    window._pagesOrigSaveState = _origSaveState;
+    // Override saveState to also persist pages
+    (function patchSaveState() {
+      const origSave = saveState;
+      window.saveState = saveState = function() {
+        origSave.apply(this, arguments);
+        if (pagesReady && pages.length > 0) {
+          pages[currentPageIdx].state = collectState();
+          savePagesStorage();
+          // Refresh the active thumbnail after a short debounce
+          clearTimeout(window._thumbRefreshTimer);
+          window._thumbRefreshTimer = setTimeout(refreshActiveThumbnail, 400);
+        }
+      };
+    })();
+
+    // Initialise pages system after everything else is loaded
+    (function initPages() {
+      const loaded = loadPagesStorage();
+      if (loaded && pages.length > 0) {
+        // Apply current page (overrides the main loadState result)
+        const target = pages[currentPageIdx];
+        if (target && target.state) {
+          applyState(target.state);
+          updateColorModeUI(); updateText(); updateStage();
+          refreshSceneLayerPanel && refreshSceneLayerPanel();
+          refreshCounterTargetOptions && refreshCounterTargetOptions();
+          ctrUI && ctrUI();
+          syncFormatButtons && syncFormatButtons();
+          updateVideoHint && updateVideoHint();
+        }
+      } else {
+        // Create first page from whatever state is currently loaded
+        pages = [{ id: genPageId(), name: 'Scene 1', state: collectState() }];
+        currentPageIdx = 0;
+        savePagesStorage();
+      }
+      pagesReady = true;
+      renderFilmstrip();
+    })();
     if ('ResizeObserver' in window) {
       const previewObserver = new ResizeObserver(() => updateStage());
       previewObserver.observe(document.querySelector('.stage-wrap'));
@@ -6343,9 +8632,15 @@ If you want to offset all timestamps of a track such that the first one is zero,
     // Quick access links scroll the editor drawer to the requested tool section.
     document.querySelectorAll('.tool-jump-grid a').forEach(link => {
       link.addEventListener('click', event => {
-        const target = document.querySelector(link.getAttribute('href'));
+        const href = link.getAttribute('href');
+        let target = document.querySelector(href);
         if (!target) return;
         event.preventDefault();
+        if (href === '#tool-layer-order') {
+          // Open and populate the Canvas items box so the shortcut lands on a usable list.
+          if (typeof setSceneLayersOpen === 'function') setSceneLayersOpen(true);
+          target = document.getElementById('sceneLayersPanel') || target;
+        }
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         document.querySelectorAll('.tool-jump-grid a').forEach(item => item.removeAttribute('aria-current'));
         link.setAttribute('aria-current', 'location');
@@ -6391,6 +8686,28 @@ If you want to offset all timestamps of a track such that the first one is zero,
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMobileTools();
     });
+    // Appearance preference is independent of the design/project settings.
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(mode){
+      const light = mode === 'light';
+      document.body.dataset.theme = light ? 'light' : 'dark';
+      if(themeToggle){
+        themeToggle.innerHTML = light
+          ? '<span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span>'
+          : '<span class="theme-toggle-icon" aria-hidden="true">☀</span><span class="theme-toggle-label">Light mode</span>';
+        themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+        themeToggle.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+      }
+    }
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('neroiedit_appearance') || 'dark'; } catch(e) {}
+    applyTheme(savedTheme);
+    themeToggle?.addEventListener('click',()=>{
+      const next = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('neroiedit_appearance',next); } catch(e) {}
+    });
+
     // Init: try load saved work, else defaults
     updateColorModeUI();
     if (!loadState()) {
