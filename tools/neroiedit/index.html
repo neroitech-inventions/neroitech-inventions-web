@@ -203,10 +203,19 @@
     /* Choice cards */
     .choices {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       width: 100%;
-      max-width: 900px;
+      max-width: 1100px;
+    }
+    .suite-heading {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
     }
     .choice {
       position: relative;
@@ -414,8 +423,8 @@
     /* Responsive */
     @media (max-width: 720px) {
       .choices {
-        grid-template-columns: 1fr;
-        max-width: 420px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 700px;
       }
       header { padding: 16px 18px; }
       main { padding: 24px 16px 40px; }
@@ -428,6 +437,9 @@
         height: 44px;
         border-radius: 14px;
       }
+    }
+    @media (max-width: 480px) {
+      .choices { grid-template-columns: 1fr; max-width: 420px; }
     }
     @media (max-width: 400px) {
       .brand-text { font-size: 1.05rem; }
@@ -448,39 +460,55 @@
         <p>Pick a studio and start making. Design bold WordArt images or cut, caption, and export videos.</p>
       </div>
 
+      <h2 class="suite-heading">Explore the NeroiEdit Creative Suite</h2>
       <div class="choices">
-        <!-- Image / WordArt Studio -->
         <a class="choice choice-image" href="image.html" aria-label="Open Image WordArt Studio">
           <span class="choice-badge">Image</span>
           <div class="choice-icon" aria-hidden="true">Aa</div>
           <h2>WordArt Studio</h2>
-          <p>Design stylized text, gradients, neon effects, and overlays. Export high-res PNGs for socials, thumbnails, and posters.</p>
-          <ul class="choice-features">
-            <li>Fonts</li>
-            <li>Animations</li>
-            <li>Backgrounds</li>
-            <li>PNG</li>
-          </ul>
-          <span class="choice-cta">
-            Open image editor
+          <p>Design stylized text, gradients, neon effects, and overlays. Export high-resolution PNGs for social posts, thumbnails, and posters.</p>
+          <ul class="choice-features"><li>Fonts</li><li>Text effects</li><li>Backgrounds</li><li>PNG export</li></ul>
+          <span class="choice-cta">Open WordArt Studio
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </a>
-
-        <!-- Video Editor -->
         <a class="choice choice-video" href="video.html" aria-label="Open Video Editor">
           <span class="choice-badge">Video</span>
           <div class="choice-icon" aria-hidden="true">▶</div>
           <h2>Video Editor</h2>
-          <p>Import clips, trim on a timeline, add text overlays and audio, then export. Built for quick cuts and captioned content.</p>
-          <ul class="choice-features">
-            <li>Timeline</li>
-            <li>Text & audio</li>
-            <li>Templates</li>
-            <li>Effects</li>
-          </ul>
-          <span class="choice-cta">
-            Open video editor
+          <p>Import clips, trim on a timeline, add text overlays and audio, then export polished videos.</p>
+          <ul class="choice-features"><li>Timeline</li><li>Text & audio</li><li>Templates</li><li>Effects</li></ul>
+          <span class="choice-cta">Open Video Editor
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="choice choice-image" href="3d.html" aria-label="Open 3D Text and Image Studio">
+          <span class="choice-badge">3D Design</span>
+          <div class="choice-icon" aria-hidden="true">3D</div>
+          <h2>3D Text & Image</h2>
+          <p>Create dimensional text and image compositions with depth, lighting, and visual styling.</p>
+          <ul class="choice-features"><li>3D text</li><li>Image design</li><li>Depth</li><li>Export</li></ul>
+          <span class="choice-cta">Open 3D Studio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="choice choice-video" href="motion.html" aria-label="Open MotionLab Pro">
+          <span class="choice-badge">Animation</span>
+          <div class="choice-icon" aria-hidden="true">✦</div>
+          <h2>MotionLab Pro</h2>
+          <p>Build motion graphics and animated visual content with a dedicated creative workspace.</p>
+          <ul class="choice-features"><li>Motion design</li><li>Animation</li><li>Visual effects</li><li>Export</li></ul>
+          <span class="choice-cta">Open MotionLab Pro
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="choice choice-image" href="motion-path.html" aria-label="Open Motion Path Studio">
+          <span class="choice-badge">Motion Paths</span>
+          <div class="choice-icon" aria-hidden="true">〰</div>
+          <h2>Motion Path Studio</h2>
+          <p>Animate images and objects along custom paths, control timing, and create looping motion.</p>
+          <ul class="choice-features"><li>Custom paths</li><li>GIF library</li><li>Timing controls</li><li>Video export</li></ul>
+          <span class="choice-cta">Open Motion Path
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </a>
