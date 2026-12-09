@@ -199,17 +199,21 @@ aside.panel{
   white-space:nowrap;
   vertical-align:bottom;
 }
+/* ── FOOTER ── */
+.powered{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff08;font-size:11px;color:#606680;text-align:center;line-height:1.5}
+.powered a{color:#a090ff;text-decoration:none;font-weight:600}
+.powered a:hover{color:#c8b8ff}
 </style>
 </head>
 <body>
-<header><div class="brand">MOTION <span>PATH</span> STUDIO</div><div class="actions"><button id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶ Undo</button><button id="redoBtn" title="Redo (Ctrl+Y)" disabled>↷ Redo</button><button id="newBtn">New</button><button id="saveBtn">Save project</button><button id="loadBtn">Open project</button><input id="loadFile" type="file" accept=".json,application/json" hidden><button class="primary" id="exportBtn">Export video</button></div></header>
+<header><div class="brand">MOTION <span>PATH</span> STUDIO</div><div class="actions"><button id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶ Undo</button><button id="redoBtn" title="Redo (Ctrl+Y)" disabled>↷ Redo</button><button id="newBtn">New</button><button id="saveBtn">Save project</button><button id="loadBtn">Open project</button><input id="loadFile" type="file" accept=".json,application/json" hidden><button class="primary" id="exportBtn">Export video</button><a href="3d.html" class="btn primary" id="ad3dBtn" title="Open 3D app" style="text-decoration:none">Create 3D</a></div></header>
 <main>
 <aside class="panel">
 <h2>Draw & add</h2>
 <div class="toolbar"><button id="selectTool" class="active">Select</button><button id="pathTool">Draw path</button><button id="freeformTool" title="Click to plot anchor points; Enter or Shift finishes the path">Freeform path</button></div>
 <div id="freeformBar" class="toolbar" style="display:none;margin-top:8px"><button id="freeformUndo" title="Remove the last point (Backspace)">↶ Undo point</button><button id="freeformFinish" class="primary" title="Finish and save the path (Enter or Shift)">✓ Finish</button><button id="freeformCancel" title="Discard this path (Esc)">✕ Cancel</button><button id="freeformEdit" title="Reopen the selected object's finished freeform path to reshape it">✎ Edit path</button></div>
-<p class="hint"><b>Freeform path:</b> click the canvas to plot anchor points. <b>Click and drag</b> while placing a point to pull out curve handles. <b>Drag along any line</b> to bend it into a curve; drag a point or handle to adjust it, <b>Alt+drag</b> a point to pull out its handles and <b>double-click</b> a point to remove them. <b>✎ Edit path</b> reopens a finished freeform path. Without dragging, points are smoothed automatically. A dashed line previews the next segment. <b>Enter</b> or tapping <b>Shift</b> finishes the path, <b>Backspace</b> removes the last point and <b>Esc</b> cancels. The points are turned into a smooth curve that passes through every one of them. If the selected object already has a path, finishing creates a new object so the previous path is preserved.</p>
-<p class="hint">Or choose Draw path, then drag on the canvas. Hold <b>Shift</b> while dragging to create a perfectly straight line from your starting point. The selected object will follow your path. If the selected object already has a path, a new object is created so the previous path is preserved.</p>
+<p class="hint">Click to plot points. Drag to curve. <b>Enter</b>/<b>Shift</b> finishes. <button type="button" id="pathHelpBtn" class="btn" style="min-height:28px;padding:4px 10px;font-size:12px;margin-left:6px">? Help</button></p>
+<p class="hint">Or use <b>Draw path</b> and drag. Hold <b>Shift</b> for a straight line.</p>
 <div class="divider"></div>
 <h2>Path tools</h2>
 <div class="row"><button id="clearPath">Clear path</button><button id="reversePath">Reverse</button></div>
@@ -260,7 +264,31 @@ aside.panel{
 <div class="field"><label>Export quality</label><select id="exportQuality"><option value="8000000">Standard · 8 Mbps</option><option value="16000000" selected>High · 16 Mbps</option><option value="24000000">Very high · 24 Mbps</option><option value="32000000">Maximum · 32 Mbps</option></select></div>
 <p class="hint">Exports at the selected canvas resolution. Choose landscape for PC video or portrait for mobile video. Higher bitrates preserve more detail and reduce compression artifacts. MP4 is used when your browser supports H.264; otherwise the app exports WebM.</p></section>
 </aside>
-</main><div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="dialog"><h3 id="confirmTitle">Start a new project?</h3><p id="confirmMessage">Your current work in this tab will be cleared.</p><div class="dialog-actions"><button id="confirmCancel">Cancel</button><button id="confirmOk" class="primary danger">Continue</button></div></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+<footer class="powered" style="text-align:center;padding:12px 16px 18px;color:#7f8eae;font-size:11px;letter-spacing:.3px">Powered by <a href="https://niti.com.ng/" target="_blank" rel="noopener">Neroitech Inventions</a></footer>
+<div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="dialog"><h3 id="confirmTitle">Start a new project?</h3><p id="confirmMessage">Your current work in this tab will be cleared.</p><div class="dialog-actions"><button id="confirmCancel">Cancel</button><button id="confirmOk" class="primary danger">Continue</button></div></div></div>
+<div class="overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog" style="width:min(520px,100%);max-height:80vh;overflow:auto"><h3 id="helpTitle">Path tools help</h3>
+<p><b>Freeform path</b></p>
+<ul style="margin:6px 0 12px;padding-left:18px;color:#b9c6df;font-size:13px;line-height:1.5">
+<li>Click the canvas to plot anchor points.</li>
+<li>Click and drag while placing a point to pull out curve handles.</li>
+<li>Drag along any line to bend it into a curve.</li>
+<li>Drag a point or handle to adjust it. <b>Alt+drag</b> a point to pull out its handles. <b>Double-click</b> a point to remove handles.</li>
+<li><b>✎ Edit path</b> reopens a finished freeform path to reshape it.</li>
+<li>Without dragging, points are smoothed automatically. A dashed line previews the next segment.</li>
+<li><b>Enter</b> or tapping <b>Shift</b> finishes the path. <b>Backspace</b> removes the last point. <b>Esc</b> cancels.</li>
+<li>The points become a smooth curve that passes through every one of them.</li>
+<li>If the selected object already has a path, finishing creates a new object so the previous path is preserved.</li>
+</ul>
+<p><b>Draw path</b></p>
+<ul style="margin:6px 0 12px;padding-left:18px;color:#b9c6df;font-size:13px;line-height:1.5">
+<li>Choose Draw path, then drag on the canvas.</li>
+<li>Hold <b>Shift</b> while dragging for a perfectly straight line from the start point.</li>
+<li>The selected object follows the path.</li>
+<li>If the selected object already has a path, a new object is created so the previous path is preserved.</li>
+</ul>
+<div class="dialog-actions"><button id="helpClose" class="primary">Got it</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), c=$('canvas'),ctx=c.getContext('2d');
@@ -947,7 +975,7 @@ async function runAutoSave(){
   try{localStorage.setItem('motion-path-studio-autosave-info',JSON.stringify({savedAt:data._autosavedAt,version:data.version}))}catch{}
   setAutoSaveLabel('All changes saved');
  }catch(err){
-  setAutoSaveLabel('Autosave unavailable — use Save project');
+  setAutoSaveLabel('Autosave unavailable - use Save project');
   console.warn('Motion Path Studio autosave:',err);
  }finally{
   autoSaveBusy=false;
@@ -996,6 +1024,10 @@ document.addEventListener('change',e=>{
 document.addEventListener('pointerup',()=>scheduleAutoSave(),true);
 document.addEventListener('keyup',()=>scheduleAutoSave(),true);
 window.addEventListener('beforeunload',()=>{if(!autoSaveBusy){try{localStorage.setItem('motion-path-studio-last-exit',String(Date.now()))}catch{}}});
+
+$('pathHelpBtn').onclick=()=>{$('helpOverlay').style.display='flex'};
+$('helpClose').onclick=()=>{$('helpOverlay').style.display='none'};
+$('helpOverlay').onclick=e=>{if(e.target===$('helpOverlay'))$('helpOverlay').style.display='none'};
 
 select(0);draw();applyCanvasZoom(0);updateHistoryButtons();
 restoreAutoSave().then(restored=>{if(!restored){setAutoSaveLabel('Autosave ready');scheduleAutoSave()}});
