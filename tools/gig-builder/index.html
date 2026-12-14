@@ -82,18 +82,39 @@ header button {
 
 .layout {
   display: grid;
-  grid-template-columns: 400px 1fr;
-  min-height: calc(100vh - 56px);
+  grid-template-columns: 400px minmax(0, 1fr);
+  height: calc(100vh - 56px);
+  min-height: 0;
 }
 .form-panel {
   background: var(--card);
   border-right: 1px solid var(--border);
+  height: 100%;
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
   padding: 24px 20px 40px;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
 }
+.form-panel::-webkit-scrollbar { width: 9px; }
+.form-panel::-webkit-scrollbar-track { background: #f1f5f9; }
+.form-panel::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 2px solid #f1f5f9;
+  border-radius: 999px;
+}
+.form-panel::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
 .preview-panel {
   background: #e2e8f0;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 32px 20px;
   display: flex;
   justify-content: center;
@@ -326,8 +347,19 @@ button:hover { opacity: 0.92; }
 
 @media (max-width: 1000px) {
   .tabs { display: flex; }
-  .layout { grid-template-columns: 1fr; }
-  .form-panel, .preview-panel { display: none; }
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: calc(100vh - 56px);
+  }
+  .form-panel, .preview-panel {
+    display: none;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    overscroll-behavior: auto;
+    scrollbar-gutter: auto;
+  }
   .form-panel.active, .preview-panel.active { display: block; }
   .preview-panel { padding: 16px; }
 }
