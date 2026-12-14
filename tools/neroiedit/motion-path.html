@@ -203,6 +203,95 @@ aside.panel{
 .powered{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff08;font-size:11px;color:#606680;text-align:center;line-height:1.5}
 .powered a{color:#a090ff;text-decoration:none;font-weight:600}
 .powered a:hover{color:#c8b8ff}
+
+
+/* Independent sidebar scrolling: keep the workspace/canvas in view */
+@media (min-width:701px){
+  html,body{
+    height:100%;
+    overflow:hidden;
+  }
+  main{
+    height:calc(100dvh - 64px);
+    min-height:0;
+    overflow:hidden;
+    align-items:stretch;
+  }
+  main > aside.panel{
+    min-height:0;
+    max-height:100%;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    scrollbar-color:#596b91 #111b30;
+  }
+  main > aside.panel::-webkit-scrollbar{width:9px}
+  main > aside.panel::-webkit-scrollbar-track{
+    background:#111b30;
+    border-radius:10px;
+  }
+  main > aside.panel::-webkit-scrollbar-thumb{
+    background:#596b91;
+    border:2px solid #111b30;
+    border-radius:10px;
+  }
+  main > aside.panel::-webkit-scrollbar-thumb:hover{background:#8292ba}
+  .stage{
+    min-height:0;
+    height:100%;
+    overflow:hidden;
+  }
+  .canvas-wrap{
+    flex:1 1 auto;
+    height:auto;
+    min-height:0;
+    max-height:100%;
+  }
+}
+@media (max-width:700px){
+  html,body{height:auto;overflow:auto}
+  main{height:auto;overflow:visible}
+}
+
+
+/* Neroitech attribution at the bottom of the left tools sidebar */
+@media (min-width:701px){
+  main > aside.panel:first-child{
+    display:flex;
+    flex-direction:column;
+  }
+  main > aside.panel:first-child > .powered{
+    flex:0 0 auto;
+    margin-top:14px;
+    padding:12px 4px 2px;
+    border-top:1px solid #ffffff12;
+    color:#7f8eae;
+    font-size:11px;
+    letter-spacing:.3px;
+    line-height:1.5;
+    text-align:center;
+  }
+}
+main > aside.panel:first-child > .powered a{
+  color:#a090ff;
+  text-decoration:none;
+  font-weight:600;
+}
+main > aside.panel:first-child > .powered a:hover{
+  color:#c8b8ff;
+  text-decoration:underline;
+}
+@media (max-width:700px){
+  main > aside.panel:first-child > .powered{
+    margin-top:14px;
+    padding:12px 4px 2px;
+    border-top:1px solid #ffffff12;
+    color:#7f8eae;
+    font-size:11px;
+    text-align:center;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -232,6 +321,8 @@ aside.panel{
  <div class="row"><button id="randomScene">Surprise me</button><button id="resetScene">Reset scene</button></div>
  <p class="hint">Choose from 106 cartoon backdrops grouped by theme: gardens, fields, markets, castles, indoor, outdoor and fantasy. Recolor and adjust each scene; settings are saved with your project.</p>
 
+
+<div class="powered">Powered by <a href="https://niti.com.ng/" target="_blank" rel="noopener">Neroitech Inventions</a></div>
 </aside>
 <section class="stage">
 <div class="toolbar"><button id="playBtn" class="primary">▶ Preview</button><button id="stopBtn">■ Stop</button><button id="showPath" class="active">Path guides</button><button id="showRulers" class="active">Rulers & guides</button><button id="centerObj">Center object</button><label class="hint" for="canvasPreset">Output format</label><select id="canvasPreset" aria-label="Canvas size" style="max-width:180px"><option value="1280x720" selected>HD landscape · 1280 × 720</option><option value="1920x1080">PC / YouTube · 1920 × 1080</option><option value="1080x1920">Mobile / Stories · 1080 × 1920</option><option value="1080x1080">Square · 1080 × 1080</option><option value="1440x2560">Mobile 2K · 1440 × 2560</option><option value="2560x1440">PC 2K · 2560 × 1440</option><option value="3840x2160">PC 4K · 3840 × 2160</option></select><span class="hint" id="canvasSizeLabel">1920 × 1080</span><label class="hint" for="canvasZoom">Canvas zoom</label><input id="canvasZoom" type="range" min="0" max="300" step="5" value="0" aria-label="Canvas zoom" style="width:112px"><input id="canvasZoomNum" type="number" min="0" max="300" step="5" value="0" aria-label="Canvas zoom percentage" style="width:70px"><span class="hint" id="canvasZoomLabel">Fit</span><button id="canvasZoomFit" type="button">Fit</button><span id="autoSaveState" class="hint" role="status" aria-live="polite">Autosave ready</span></div>
@@ -271,7 +362,7 @@ aside.panel{
 <p class="hint">Exports at the selected canvas resolution. Choose landscape for PC video or portrait for mobile video. Higher bitrates preserve more detail and reduce compression artifacts. MP4 is used when your browser supports H.264; otherwise the app exports WebM.</p></section>
 </aside>
 </main>
-<footer class="powered" style="text-align:center;padding:12px 16px 18px;color:#7f8eae;font-size:11px;letter-spacing:.3px">Powered by <a href="https://niti.com.ng/" target="_blank" rel="noopener">Neroitech Inventions</a></footer>
+
 <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="dialog"><h3 id="confirmTitle">Start a new project?</h3><p id="confirmMessage">Your current work in this tab will be cleared.</p><div class="dialog-actions"><button id="confirmCancel">Cancel</button><button id="confirmOk" class="primary danger">Continue</button></div></div></div>
 <div class="overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog" style="width:min(520px,100%);max-height:80vh;overflow:auto"><h3 id="helpTitle">Path tools help</h3>
 <p><b>Freeform path</b></p>
