@@ -383,6 +383,25 @@ body.modal-open .bottom-nav {
     </div>
   </div>
 
+<!-- QUEST COMPLETION SUBMISSION MODAL -->
+<div class="overlay" id="questSubmitOverlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Submit Quest Completion</div>
+    <div class="modal-sub" id="questSubmitInfo">Enter your details below. Your submission will be copied so you can post it in the SnappQuest Telegram chat.</div>
+    <div class="field"><label>Profile link</label><input type="url" id="submitProfile" placeholder="https://x.com/yourprofile" required></div>
+    <div class="field"><label>Proof of quest completion</label><textarea id="submitProof" placeholder="Paste the post link, screenshot link, or other proof" required></textarea></div>
+    <div class="field"><label>Wallet network</label><select id="submitWalletNetwork" required><option value="">Loading supported networks…</option></select></div>
+    <div class="field"><label>Wallet address</label><input type="text" id="submitWallet" placeholder="Enter your wallet address" spellcheck="false" autocomplete="off" required></div>
+    <p id="walletValidationHint" style="font-size:.68rem;color:var(--muted2);margin:-4px 0 11px;">Choose your network. Your wallet address will be checked before copying.</p>
+    <div class="modal-actions">
+      <button class="btn btn-grad btn-full" onclick="submitQuestCompletion()"><i class="fas fa-paper-plane"></i> Copy &amp; Open Telegram</button>
+      <button class="btn btn-ghost btn-full" style="color:var(--muted2);" onclick="closeQuestSubmission()">Cancel</button>
+    </div>
+    <p style="font-size:.68rem;color:var(--muted2);margin-top:10px;text-align:center;">Telegram will open with the chat. Paste the copied message into the chat and send it.</p>
+  </div>
+</div>
+
 <!-- TX ALREADY USED CONFIRM -->
 <div class="overlay center" id="txUsedOverlay">
   <div class="modal">
@@ -654,15 +673,16 @@ liveQuests = rows.map(q => {
     reward: q.Reward || '',
     link: q.Link || '',
     trackCode: q['Track Code'] || '',
+    walletNetworks: parseWalletNetworks(q['Wallet Networks'] || q['Supported Wallets'] || q['Wallet Chains'] || ''),
     statusCode: status,
-    status: status === 0 ? 'live' : 'done',
+    status: (status === 0 || status === 3) ? 'live' : 'done',
     featured: status === 0,
     cat,
     emoji: CAT_EMOJI[cat] || '🚀',
     expiry: expiryRaw,
     isExpired
   };
-}).filter(q => q.status === 'live' && !q.isExpired);
+}).filter(q => (q.statusCode === 0 || q.statusCode === 3) && !q.isExpired);
     livePage = 1;
     renderLive();
   }catch(e){
@@ -813,6 +833,7 @@ const isExpired = expiryDate && expiryDate < new Date();
     reward: q.Reward || '',
     link: q.Link || '',
     trackCode: q['Track Code'] || '',
+    walletNetworks: parseWalletNetworks(q['Wallet Networks'] || q['Supported Wallets'] || q['Wallet Chains'] || ''),
     statusCode: status,
     status: status === 2 ? 'bounty' : 'other',
     featured: false,
@@ -909,6 +930,10 @@ function cardHTML(q, mode){
   } else if (mode === 'bounty') {
   actions = `<button class="btn btn-grad btn-sm" onclick="openLink('${esc(q.link)}')"><i class="fas fa-coins"></i> View Bounty</button>`
       + `<button class="btn btn-ghost btn-sm" onclick="copyTrack('${esc(q.trackCode)}')"><i class="fas fa-copy"></i> Copy track</button>`;
+} else if (q.statusCode === 3) {
+  actions = `<button class="btn btn-grad btn-sm" onclick="openQuestSubmission(this)"><i class="fas fa-clipboard-check"></i>Submit</button>`
+    + (q.link ? `<button class="btn btn-ghost btn-sm" onclick="openLink('${esc(q.link)}')"><i class="fas fa-eye"></i> View Quest</button>` : '')
+    + `<button class="btn btn-ghost btn-sm" onclick="shareCard(this)"><i class="fas fa-share-nodes"></i> Share</button>`;
 } else {
   actions = `<button class="btn btn-grad btn-sm" onclick="openLink('${esc(q.link)}')"><i class="fas fa-eye"></i> View</button>`
     + `<button class="btn btn-ghost btn-sm" onclick="copyTrack('${esc(q.trackCode)}')"><i class="fas fa-copy"></i> Copy</button>`
@@ -929,6 +954,93 @@ return `<article class="quest-card ${feat}" data-track="${esc(q.trackCode)}">
       <div class="quest-actions">${actions}</div>
     </div>
   </article>`;
+}
+
+let activeSubmissionQuest = null;
+
+// Only Solana and Polygon are enabled by default for now. Add other networks
+// to the quest's Wallet Networks column when you are ready to enable them.
+const DEFAULT_WALLET_NETWORKS = ['Solana', 'Polygon'];
+// Networks currently enabled for user selection. Add more here when ready.
+const AVAILABLE_WALLET_NETWORKS = ['Solana', 'Polygon'];
+
+function parseWalletNetworks(raw){
+  // A sheet value of 0 means: let the participant choose from all currently
+  // enabled networks (currently Solana and Polygon).
+  if(String(raw ?? '').trim() === '0') return [...DEFAULT_WALLET_NETWORKS];
+  const aliases = {
+    'sol':'Solana', 'solana':'Solana',
+    'matic':'Polygon', 'polygon':'Polygon',
+    'sui':'Sui',
+    'eth':'Ethereum', 'ethereum':'Ethereum',
+    'bsc':'BNB Smart Chain', 'bnb':'BNB Smart Chain', 'bnb smart chain':'BNB Smart Chain',
+    'base':'Base'
+  };
+  const items = String(raw || '').split(/[,;|\n]/).map(x => x.trim()).filter(Boolean);
+  return [...new Set(items.map(x => aliases[x.toLowerCase()] || x))].filter(x => AVAILABLE_WALLET_NETWORKS.includes(x));
+}
+
+function walletAddressIsValid(network, address){
+  const value = String(address || '').trim();
+  if(network === 'Solana') return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value);
+  if(network === 'Sui') return /^0x[0-9a-fA-F]{64}$/.test(value);
+  if(['Polygon','Ethereum','BNB Smart Chain','Base'].includes(network)) return /^0x[0-9a-fA-F]{40}$/.test(value);
+  return false;
+}
+
+function openQuestSubmission(button){
+  const card = button.closest('.quest-card');
+  if(!card) return;
+  const track = card.dataset.track || '';
+  activeSubmissionQuest = liveQuests.find(q => String(q.trackCode) === String(track));
+  if(!activeSubmissionQuest){ toast('Could not find this quest. Please refresh and try again.'); return; }
+  $('questSubmitInfo').textContent = `Quest: ${activeSubmissionQuest.title} · Track: ${activeSubmissionQuest.trackCode}. Enter your details to prepare your Telegram submission.`;
+  $('submitProfile').value = '';
+  $('submitProof').value = '';
+  $('submitWallet').value = '';
+  const networks = activeSubmissionQuest.walletNetworks.length ? activeSubmissionQuest.walletNetworks.filter(n => AVAILABLE_WALLET_NETWORKS.includes(n)) : DEFAULT_WALLET_NETWORKS;
+  $('submitWalletNetwork').innerHTML = '<option value="">Select wallet network</option>' + networks.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  $('walletValidationHint').textContent = `Supported for this quest: ${networks.join(', ')}. Address format is checked before submission.`;
+  $('questSubmitOverlay').classList.add('show');
+}
+
+function closeQuestSubmission(){
+  $('questSubmitOverlay').classList.remove('show');
+  activeSubmissionQuest = null;
+}
+
+async function submitQuestCompletion(){
+  if(!activeSubmissionQuest){ toast('Please reopen the quest submission form.'); return; }
+  const profile = $('submitProfile').value.trim();
+  const proof = $('submitProof').value.trim();
+  const network = $('submitWalletNetwork').value;
+  const wallet = $('submitWallet').value.trim();
+  if(!profile || !proof || !network || !wallet){ toast('Please complete all fields, including your wallet network.'); return; }
+  try {
+    const profileUrl = new URL(profile);
+    if(!['http:','https:'].includes(profileUrl.protocol)) throw new Error('Invalid profile URL');
+  } catch(e) { toast('Enter a valid profile link beginning with https://'); return; }
+  if(!walletAddressIsValid(network, wallet)){
+    const hint = network === 'Solana' ? 'Enter a valid Solana address (32–44 Base58 characters).' : network === 'Sui' ? 'Enter a valid Sui address (0x followed by 64 hexadecimal characters).' : 'Enter a valid EVM address (0x followed by 40 hexadecimal characters).';
+    toast(hint); $('submitWallet').focus(); return;
+  }
+  const message = [
+    'SNAPPQUEST — QUEST COMPLETION SUBMISSION',
+    `Quest: ${activeSubmissionQuest.title}`,
+    `Track Code: ${activeSubmissionQuest.trackCode}`,
+    `Profile Link: ${profile}`,
+    `Proof of Completion: ${proof}`,
+    `Wallet Network: ${network}`,
+    `Wallet Address: ${wallet}`
+  ].join('\n');
+  // Open the chat directly from the click handler so popup blockers do not suppress it.
+  window.open('https://t.me/SnappQuest_Chat', '_blank', 'noopener');
+  try {
+    await navigator.clipboard.writeText(message);
+    toast('Submission copied. Paste it into the SnappQuest Telegram chat and send.');
+  } catch(e) {
+    toast('Telegram opened, but copying failed. Please copy your details manually.');
+  }
 }
 
 function openLink(url){if(url)window.open(url,'_blank');else toast('No link set');}
