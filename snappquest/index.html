@@ -395,10 +395,11 @@ body.modal-open .bottom-nav {
     <div class="field"><label>Wallet address</label><input type="text" id="submitWallet" placeholder="Enter your wallet address" spellcheck="false" autocomplete="off" required></div>
     <p id="walletValidationHint" style="font-size:.68rem;color:var(--muted2);margin:-4px 0 11px;">Choose your network. Your wallet address will be checked before copying.</p>
     <div class="modal-actions">
-      <button class="btn btn-grad btn-full" onclick="submitQuestCompletion()"><i class="fas fa-paper-plane"></i> Copy &amp; Open Telegram</button>
+      <button class="btn btn-grad btn-full" id="copyQuestSubmissionBtn" onclick="copyQuestCompletion()"><i class="fas fa-copy"></i> Copy First</button>
+      <button class="btn btn-ghost btn-full" id="pasteQuestTelegramBtn" onclick="openTelegramForQuestSubmission()" disabled><i class="fab fa-telegram"></i> Paste on Telegram</button>
       <button class="btn btn-ghost btn-full" style="color:var(--muted2);" onclick="closeQuestSubmission()">Cancel</button>
     </div>
-    <p style="font-size:.68rem;color:var(--muted2);margin-top:10px;text-align:center;">Telegram will open with the chat. Paste the copied message into the chat and send it.</p>
+    <p id="questSubmitSteps" style="font-size:.72rem;color:var(--muted2);margin-top:10px;text-align:center;line-height:1.5;">Step 1: Complete the form and click <b>Copy First</b> to validate and copy all your details. Step 2: Click <b>Paste on Telegram</b> to open the SnappQuest chat, then paste your copied message and send it.</p>
   </div>
 </div>
 
@@ -957,6 +958,7 @@ return `<article class="quest-card ${feat}" data-track="${esc(q.trackCode)}">
 }
 
 let activeSubmissionQuest = null;
+let questSubmissionCopied = false;
 
 // Only Solana and Polygon are enabled by default for now. Add other networks
 // to the quest's Wallet Networks column when you are ready to enable them.
@@ -998,6 +1000,9 @@ function openQuestSubmission(button){
   $('submitProfile').value = '';
   $('submitProof').value = '';
   $('submitWallet').value = '';
+  questSubmissionCopied = false;
+  $('pasteQuestTelegramBtn').disabled = true;
+  $('questSubmitSteps').innerHTML = 'Step 1: Complete the form and click <b>Copy First</b> to validate and copy all your details. Step 2: Click <b>Paste on Telegram</b> to open the SnappQuest chat, then paste your copied message and send it.';
   const networks = activeSubmissionQuest.walletNetworks.length ? activeSubmissionQuest.walletNetworks.filter(n => AVAILABLE_WALLET_NETWORKS.includes(n)) : DEFAULT_WALLET_NETWORKS;
   $('submitWalletNetwork').innerHTML = '<option value="">Select wallet network</option>' + networks.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
   $('walletValidationHint').textContent = `Supported for this quest: ${networks.join(', ')}. Address format is checked before submission.`;
@@ -1009,22 +1014,22 @@ function closeQuestSubmission(){
   activeSubmissionQuest = null;
 }
 
-async function submitQuestCompletion(){
-  if(!activeSubmissionQuest){ toast('Please reopen the quest submission form.'); return; }
+function getQuestSubmissionMessage(){
+  if(!activeSubmissionQuest){ toast('Please reopen the quest submission form.'); return null; }
   const profile = $('submitProfile').value.trim();
   const proof = $('submitProof').value.trim();
   const network = $('submitWalletNetwork').value;
   const wallet = $('submitWallet').value.trim();
-  if(!profile || !proof || !network || !wallet){ toast('Please complete all fields, including your wallet network.'); return; }
+  if(!profile || !proof || !network || !wallet){ toast('Please complete all fields, including your wallet network.'); return null; }
   try {
     const profileUrl = new URL(profile);
     if(!['http:','https:'].includes(profileUrl.protocol)) throw new Error('Invalid profile URL');
-  } catch(e) { toast('Enter a valid profile link beginning with https://'); return; }
+  } catch(e) { toast('Enter a valid profile link beginning with https://'); $('submitProfile').focus(); return null; }
   if(!walletAddressIsValid(network, wallet)){
-    const hint = network === 'Solana' ? 'Enter a valid Solana address (32–44 Base58 characters).' : network === 'Sui' ? 'Enter a valid Sui address (0x followed by 64 hexadecimal characters).' : 'Enter a valid EVM address (0x followed by 40 hexadecimal characters).';
-    toast(hint); $('submitWallet').focus(); return;
+    const hint = network === 'Solana' ? 'Enter a valid Solana address (32–44 Base58 characters).' : 'Enter a valid Polygon address (0x followed by 40 hexadecimal characters).';
+    toast(hint); $('submitWallet').focus(); return null;
   }
-  const message = [
+  return [
     'SNAPPQUEST — QUEST COMPLETION SUBMISSION',
     `Quest: ${activeSubmissionQuest.title}`,
     `Track Code: ${activeSubmissionQuest.trackCode}`,
@@ -1033,14 +1038,31 @@ async function submitQuestCompletion(){
     `Wallet Network: ${network}`,
     `Wallet Address: ${wallet}`
   ].join('\n');
-  // Open the chat directly from the click handler so popup blockers do not suppress it.
-  window.open('https://t.me/SnappQuest_Chat', '_blank', 'noopener');
+}
+
+async function copyQuestCompletion(){
+  const message = getQuestSubmissionMessage();
+  if(!message) return;
   try {
     await navigator.clipboard.writeText(message);
-    toast('Submission copied. Paste it into the SnappQuest Telegram chat and send.');
+    questSubmissionCopied = true;
+    $('pasteQuestTelegramBtn').disabled = false;
+    $('questSubmitSteps').innerHTML = '<b>Details copied successfully!</b> Now click <b>Paste on Telegram</b> to open the SnappQuest chat. Paste your copied message there and send it.';
+    toast('All details copied. Next, click Paste on Telegram.');
   } catch(e) {
-    toast('Telegram opened, but copying failed. Please copy your details manually.');
+    questSubmissionCopied = false;
+    $('pasteQuestTelegramBtn').disabled = true;
+    toast('Could not copy automatically. Please check clipboard permission and try again.');
   }
+}
+
+function openTelegramForQuestSubmission(){
+  if(!questSubmissionCopied){
+    toast('Please click Copy First and copy your details before opening Telegram.');
+    return;
+  }
+  window.open('https://t.me/SnappQuest_Chat', '_blank', 'noopener');
+  toast('Telegram opened. Paste your copied details into the chat and send.');
 }
 
 function openLink(url){if(url)window.open(url,'_blank');else toast('No link set');}
