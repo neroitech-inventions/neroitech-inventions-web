@@ -76,10 +76,10 @@
   const URLMINI = {
     SHEET_ID: "1ZUUmPDQGseg5bGEagOeFy89akZRtFQAIm5MksrGOrtw",
     API_KEY: "AIzaSyCs8fSiITdfU4WyZRgKsWRlbhAKeJaVC0Q",
-    RANGE: "SHORTS!A:D",
+    RANGE: "SHORTS!A:E",
     GO_URL: "https://urlmini.github.io",
     FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLSdGOvrH7mRsviL6U8H8qYS8cy9-sijgyLfR4fAg4i3vF8fdag/formResponse",
-    FIELDS: { code: "entry.1136799663", url: "entry.314328174", user: "entry.1530086966" }
+    FIELDS: { code: "entry.1136799663", url: "entry.314328174", user: "entry.1530086966", track: "entry.32107167" }
   };
 
   const SAMPLE_HTML = ['<div class="card">',"  <h1>Hello</h1>","  <p>Edit HTML, CSS, or JS. Preview updates live.</p>",'  <button type="button" id="ping">Click me</button>',"</div>"].join("\n");
@@ -304,7 +304,14 @@
     document.body.appendChild(iframe);
     const form = document.createElement("form");
     form.method = "POST"; form.action = URLMINI.FORM_ACTION; form.target = iframe.name; form.style.display = "none";
-    const fields = { [URLMINI.FIELDS.code]: finalCode, [URLMINI.FIELDS.url]: dest, [URLMINI.FIELDS.user]: user, fvv: "1", pageHistory: "0" };
+    const fields = {
+  [URLMINI.FIELDS.code]: finalCode,
+  [URLMINI.FIELDS.url]: dest,
+  [URLMINI.FIELDS.user]: user,
+  [URLMINI.FIELDS.track]: "0",
+  fvv: "1",
+  pageHistory: "0"
+};
     Object.keys(fields).forEach(name => { const input = document.createElement("input"); input.type = "hidden"; input.name = name; input.value = fields[name]; form.appendChild(input); });
     document.body.appendChild(form);
     try {

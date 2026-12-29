@@ -680,13 +680,14 @@ button:hover { opacity: 0.92; }
 const URLMINI = {
   SHEET_ID: "1ZUUmPDQGseg5bGEagOeFy89akZRtFQAIm5MksrGOrtw",
   API_KEY: "AIzaSyCs8fSiITdfU4WyZRgKsWRlbhAKeJaVC0Q",
-  RANGE: "SHORTS!A:D",
+  RANGE: "SHORTS!A:E",
   GO_URL: "https://urlmini.github.io",
   FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLSdGOvrH7mRsviL6U8H8qYS8cy9-sijgyLfR4fAg4i3vF8fdag/formResponse",
   FIELDS: {
     code: "entry.1136799663",
     url: "entry.314328174",
-    user: "entry.1530086966"
+    user: "entry.1530086966",
+    track: "entry.32107167"
   }
 };
 
@@ -1100,6 +1101,7 @@ async function createShortLink(code, dest, user) {
       [URLMINI.FIELDS.code]: finalCode,
       [URLMINI.FIELDS.url]: dest,
       [URLMINI.FIELDS.user]: user,
+      [URLMINI.FIELDS.track]: 0,
       fvv: "1",
       pageHistory: "0"
     };
