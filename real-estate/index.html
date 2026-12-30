@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Isuru Property – simple tenant rent records in one place.">
+<title>Isuru Property – Your rent records all in one place</title>
+<link rel="icon" href="images/favicon.ico">
+<style>
+:root {
+  --ink: #0f1c2e;
+  --muted: #5b6b82;
+  --brand: #1e4fd6;
+  --brand-dark: #163a9e;
+  --brand-soft: #e8f0ff;
+  --bg: #f0f4fa;
+  --line: #dce4f0;
+  --green: #0f7a52;
+  --green-bg: #e6f7ef;
+  --red: #c03645;
+  --red-bg: #fff1f2;
+  --amber: #9a5b00;
+  --amber-bg: #fff6e6;
+  --surface: #ffffff;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(15, 40, 90, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 8% -10%, #dbe8ff 0%, transparent 42%), var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #0c1f42 0%, #1a3f8a 55%, #2563c7 100%);
+  color: #fff;
+  padding: 28px max(20px, calc((100% - 1080px) / 2));
+  box-shadow: 0 8px 28px rgba(12, 35, 80, 0.28);
+}
+header::after {
+  content: "";
+  position: absolute;
+  width: 280px; height: 280px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  right: 6%; top: -180px;
+  box-shadow: 0 0 0 40px rgba(255,255,255,0.05), 0 0 0 80px rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+.brand-home {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+.brand-home:hover { opacity: 0.85; }
+header h1 {
+  margin: 0;
+  font-size: clamp(22px, 3.2vw, 30px);
+  letter-spacing: -0.6px;
+  font-weight: 800;
+}
+header p {
+  margin: 6px 0 0;
+  color: #c9d9f7;
+  font-size: 14px;
+}
+
+/* Layout */
+main {
+  max-width: 1080px;
+  margin: 28px auto 40px;
+  padding: 0 16px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.panel:hover {
+  box-shadow: 0 14px 40px rgba(15, 40, 90, 0.1);
+}
+
+/* Login panels */
+#loginPanel, #adminLoginPanel {
+  max-width: 640px;
+  margin: 36px auto 20px;
+  padding: 30px;
+  border-radius: 20px;
+}
+#loginPanel h2, #adminLoginPanel h2 {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  margin: 0 0 4px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+  margin: 0 0 14px;
+}
+.muted { color: var(--muted); }
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #2f3f55;
+}
+input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cfd9ea;
+  border-radius: 12px;
+  background: #fbfcfe;
+  font: inherit;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+input:focus {
+  border-color: #6b92f0;
+  box-shadow: 0 0 0 4px rgba(30, 79, 214, 0.14);
+  outline: 0;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, var(--brand), #3a6dea);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(30, 79, 214, 0.28);
+  transition: transform 0.15s, filter 0.15s;
+}
+button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button.secondary {
+  background: var(--brand-soft);
+  color: #1a3f9a;
+  box-shadow: none;
+}
+button.light {
+  background: #eef1f7;
+  color: #2f3f55;
+  box-shadow: none;
+}
+button:focus { outline: 3px solid #8eb0ff; outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.login-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: 18px;
+}
+.login-row > div { flex: 1; }
+.error {
+  color: var(--red);
+  margin-top: 10px;
+  font-weight: 650;
+  min-height: 1.2em;
+}
+.hidden { display: none !important; }
+
+/* Info cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.info {
+  background: linear-gradient(145deg, #f7f9fd, #f2f5fb);
+  border: 1px solid #e8eef7;
+  padding: 14px 16px;
+  border-radius: 14px;
+  min-height: 78px;
+  transition: transform 0.18s, border-color 0.18s;
+}
+.info:hover {
+  transform: translateY(-2px);
+  border-color: #d0dcf5;
+}
+.info small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.info strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.info strong.payment-details {
+  display: block;
+  white-space: pre-line;
+  line-height: 1.75;
+}
+
+/* Status badges */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+.status.ok { background: var(--green-bg); color: var(--green); }
+.status.bad { background: var(--red-bg); color: var(--red); }
+.status.soon { background: var(--amber-bg); color: var(--amber); }
+
+/* Alerts */
+.alert {
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin: 14px 0 0;
+  font-weight: 650;
+  border: 1px solid transparent;
+}
+.alert.bad { background: var(--red-bg); color: #9a2a2a; border-color: #ffd0d5; }
+.alert.soon { background: var(--amber-bg); color: #7a4800; border-color: #f5e0a8; }
+.alert.active { background: #e8f7f0; color: #146040; border-color: #b8e6d0; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.actions button { font-size: 13px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 8px;
+}
+th, td {
+  text-align: left;
+  padding: 12px 11px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+th {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: #f6f8fc;
+  font-weight: 700;
+}
+th:first-child { border-radius: 10px 0 0 10px; }
+th:last-child { border-radius: 0 10px 10px 0; }
+td { font-size: 14px; }
+td button { padding: 7px 11px; font-size: 12px; }
+
+/* Receipt */
+.receipt {
+  border: 1px dashed #b0bfd4;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 12px;
+  background: #fbfdff;
+}
+.receipt h2 { color: var(--brand); margin-top: 0; }
+
+#dashboard > .panel:first-child { border-top: 4px solid var(--brand); }
+#tenantName { font-size: 22px; letter-spacing: -0.4px; }
+
+.payment-actions { margin-top: 10px; }
+.payment-actions button { padding: 8px 12px; font-size: 12px; }
+#copyNotice {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+/* Back to top */
+#backToTop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0c1f42, #2563c7);
+  box-shadow: 0 8px 22px rgba(12, 31, 66, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+#backToTop.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+#backToTop .top-arrow { font-size: 16px; line-height: 1; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 8px 20px 36px;
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  main { margin: 16px auto 30px; padding: 0 12px; }
+  .grid { grid-template-columns: 1fr; }
+  .login-row { flex-direction: column; align-items: stretch; }
+  .login-row button { width: 100%; margin-top: 4px; }
+  .panel { padding: 18px; border-radius: 14px; }
+  #loginPanel, #adminLoginPanel { margin: 20px auto; padding: 22px; }
+  header { padding: 20px 16px; }
+  th, td { padding: 10px 8px; white-space: nowrap; }
+  .actions button { flex: 1; min-width: 120px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print, header, footer, #loginPanel, #adminLoginPanel, #dashboardActions, #backToTop { display: none !important; }
+  main { margin: 0; max-width: none; padding: 0; }
+  .panel { box-shadow: none; border: 0; padding: 0; margin: 0; }
+  .receipt { border: 0; background: #fff; }
+}
+
+/* Modern quick notice generator */
+.quick-notice-panel { border: 1px solid #cbd9f3; background: linear-gradient(145deg,#fff 0%,#f7faff 100%); }
+.quick-notice-heading { display:flex; align-items:center; gap:15px; margin-bottom:22px; }
+.quick-notice-heading h2 { margin:2px 0 3px; font-size:22px; }
+.quick-notice-heading p { margin:0; }
+.quick-notice-icon { width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; border-radius:16px; color:#fff; font-size:25px; background:linear-gradient(135deg,#1746b2,#4384f5); box-shadow:0 8px 18px rgba(30,79,214,.22); }
+.quick-notice-eyebrow { color:#315db5; font-size:10px; font-weight:800; letter-spacing:1.35px; }
+.quick-notice-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(230px,.85fr); gap:22px; align-items:start; }
+.quick-notice-form { min-width:0; }
+.quick-notice-form .field { margin-bottom:16px; }
+.quick-notice-form select,.quick-notice-form input,.quick-notice-form textarea { border-radius:12px; border:1px solid #cbd6e7; background:#fff; }
+.quick-notice-form select { width:100%; min-height:50px; padding:0 44px 0 15px; color:#172b4d; font-weight:650; font-size:15px; appearance:none; cursor:pointer; background-color:#fff; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23315db5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 15px center; box-shadow:0 2px 6px rgba(24,52,95,.04); }
+.quick-notice-form select:focus,.quick-notice-form input:focus,.quick-notice-form textarea:focus { outline:3px solid rgba(49,93,181,.14); border-color:#4778d5; }
+.tenant-search-wrap { position:relative; margin-bottom:8px; }
+.tenant-search-wrap input { width:100%; min-height:44px; padding:10px 14px 10px 42px; }
+.tenant-search-wrap:before { content:'⌕'; position:absolute; left:15px; top:5px; font-size:24px; color:#617796; pointer-events:none; }
+.quick-notice-form input[type=date] { width:100%; min-height:48px; padding:10px 13px; }
+.quick-notice-form textarea { min-height:145px; resize:vertical; }
+.quick-notice-preview { padding:20px; border:1px solid #d6e2f5; border-radius:16px; background:#edf4ff; min-width:0; }
+.quick-notice-preview h3 { margin:8px 0 4px; font-size:20px; overflow-wrap:anywhere; }
+.quick-notice-preview p { margin:4px 0; color:#52647e; font-size:13px; }
+.quick-notice-preview-rule { height:1px; background:#cfdbef; margin:17px 0; }
+.quick-notice-preview-row { display:flex; flex-direction:column; gap:2px; padding:8px 0; border-bottom:1px solid #dce6f5; }
+.quick-notice-preview-row span { color:#64748b; font-size:11px; }
+.quick-notice-preview-row strong { color:#182b49; font-size:13px; overflow-wrap:anywhere; }
+.quick-notice-hint { margin-top:15px !important; font-size:11px !important; }
+@media(max-width:680px) { .quick-notice-layout { grid-template-columns:1fr; } .quick-notice-heading { align-items:flex-start; } .quick-notice-panel { padding:18px; } }
+
+
+.admin-tools select,.admin-tools input { min-height:46px; }
+@media(max-width:640px) { .admin-tools { grid-template-columns:1fr !important; } }
+
+</style>
+</head>
+<body>
+<header id="pageTop">
+  <a href="index.html" class="brand-home">
+    <h1 id="appName">Isuru Property</h1>
+  </a>
+  <p>Your rent records all in one place.</p>
+</header>
+
+<main>
+  <!-- Tenant login -->
+  <section class="panel" id="loginPanel">
+    <h2>Tenant login</h2>
+    <p class="muted">Enter the phone number registered with your landlord.</p>
+    <div class="login-row">
+      <div>
+        <label for="phoneInput">Phone number</label>
+        <input id="phoneInput" inputmode="tel" autocomplete="tel" placeholder="e.g. 08012345678">
+      </div>
+      <button id="loginBtn" type="button">View my rent</button>
+    </div>
+    <div id="loginError" class="error" role="alert"></div>
+    <p class="muted" style="font-size:13px;margin:14px 0 0">No OTP is sent.</p>
+  </section>
+
+  <!-- Admin login -->
+  <section class="panel" id="adminLoginPanel">
+    <h2>Admin login</h2>
+    <p class="muted">Property manager access to all houses, tenants and rent status.</p>
+    <div class="login-row">
+      <div>
+        <label for="adminUser">Username</label>
+        <input id="adminUser" autocomplete="username" placeholder="Admin username">
+      </div>
+      <div>
+        <label for="adminPin">Password / PIN</label>
+        <input id="adminPin" type="password" autocomplete="current-password" placeholder="Admin password">
+      </div>
+      <button id="adminLoginBtn" type="button">Open admin dashboard</button>
+    </div>
+    <div id="adminLoginError" class="error" role="alert"></div>
+  </section>
+
+  <!-- Admin dashboard -->
+  <section id="adminDashboard" class="hidden">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div>
+          <h2 style="margin-bottom:2px">Property overview</h2>
+          <p class="muted" style="margin:0">All houses and tenant rent records</p>
+        </div>
+        <span class="status ok">ADMIN</span>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="info"><small>Total houses</small><strong id="adminHouseCount">0</strong></div>
+        <div class="info"><small>Total tenants</small><strong id="adminTenantCount">0</strong></div>
+        <div class="info"><small>Monthly rent total</small><strong id="adminMonthlyTotal">₦0</strong></div>
+        <div class="info"><small>Yearly rent total</small><strong id="adminYearlyTotal">₦0</strong></div>
+        <div class="info"><small>Expired tenants</small><strong id="adminExpiredCount">0</strong></div>
+        <div class="info"><small>Expiring within 30 days</small><strong id="adminSoonCount">0</strong></div>
+      </div>
+      <div class="actions no-print">
+        <button id="adminAlertBtn" class="secondary" type="button">Play rent alert for expired tenants</button>
+        <button id="adminPrintBtn" class="secondary" type="button">Print overview</button>
+        <button id="adminLogoutBtn" class="light" type="button">Log out</button>
+      </div>
+      <p class="muted" id="adminAlertNote" style="font-size:13px;margin:12px 0 0"></p>
+    </div>
+
+    <div class="panel">
+      <h2>All houses and tenants</h2>
+      <div class="admin-tools no-print" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0 16px">
+        <div><label for="adminStatusFilter">Quick sort by rent status</label><select id="adminStatusFilter" style="width:100%;padding:12px;border:1px solid #cfd9ea;border-radius:12px;background:#fff;font:inherit"><option value="all">All tenants (expired first)</option><option value="expired">Expired rent</option><option value="soon">Expiring soon</option><option value="active">Active rent</option><option value="unknown">Unknown status</option></select></div>
+        <div><label for="adminTenantSearch">Search tenant / house / phone</label><input id="adminTenantSearch" placeholder="Type a name, house or phone number"></div>
+      </div>
+      <p class="muted" id="adminResultsSummary" style="font-size:13px;margin:0 0 8px"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tenant</th>
+              <th>House</th>
+              <th>Property type</th>
+              <th>Location</th>
+              <th>Monthly rent</th>
+              <th>Yearly rent</th>
+              <th>Paid through</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminTenantRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel no-print" id="tenantMessageBuilder">
+      <h2>Tenant Message Builder</h2>
+      <p class="muted">Choose a tenant and a ready-made message. Edit it if needed, then copy and send it by WhatsApp or SMS.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+        <div><label for="messageTenantSelect">Choose tenant</label><select id="messageTenantSelect" style="width:100%;padding:12px;border:1px solid #cfd9ea;border-radius:12px;background:#fff;font:inherit"><option value="">Choose a tenant</option></select></div>
+        <div><label for="messageTemplateSelect">Built-in message</label><select id="messageTemplateSelect" style="width:100%;padding:12px;border:1px solid #cfd9ea;border-radius:12px;background:#fff;font:inherit">
+          <option value="expired_polite">Expired rent – polite reminder</option>
+          <option value="expired_firm">Expired rent – follow-up</option>
+          <option value="expired_query">Query – rent has expired</option>
+          <option value="soon">Rent expiring soon</option>
+          <option value="active">Active rent – confirmation</option>
+          <option value="payment_details">Payment reminder with account details</option>
+          <option value="thank_you">Thank you for payment</option>
+        </select></div>
+      </div>
+      <div style="margin-top:12px"><label for="tenantMessageText">Message to copy</label><textarea id="tenantMessageText" rows="7" style="width:100%;padding:13px;border:1px solid #cfd9ea;border-radius:12px;font:inherit;resize:vertical" placeholder="Select a tenant to generate a message"></textarea></div>
+      <div class="actions"><button id="copyTenantMessageBtn" type="button">Copy message</button><span id="tenantMessageStatus" class="muted" role="status" aria-live="polite"></span></div>
+    </div>
+
+    <div class="panel no-print quick-notice-panel" id="quickNoticeGenerator">
+      <div class="quick-notice-heading">
+        <div class="quick-notice-icon" aria-hidden="true">✉</div>
+        <div>
+          <span class="quick-notice-eyebrow">DOCUMENT CENTER</span>
+          <h2>Quick Notice Generator</h2>
+          <p class="muted">Create a ready-to-print notice for any tenant saved in Isuru Property.</p>
+        </div>
+      </div>
+      <div class="quick-notice-layout">
+        <div class="quick-notice-form">
+          <div class="field">
+            <label for="noticeTenantSearch">1. Find and choose a tenant</label>
+            <div class="tenant-search-wrap"><input id="noticeTenantSearch" type="search" placeholder="Search tenant name or house…" autocomplete="off" aria-label="Search saved tenants"></div>
+            <select id="noticeTenantSelect" aria-label="Choose saved tenant">
+              <option value="">Choose a tenant</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="noticeIssueDate">2. Notice date</label>
+            <input id="noticeIssueDate" type="date">
+          </div>
+          <div class="field">
+            <label for="noticeVacateDate">3. Date to vacate</label>
+            <input id="noticeVacateDate" type="date">
+            <small class="muted">Enter the date the tenant is being asked to vacate by.</small>
+          </div>
+          <div class="field">
+            <label for="noticeMessage">4. Notice message</label>
+            <textarea id="noticeMessage" rows="6">This is a formal notice regarding your tenancy at the property stated below. Please contact the landlord/property manager promptly to discuss this notice and any necessary next steps. Kindly treat this matter as important.</textarea>
+            <small class="muted">A standard message is provided. You can edit it before printing.</small>
+          </div>
+          <div class="actions">
+            <button type="button" id="printQuickNoticeTemplateBtn">Generate and print notice</button>
+          </div>
+          <p class="muted" id="quickNoticeTemplateStatus" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="quick-notice-preview" aria-live="polite">
+          <span class="quick-notice-eyebrow">NOTICE RECIPIENT</span>
+          <h3 id="noticePreviewName">Select a tenant</h3>
+          <p id="noticePreviewHouse">Tenant and property details will appear here.</p>
+          <div class="quick-notice-preview-rule"></div>
+          <div class="quick-notice-preview-row"><span>Phone</span><strong id="noticePreviewPhone">-</strong></div>
+          <div class="quick-notice-preview-row"><span>Location</span><strong id="noticePreviewLocation">-</strong></div>
+          <div class="quick-notice-preview-row"><span>Rent expiry</span><strong id="noticePreviewExpiry">-</strong></div>
+          <div class="quick-notice-preview-row"><span>Vacate by</span><strong id="noticePreviewVacate">Not set</strong></div>
+          <p class="quick-notice-hint">Tenant and property details are filled from the saved tenant record.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tenant dashboard -->
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div>
+          <h2 id="tenantName" style="margin-bottom:2px"></h2>
+          <div class="muted" id="tenantTitle"></div>
+        </div>
+        <span id="statusBadge" class="status"></span>
+      </div>
+      <div id="rentAlert"></div>
+      <div class="grid" style="margin-top:14px">
+        <div class="info"><small>Property / house</small><strong id="houseName"></strong></div>
+        <div class="info"><small>Property type</small><strong id="propertyType"></strong></div>
+        <div class="info"><small>House location</small><strong id="houseLocation"></strong></div>
+        <div class="info"><small>Monthly rent</small><strong id="rentAmount"></strong></div>
+        <div class="info"><small>Yearly rent (12 months)</small><strong id="yearlyRentAmount"></strong></div>
+        <div class="info"><small>Rent paid through</small><strong id="paidThrough"></strong></div>
+        <div class="info"><small>Next expiry date</small><strong id="expiryDate"></strong></div>
+        <div class="info">
+          <small>Where to pay</small>
+          <strong id="paymentInstructions" class="payment-details"></strong>
+          <div class="payment-actions no-print">
+            <button type="button" class="secondary" id="copyPaymentBtn">Copy payment details</button>
+            <span id="copyNotice" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <div id="tenantQuickNotice" class="alert soon hidden" aria-live="polite"></div>
+      <div class="actions no-print" id="dashboardActions">
+        <button id="printTenantRentSummaryBtn" class="secondary" type="button">Print rent expiry details</button>
+        <button id="logoutBtn" class="light" type="button">Log out</button>
+      </div>
+    </div>
+
+    <div class="panel hidden" aria-hidden="true">
+      <h2>Payment history - last 12 months</h2>
+      <p class="muted">Only months marked as paid by the landlord appear here. Future months covered by advance rent are shown separately below.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Payment date</th>
+              <th>Period covered</th>
+              <th>Amount</th>
+              <th>Receipt</th>
+            </tr>
+          </thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
+      <div id="noHistory" class="muted hidden">No payment records have been added yet. Please contact the landlord.</div>
+    </div>
+
+    <div class="panel hidden" aria-hidden="true">
+      <h2>Advance rent / future coverage</h2>
+      <div id="advanceText" class="muted"></div>
+    </div>
+
+    <div class="panel hidden" id="receiptPanel" aria-hidden="true">
+      <h2>Receipt details</h2>
+      <p class="muted">Select a payment from the history to view and print its receipt.</p>
+      <div id="receiptContent" class="receipt">No receipt selected.</div>
+      <div class="actions no-print">
+        <button id="printReceiptBtn" class="secondary" type="button" disabled>Print receipt</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>For rent-related enquiries, please contact your landlord directly.</footer>
+
+<button type="button" id="backToTop" aria-label="Back to top" title="Back to top">
+  <span class="top-arrow" aria-hidden="true">↑</span>
+  <span>Back to top</span>
+</button>
+
+<script>
+"use strict";
+
+/* ==========================================================
+   EDITABLE AREA 1: PROPERTY / APP DETAILS
+   ========================================================== */
+const APP_SETTINGS = {
+  appName: "Isuru Property",
+  currency: "₦",
+  paymentInstructions: "Account number: 8133234965\nAccount name: Mary Isuru\nBank: Moniepoint",
+  managerContact: "Mary Isuru"
+};
+
+/* ADMIN LOGIN - front-end only, not real security.
+   Change these values before publishing. */
+const ADMIN_LOGIN = { username: "mary", password: "pass" };
+
+/* ==========================================================
+   EDITABLE AREA 2: TENANT RECORDS
+   Add one object per tenant.
+   phones: array of numbers that can log in.
+   expiryDate / paidThroughDate: YYYY-MM-DD
+   paidMonths: list of "YYYY-MM" marked paid by landlord
+   Quick notices are generated as standalone printable templates in the admin dashboard.
+   ========================================================== */
+const TENANTS = [
+  // Kotokoto House No. 2 - 4 stores
+  {
+    phones: [], name: "Issiah", title: "Tenant", houseName: "Kotokoto Store",
+    propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 10000,
+    paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08037477565"], name: "Doreen Feboke", title: "Tenant", houseName: "Kotokoto Store",
+    propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 10000,
+    paidThroughDate: "2026-02-28", expiryDate: "2026-02-28", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08138955921", "08153757621"], name: "Lovely", title: "Tenant", houseName: "Kotokoto Store",
+    propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 10000,
+    paidThroughDate: "2026-09-30", expiryDate: "2026-09-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08030939879"], name: "Eboma Saturday", title: "Tenant", houseName: "Kotokoto Store",
+    propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 10000,
+    paidThroughDate: "2027-02-28", expiryDate: "2027-02-28", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08074941783"], name: "Esiri Doris", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Self Contained", houseLocation: "Kotokoto House, Udu", rentAmount: 25000,
+    paidThroughDate: "2027-09-30", expiryDate: "2027-09-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08064070562", "09060400213"], name: "Tijoyoye Agnes", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Self Contained", houseLocation: "Kotokoto House, Udu", rentAmount: 25000,
+    paidThroughDate: "2027-05-31", expiryDate: "2027-05-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08034420907", "08057212814"], name: "Felicia Agboro", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Self Contained", houseLocation: "Kotokoto House, Udu", rentAmount: 25000,
+    paidThroughDate: "2027-03-31", expiryDate: "2027-03-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["09038741130"], name: "Atari Itise", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Self Contained", houseLocation: "Kotokoto House, Udu", rentAmount: 25000,
+    paidThroughDate: "2027-01-31", expiryDate: "2027-01-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08167385212", "08122061732"], name: "Edima Aaron", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Bedsitter", houseLocation: "Kotokoto House, Udu", rentAmount: 20000,
+    paidThroughDate: "2027-11-30", expiryDate: "2027-11-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+
+  // Kotokoto House No. 1 - 1 store
+  {
+    phones: ["07035423176"], name: "Happiness Chidinma", title: "Tenant", houseName: "Kotokoto Store",
+    propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 15000,
+    paidThroughDate: "2027-08-31", expiryDate: "2027-08-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["09159038273"], name: "Miracle Mukoro", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Bedsitter", houseLocation: "Kotokoto House, Udu", rentAmount: 20000,
+    paidThroughDate: "2027-01-31", expiryDate: "2027-01-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08028807594"], name: "Amechi Engene", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Two Bedroom", houseLocation: "Kotokoto House, Udu", rentAmount: 30000,
+    paidThroughDate: "2026-10-31", expiryDate: "2026-10-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08165252803"], name: "David Oghenevwegba", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Two Bedroom", houseLocation: "Kotokoto House, Udu", rentAmount: 41666.666666666,
+    paidThroughDate: "2027-08-31", expiryDate: "2027-08-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["07068165133"], name: "Kelvin Isaan", title: "Tenant", houseName: "Kotokoto House",
+    propertyType: "Not specified", houseLocation: "Kotokoto House, Udu", rentAmount: 50000,
+    paidThroughDate: "2027-07-31", expiryDate: "2027-07-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+
+  // Udu Garage House
+  {
+    phones: ["07068084218", "08107820382"], name: "Queen Duku", title: "Tenant", houseName: "Udu Garage House",
+    propertyType: "Self Contain", houseLocation: "Isuru Close, Behind Udu Garage", rentAmount: 25000,
+    paidThroughDate: "2027-04-30", expiryDate: "2027-04-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08169972250", "080724176758"], name: "Felicia Ohis", title: "Tenant", houseName: "Udu Garage House",
+    propertyType: "Self Contain", houseLocation: "Isuru Close, Behind Udu Garage", rentAmount: 25000,
+    paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08039324541", "08026460498"], name: "Yaya Yusuf", title: "Tenant", houseName: "Udu Garage House",
+    propertyType: "Self Contain", houseLocation: "Isuru Close, Behind Udu Garage", rentAmount: 25000,
+    paidThroughDate: "2027-01-31", expiryDate: "2027-01-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+
+  // Ughelli Ekiugbo House
+  {
+    phones: ["07032480644", "08072246811"], name: "Oghenetega", title: "Tenant", houseName: "Ughelli Ekiugbo House",
+    propertyType: "Self Contain", houseLocation: "Ughelli Ekiugbo", rentAmount: 20000,
+    paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08030645744"], name: "Kingsley", title: "Tenant", houseName: "Ughelli Ekiugbo House",
+    propertyType: "Self Contain", houseLocation: "Ughelli Ekiugbo", rentAmount: 23000,
+    paidThroughDate: "2027-06-30", expiryDate: "2027-06-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+
+  // Panama L/O House
+  {
+    phones: ["08068538471", "08137842169"], name: "Edore", title: "Tenant", houseName: "Panama L/O House",
+    propertyType: "Bedsitter", houseLocation: "Panama L/O, Ughelli", rentAmount: 20000,
+    paidThroughDate: "2027-08-31", expiryDate: "2027-08-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08109965358", "08066373979", "08069802376"], name: "Charlea Otuya", title: "Tenant", houseName: "Panama L/O House",
+    propertyType: "Self Contain", houseLocation: "Panama L/O, Ughelli", rentAmount: 25000,
+    paidThroughDate: "2027-09-30", expiryDate: "2027-09-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["09041256646", "07073819072"], name: "Samual Oghenerero", title: "Tenant", houseName: "Panama L/O House",
+    propertyType: "Self Contain", houseLocation: "Panama L/O, Ughelli", rentAmount: 25000,
+    paidThroughDate: "2027-09-30", expiryDate: "2027-09-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["08079497200"], name: "Orubu Miracle", title: "Tenant", houseName: "Panama L/O House",
+    propertyType: "Self Contain", houseLocation: "Panama L/O, Ughelli", rentAmount: 25000,
+    paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+
+  // Amekpa House
+  {
+    phones: ["07067167432", "08075332763"], name: "Matthew Ekwela", title: "Tenant", houseName: "Amekpa House",
+    propertyType: "Two Bedroom", houseLocation: "Amekpa House, Ughelli", rentAmount: 25000,
+    paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["07066112961"], name: "Chidi Okoro", title: "Tenant", houseName: "Amekpa House",
+    propertyType: "Self Contain", houseLocation: "Amekpa House, Ughelli", rentAmount: 20000,
+    paidThroughDate: "2027-06-30", expiryDate: "2027-06-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["07073102722", "07059964631", "09156241394"], name: "Emmanuel Erelun", title: "Tenant", houseName: "Amekpa House",
+    propertyType: "Two Bedroom", houseLocation: "Amekpa House, Ughelli", rentAmount: 25000,
+    paidThroughDate: "2026-11-30", expiryDate: "2026-11-30", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  },
+  {
+    phones: ["07039222995", "08111879605"], name: "Sunday Killion", title: "Tenant", houseName: "Amekpa House",
+    propertyType: "Two Bedroom", houseLocation: "Amekpa House, Ughelli", rentAmount: 25000,
+    paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+  }
+];
+
+/* ==========================================================
+   APP LOGIC - do not edit below unless you know what you are doing
+   ========================================================== */
+const $ = id => document.getElementById(id);
+let activeTenant = null;
+let selectedPayment = null;
+let adminStatusFilter = "all";
+let adminSearchTerm = "";
+
+$("appName").textContent = APP_SETTINGS.appName;
+document.title = APP_SETTINGS.appName + " – Your rent records all in one place";
+
+function normalisePhone(value) {
+  return String(value || "").replace(/\D/g, "").replace(/^234/, "0");
+}
+
+function parseLocalDate(value) {
+  if (!value) return null;
+  const match = String(value).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!match) return null;
+  const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  return date;
+}
+
+function formatDate(value) {
+  if (!value) return "Not recorded";
+  const d = parseLocalDate(value);
+  return d ? d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : String(value);
+}
+
+function money(value) {
+  return APP_SETTINGS.currency + Number(value || 0).toLocaleString();
+}
+
+function rentStatus(expiry) {
+  if (!expiry) return "unknown";
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const end = parseLocalDate(expiry);
+  if (!end) return "unknown";
+  const days = Math.ceil((end - today) / 86400000);
+  if (days < 0) return "expired";
+  if (days <= 30) return "soon";
+  return "active";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])
+  );
+}
+
+function playAlert() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = new AudioContext();
+    [0, 0.35, 0.7].forEach(delay => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + delay + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + 0.24);
+    });
+    setTimeout(() => ctx.close(), 1400);
+  } catch (e) {
+    console.warn("Audio alert unavailable", e);
+  }
+}
+
+function login() {
+  const phone = normalisePhone($("phoneInput").value);
+  $("loginError").textContent = "";
+  if (!phone) {
+    $("loginError").textContent = "Enter your registered phone number.";
+    return;
+  }
+  const tenant = TENANTS.find(t => {
+    const registered = Array.isArray(t.phones) ? t.phones : (t.phone ? [t.phone] : []);
+    return registered.some(n => normalisePhone(n) === phone);
+  });
+  if (!tenant) {
+    $("loginError").textContent = "Phone number not found. Please contact your landlord.";
+    return;
+  }
+  activeTenant = tenant;
+  renderDashboard();
+  $("loginPanel").classList.add("hidden");
+  $("adminLoginPanel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderDashboard() {
+  const t = activeTenant;
+  const state = rentStatus(t.expiryDate);
+
+  $("tenantName").textContent = t.name;
+  $("tenantTitle").textContent = t.title || "Tenant";
+  $("houseName").textContent = t.houseName;
+  $("propertyType").textContent = t.propertyType || "Not specified";
+  $("houseLocation").textContent = t.houseLocation;
+  $("rentAmount").textContent = money(t.rentAmount);
+  $("yearlyRentAmount").textContent = money(Number(t.rentAmount || 0) * 12);
+  $("paidThrough").textContent = formatDate(t.paidThroughDate);
+  $("expiryDate").textContent = formatDate(t.expiryDate);
+  $("paymentInstructions").textContent = t.paymentInstructions || APP_SETTINGS.paymentInstructions;
+
+  const badge = $("statusBadge");
+  badge.className = "status " + (state === "expired" ? "bad" : state === "soon" ? "soon" : "ok");
+  badge.textContent = state === "expired" ? "RENT EXPIRED" : state === "soon" ? "EXPIRING SOON" : "RENT ACTIVE";
+
+  if (state === "expired") {
+    $("rentAlert").innerHTML =
+      `<div class="alert bad">Your rent expired on ${escapeHTML(formatDate(t.expiryDate))}. Please contact the landlord.</div>
+       <div class="actions no-print"><button type="button" class="secondary" id="printExpiryRecordBtn">Print rent expiry record</button></div>`;
+    const btn = $("printExpiryRecordBtn");
+    if (btn) btn.addEventListener("click", printExpiryRecord);
+  } else if (state === "soon") {
+    $("rentAlert").innerHTML = '<div class="alert soon">Your rent is approaching its expiry date. Please arrange renewal.</div>';
+  } else {
+    $("rentAlert").innerHTML = '<div class="alert active">Your rent is currently active.</div>';
+  }
+
+  const quickNoticeBox = $("tenantQuickNotice");
+  const notice = t.quickNotice;
+  if (notice && notice.issued) {
+    quickNoticeBox.classList.remove("hidden");
+    quickNoticeBox.innerHTML = `<strong>QUICK NOTICE ISSUED</strong><br>Notice date: ${escapeHTML(formatDate(notice.issueDate))}${notice.details || notice.note ? `<br>${escapeHTML(notice.details || notice.note)}` : ""}`;
+  } else {
+    quickNoticeBox.classList.add("hidden");
+    quickNoticeBox.textContent = "";
+  }
+  renderHistory();
+  $("advanceText").textContent = t.advanceCoverage || "No advance rent recorded.";
+  selectedPayment = null;
+  $("receiptContent").textContent = "Select a payment from the history to view and print its receipt.";
+  $("printReceiptBtn").disabled = true;
+}
+
+function printTenantRentSummary() {
+  const t = activeTenant;
+  if (!t) return;
+  const notice = t.quickNotice && t.quickNotice.issued;
+  const w = window.open("", "_blank", "width=720,height=800");
+  if (!w) {
+    alert("Please allow pop-ups to print the rent details.");
+    return;
+  }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Tenant Rent Details</title>
+    <style>body{font:16px Arial,sans-serif;padding:36px;color:#172033;line-height:1.55}h1{margin-bottom:4px}h2{margin-top:24px} .detail{padding:18px;border:1px solid #d6dce5;border-radius:12px}</style></head><body>
+    <h1>${escapeHTML(APP_SETTINGS.appName)}</h1><h2>Tenant Rent Details</h2><div class="detail">
+    <p><b>Tenant name:</b> ${escapeHTML(tenantDisplayName(t))}</p>
+    <p><b>Tenant name:</b> ${escapeHTML(tenantDisplayName(t))}</p>
+    <p><b>House / compound:</b> ${escapeHTML(t.houseName || "Not recorded")}</p>
+    <p><b>House contact:</b> ${escapeHTML(APP_SETTINGS.managerContact || "Property Manager")}</p>
+    <p><b>Rent expires:</b> ${escapeHTML(formatDate(t.expiryDate))}</p>
+    ${notice ? `<p><b>QUICK NOTICE ISSUED</b></p><p><b>Notice date:</b> ${escapeHTML(formatDate(t.quickNotice.issueDate))}</p><p>${escapeHTML(t.quickNotice.details || t.quickNotice.note || "")}</p>` : ""}
+    </div></body></html>`);
+  w.document.close(); w.focus(); w.print();
+}
+
+function printExpiryRecord() {
+  const t = activeTenant;
+  const w = window.open("", "_blank", "width=720,height=800");
+  if (!w) {
+    alert("Please allow pop-ups to print the rent expiry record.");
+    return;
+  }
+  w.document.write(`<!doctype html><html><head><title>Rent Expiry Record</title>
+    <style>body{font:16px Arial,sans-serif;padding:36px;color:#0f1c2e}h1{color:#1e4fd6}p{margin:14px 0}
+    .notice{padding:16px;border:1px solid #c03645;border-radius:10px;background:#fff1f2}</style></head>
+    <body><h1>${escapeHTML(APP_SETTINGS.appName)}</h1><h2>Rent Expiry Record</h2>
+    <div class="notice"><b>Rent status: EXPIRED</b></div>
+    <p><b>Tenant:</b> ${escapeHTML(tenantDisplayName(t))}</p>
+    <p><b>Property:</b> ${escapeHTML(t.houseName)}</p>
+    <p><b>Location:</b> ${escapeHTML(t.houseLocation)}</p>
+    <p><b>Rent expired on:</b> ${escapeHTML(formatDate(t.expiryDate))}</p>
+    <p><b>Monthly rent:</b> ${escapeHTML(money(t.rentAmount))}</p>
+    <p>This is an expiry record, not a payment receipt.</p></body></html>`);
+  w.document.close();
+  w.focus();
+  w.print();
+}
+
+function renderHistory() {
+  const cutoff = new Date();
+  cutoff.setHours(0, 0, 0, 0);
+  cutoff.setMonth(cutoff.getMonth() - 12);
+
+  const manualPayments = (activeTenant.payments || []).filter(p =>
+    !p.date || new Date(p.date + "T00:00:00") >= cutoff
+  );
+
+  const tickedPayments = (activeTenant.paidMonths || []).map(month => ({
+    id: `MONTH-${month}`,
+    date: `${month}-01`,
+    period: new Date(`${month}-01T00:00:00`).toLocaleDateString(undefined, { month: "long", year: "numeric" }),
+    amount: Number(activeTenant.rentAmount || 0),
+    method: "Month marked as paid by landlord",
+    reference: "Monthly payment record",
+    generatedFromMonthTick: true
+  })).filter(p => new Date(p.date + "T00:00:00") >= cutoff);
+
+  const payments = [...manualPayments, ...tickedPayments]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  $("historyRows").innerHTML = payments.map((p, i) => `<tr>
+    <td>${escapeHTML(p.generatedFromMonthTick
+      ? new Date(p.date + "T00:00:00").toLocaleDateString(undefined, { month: "long", year: "numeric" })
+      : formatDate(p.date))}</td>
+    <td>${escapeHTML(p.period || "Not specified")}</td>
+    <td>${escapeHTML(money(p.amount))}</td>
+    <td><button class="secondary no-print" data-payment="${i}" type="button">View / print</button></td>
+  </tr>`).join("");
+
+  $("noHistory").classList.toggle("hidden", payments.length !== 0);
+  $("historyRows").querySelectorAll("[data-payment]").forEach(btn => {
+    btn.addEventListener("click", () => showReceipt(payments[Number(btn.dataset.payment)]));
+  });
+}
+
+function showReceipt(p) {
+  selectedPayment = p;
+  const t = activeTenant;
+  $("receiptContent").innerHTML = `
+    <div style="text-align:center">
+      <h2>${escapeHTML(APP_SETTINGS.appName)}</h2>
+      <strong>${p.generatedFromMonthTick ? "MONTHLY RENT PAYMENT RECORD" : "RENT PAYMENT RECEIPT"}</strong>
+    </div>
+    <hr>
+    <p><b>Receipt number:</b> ${escapeHTML(p.id || "Not assigned")}</p>
+    <p><b>Tenant:</b> ${escapeHTML(tenantDisplayName(t))}</p>
+    <p><b>Property:</b> ${escapeHTML(t.houseName)}</p>
+    <p><b>Location:</b> ${escapeHTML(t.houseLocation)}</p>
+    <p><b>Payment date:</b> ${escapeHTML(formatDate(p.date))}</p>
+    <p><b>Period covered:</b> ${escapeHTML(p.period || "Not specified")}</p>
+    <p><b>Amount paid:</b> ${escapeHTML(money(p.amount))}</p>
+    <p><b>Payment method:</b> ${escapeHTML(p.method || "Not recorded")}</p>
+    <p><b>Reference:</b> ${escapeHTML(p.reference || "Not recorded")}</p>
+    <hr>
+    <p class="muted">${p.generatedFromMonthTick
+      ? "This record was generated because the landlord marked this month as paid. It is not proof of a bank transaction."
+      : "This receipt reflects the payment information recorded by the landlord."}</p>`;
+  $("printReceiptBtn").disabled = false;
+}
+
+function adminLogin() {
+  const username = $("adminUser").value.trim();
+  const password = $("adminPin").value;
+  $("adminLoginError").textContent = "";
+  if (username !== ADMIN_LOGIN.username || password !== ADMIN_LOGIN.password) {
+    $("adminLoginError").textContent = "Incorrect admin username or password.";
+    return;
+  }
+  $("loginPanel").classList.add("hidden");
+  $("adminLoginPanel").classList.add("hidden");
+  $("dashboard").classList.add("hidden");
+  $("adminDashboard").classList.remove("hidden");
+  renderAdminDashboard();
+  if (TENANTS.some(t => rentStatus(t.expiryDate) === "expired")) {
+    $("adminAlertNote").textContent = "There are expired rent records. Tap the alert button to play the sound.";
+  } else {
+    $("adminAlertNote").textContent = "";
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderAdminDashboard() {
+  const expired = TENANTS.filter(t => rentStatus(t.expiryDate) === "expired");
+  const soon = TENANTS.filter(t => rentStatus(t.expiryDate) === "soon");
+  const houses = new Set(TENANTS.map(t => t.houseName).filter(Boolean));
+  const monthly = TENANTS.reduce((sum, t) => sum + Number(t.rentAmount || 0), 0);
+
+  $("adminHouseCount").textContent = houses.size;
+  $("adminTenantCount").textContent = TENANTS.length;
+  $("adminMonthlyTotal").textContent = money(monthly);
+  $("adminYearlyTotal").textContent = money(monthly * 12);
+  $("adminExpiredCount").textContent = expired.length;
+  $("adminSoonCount").textContent = soon.length;
+
+  renderAdminTenantTable();
+  populateMessageTenantOptions();
+  generateTenantMessage();
+
+  $("adminExpiredList").innerHTML = expired.length
+    ? `<div class="table-wrap"><table>
+        <thead><tr><th>Tenant</th><th>House</th><th>Location</th><th>Expiry date</th><th>Monthly rent</th></tr></thead>
+        <tbody>${expired.map(t => `<tr>
+          <td>${escapeHTML(tenantDisplayName(t))}</td>
+          <td>${escapeHTML(t.houseName)}</td>
+          <td>${escapeHTML(t.houseLocation)}</td>
+          <td>${escapeHTML(formatDate(t.expiryDate))}</td>
+          <td>${escapeHTML(money(t.rentAmount))}</td>
+        </tr>`).join("")}</tbody></table></div>`
+    : "No expired rent records.";
+
+  populateQuickNoticeTenants();
+}
+
+function renderAdminTenantTable() {
+  const rank = { expired: 0, soon: 1, active: 2, unknown: 3 };
+  const query = adminSearchTerm.trim().toLowerCase();
+  const rows = TENANTS.map((tenant, index) => ({ tenant, index, state: rentStatus(tenant.expiryDate) }))
+    .filter(item => adminStatusFilter === "all" || item.state === adminStatusFilter)
+    .filter(item => {
+      if (!query) return true;
+      const t = item.tenant;
+      const searchable = [tenantDisplayName(t), t.houseName, t.houseLocation, ...(t.phones || (t.phone ? [t.phone] : []))].join(" ").toLowerCase();
+      return searchable.includes(query);
+    })
+    .sort((a, b) => rank[a.state] - rank[b.state] || (parseLocalDate(a.tenant.expiryDate) || new Date(8640000000000000)) - (parseLocalDate(b.tenant.expiryDate) || new Date(8640000000000000)));
+
+  $("adminResultsSummary").textContent = `Showing ${rows.length} of ${TENANTS.length} tenant(s). Expired records appear first.`;
+  $("adminTenantRows").innerHTML = rows.map(({tenant:t, state}) => {
+    const label = state === "expired" ? "EXPIRED" : state === "soon" ? "EXPIRING SOON" : state === "active" ? "ACTIVE" : "UNKNOWN";
+    const cls = state === "expired" ? "bad" : state === "soon" ? "soon" : "ok";
+    return `<tr>
+      <td>${escapeHTML(tenantDisplayName(t))}</td><td>${escapeHTML(t.houseName)}</td>
+      <td>${escapeHTML(t.propertyType || "Not specified")}</td><td>${escapeHTML(t.houseLocation)}</td>
+      <td>${escapeHTML(money(t.rentAmount))}</td><td>${escapeHTML(money(Number(t.rentAmount || 0) * 12))}</td>
+      <td>${escapeHTML(formatDate(t.paidThroughDate))}</td><td><span class="status ${cls}">${label}</span></td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="8">No tenants match this filter.</td></tr>';
+}
+
+function populateMessageTenantOptions() {
+  const select = $("messageTenantSelect");
+  if (!select) return;
+  const previous = select.value;
+  select.innerHTML = '<option value="">Choose a tenant</option>' + TENANTS.map((t, i) => `<option value="${i}">${escapeHTML(tenantDisplayName(t))} — ${escapeHTML(t.houseName || "House not set")}</option>`).join("");
+  if (previous !== "" && Number(previous) < TENANTS.length) select.value = previous;
+}
+
+function generateTenantMessage() {
+  const index = Number($("messageTenantSelect").value);
+  const t = $("messageTenantSelect").value !== "" ? TENANTS[index] : null;
+  const output = $("tenantMessageText");
+  if (!t) { output.value = "Select a tenant to generate a message."; return; }
+  const name = tenantDisplayName(t);
+  const house = t.houseName || "the property";
+  const expiry = formatDate(t.expiryDate);
+  const rent = money(t.rentAmount);
+  const details = t.paymentInstructions || APP_SETTINGS.paymentInstructions || "Please contact the property manager for payment details.";
+  const templates = {
+    expired_polite: `Hello ${name}, this is a friendly reminder that the rent for ${house} expired on ${expiry}. Kindly contact the property manager and make arrangements for renewal or payment. Thank you.`,
+    expired_firm: `Dear ${name}, our records show that the rent for ${house} expired on ${expiry}. Please contact the property manager promptly to confirm your payment or discuss the next steps. Thank you.`,
+    expired_query: `Dear ${name}, our rent records show that your rent for ${house} expired on ${expiry}, but we have not yet recorded a renewal. Kindly explain the current status of your rent and contact the property manager as soon as possible.`,
+    soon: `Hello ${name}, a reminder that the rent for ${house} is due to expire on ${expiry}. Kindly make arrangements for renewal before the expiry date. Thank you.`,
+    active: `Hello ${name}, this is to confirm that our records currently show your rent for ${house} as active through ${expiry}. Thank you for keeping your rent up to date.`,
+    payment_details: `Hello ${name}, this is a reminder regarding rent for ${house}. Our records show the expiry date as ${expiry} and the monthly rent as ${rent}. Approved payment details:
+${details}
+Please send your payment confirmation after payment. Thank you.`,
+    thank_you: `Hello ${name}, thank you for your rent payment for ${house}. Your payment is appreciated. Please keep your payment receipt for your records.`
+  };
+  output.value = templates[$("messageTemplateSelect").value] || templates.expired_polite;
+}
+
+function tenantDisplayName(t) {
+  return String(t?.name || t?.tenantName || t?.fullName || t?.title || "Unnamed tenant").trim();
+}
+
+function populateQuickNoticeTenants() {
+  const select = $("noticeTenantSelect");
+  if (!select) return;
+  const previous = select.value;
+  select.innerHTML = '<option value="">Choose a tenant</option>';
+  TENANTS.forEach((tenant, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = `${tenantDisplayName(tenant)} - ${tenant.houseName || "Property not specified"}`;
+    select.appendChild(option);
+  });
+  if (previous !== "" && Number.isInteger(Number(previous)) && Number(previous) >= 0 && Number(previous) < TENANTS.length) {
+    select.value = previous;
+  } else {
+    select.value = "";
+  }
+  updateQuickNoticePreview();
+  const search = $("noticeTenantSearch");
+  if (search) search.value = "";
+}
+
+function filterQuickNoticeTenants() {
+  const search = $("noticeTenantSearch");
+  const select = $("noticeTenantSelect");
+  if (!search || !select) return;
+  const query = search.value.trim().toLocaleLowerCase();
+  const current = select.value;
+  Array.from(select.options).forEach((option, i) => {
+    if (i === 0) { option.hidden = false; return; }
+    option.hidden = !option.textContent.toLocaleLowerCase().includes(query);
+  });
+  if (current && select.selectedOptions[0]?.hidden) select.value = "";
+  updateQuickNoticePreview();
+}
+
+function updateQuickNoticePreview() {
+  const select = $("noticeTenantSelect");
+  if (!select) return;
+  const index = select.value === "" ? -1 : Number(select.value);
+  const t = Number.isInteger(index) && index >= 0 ? TENANTS[index] : null;
+  $("noticePreviewName").textContent = t ? tenantDisplayName(t) : (TENANTS.length ? "Choose a tenant" : "No tenant records found");
+  $("noticePreviewHouse").textContent = t ? (t.houseName || "Property not specified") : "Tenant and property details will appear here.";
+  $("noticePreviewPhone").textContent = t ? (Array.isArray(t.phones) ? t.phones.join(", ") : (t.phone || "Not recorded")) : "-";
+  $("noticePreviewLocation").textContent = t ? (t.houseLocation || "Not recorded") : "-";
+  $("noticePreviewExpiry").textContent = t ? formatDate(t.expiryDate) : "-";
+  const vacate = $("noticeVacateDate");
+  $("noticePreviewVacate").textContent = vacate && vacate.value ? formatDate(vacate.value) : "Not set";
+}
+
+function setQuickNoticeDefaults() {
+  const dateInput = $("noticeIssueDate");
+  if (dateInput && !dateInput.value) {
+    const now = new Date();
+    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.value = localDate;
+  }
+  const messageInput = $("noticeMessage");
+  if (messageInput && !messageInput.value.trim()) {
+    messageInput.value = "This is a formal notice regarding your tenancy at the property stated below. Please contact the landlord/property manager promptly to discuss this notice and any necessary next steps. Kindly treat this matter as important.";
+  }
+}
+
+function printQuickNoticeTemplate() {
+  const selected = $("noticeTenantSelect").value;
+  const date = $("noticeIssueDate").value;
+  const vacateDate = $("noticeVacateDate").value;
+  const message = $("noticeMessage").value.trim();
+  const status = $("quickNoticeTemplateStatus");
+  if (selected === "") {
+    status.textContent = "Please select a tenant first.";
+    return;
+  }
+  if (!date) {
+    status.textContent = "Please enter the notice date.";
+    return;
+  }
+  if (!vacateDate) {
+    status.textContent = "Please enter the date the tenant should vacate by.";
+    return;
+  }
+  if (vacateDate < date) {
+    status.textContent = "The vacate-by date cannot be earlier than the notice date.";
+    return;
+  }
+  if (!message) {
+    status.textContent = "Please enter the notice message or details.";
+    return;
+  }
+  const tenantIndex = Number(selected);
+  const t = Number.isInteger(tenantIndex) && tenantIndex >= 0 ? TENANTS[tenantIndex] : null;
+  if (!t) {
+    status.textContent = "The selected tenant could not be found.";
+    return;
+  }
+  const phones = Array.isArray(t.phones) ? t.phones.join(", ") : (t.phone || "Not recorded");
+  const w = window.open("", "_blank", "width=760,height=900");
+  if (!w) {
+    status.textContent = "Please allow pop-ups to generate and print the notice.";
+    return;
+  }
+  w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Quick Notice - ${escapeHTML(tenantDisplayName(t))}</title>
+    <style>
+      *{box-sizing:border-box}
+      body{font:13px/1.42 Arial,sans-serif;color:#172033;padding:24px;max-width:760px;margin:0 auto}
+      h1{font-size:22px;margin:0;color:#163a78}h2{font-size:18px;margin:16px 0 10px;text-align:center;text-transform:uppercase;letter-spacing:1px}
+      .meta{border:1px solid #d5dce8;border-radius:8px;padding:10px 14px;margin:12px 0}
+      .meta p{margin:3px 0}.message{white-space:pre-wrap;border:1px solid #d5dce8;border-radius:8px;padding:12px;min-height:72px;margin-top:7px}
+      .foot{margin-top:20px}.line{margin-top:24px;border-top:1px solid #333;width:220px;padding-top:6px}
+      @page{size:A4 portrait;margin:12mm}
+      @media print{html,body{width:100%;height:auto;margin:0;padding:0}body{font-size:11.5px;line-height:1.32}h1{font-size:19px}h2{font-size:16px;margin:12px 0 8px}.meta{padding:8px 11px;margin:9px 0}.meta p{margin:2px 0}.message{padding:9px;min-height:48px;margin-top:5px}.foot{margin-top:14px}.line{margin-top:18px;break-inside:avoid}body>*{break-inside:avoid} }
+    </style></head><body>
+    <h1>${escapeHTML(APP_SETTINGS.appName)}</h1>
+    <p>${escapeHTML(t.houseName || "Property / compound")}</p>
+    <p>${escapeHTML(t.houseLocation || "Location not recorded")}</p>
+    <h2>Quick Notice</h2>
+    <p><b>Notice date:</b> ${escapeHTML(formatDate(date))}</p>
+    <p><b>Vacate by:</b> ${escapeHTML(formatDate(vacateDate))}</p>
+    <div class="meta">
+      <p><b>Tenant name:</b> ${escapeHTML(tenantDisplayName(t))}</p>
+      <p><b>Phone number(s):</b> ${escapeHTML(phones)}</p>
+      <p><b>Compound / property:</b> ${escapeHTML(t.houseName || "Not recorded")}</p>
+      <p><b>Property type:</b> ${escapeHTML(t.propertyType || "Not specified")}</p>
+      <p><b>Property location:</b> ${escapeHTML(t.houseLocation || "Not recorded")}</p>
+      <p><b>Monthly rent:</b> ${escapeHTML(money(t.rentAmount))}</p>
+      <p><b>Current rent expiry date:</b> ${escapeHTML(formatDate(t.expiryDate))}</p>
+    </div>
+    <b>Notice details</b><div class="message">${escapeHTML(message)}</div>
+    <div class="foot"><p>Regards,</p><p><b>${escapeHTML(APP_SETTINGS.managerContact || "Property Manager")}</b><br>Property Management</p><div class="line">Landlord / Manager's signature</div></div>
+    </body></html>`);
+  w.document.close();
+  w.focus();
+  w.print();
+  status.textContent = "Quick notice template generated for " + tenantDisplayName(t) + ".";
+}
+
+/* Event listeners */
+$("loginBtn").addEventListener("click", login);
+$("phoneInput").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+
+$("adminLoginBtn").addEventListener("click", adminLogin);
+$("adminPin").addEventListener("keydown", e => { if (e.key === "Enter") adminLogin(); });
+
+$("adminAlertBtn").addEventListener("click", () => {
+  const count = TENANTS.filter(t => rentStatus(t.expiryDate) === "expired").length;
+  if (!count) {
+    $("adminAlertNote").textContent = "There are currently no expired rent records.";
+    return;
+  }
+  playAlert();
+  $("adminAlertNote").textContent = `Rent alert played. ${count} tenant(s) have expired rent.`;
+});
+
+$("adminStatusFilter").addEventListener("change", e => { adminStatusFilter = e.target.value; renderAdminTenantTable(); });
+$("adminTenantSearch").addEventListener("input", e => { adminSearchTerm = e.target.value; renderAdminTenantTable(); });
+$("messageTenantSelect").addEventListener("change", generateTenantMessage);
+$("messageTemplateSelect").addEventListener("change", generateTenantMessage);
+$("copyTenantMessageBtn").addEventListener("click", async () => {
+  const text = $("tenantMessageText").value.trim();
+  const status = $("tenantMessageStatus");
+  if (!text || text === "Select a tenant to generate a message.") { status.textContent = "Please choose a tenant first."; return; }
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else { const area = $("tenantMessageText"); area.focus(); area.select(); if (!document.execCommand("copy")) throw new Error("Copy unavailable"); }
+    status.textContent = "Message copied. You can now paste and send it.";
+  } catch (error) { status.textContent = "Please select the message and copy it manually."; }
+});
+$("adminPrintBtn").addEventListener("click", () => window.print());
+$("noticeTenantSelect").addEventListener("change", updateQuickNoticePreview);
+$("noticeTenantSearch").addEventListener("input", filterQuickNoticeTenants);
+$("noticeVacateDate").addEventListener("change", updateQuickNoticePreview);
+setQuickNoticeDefaults();
+populateQuickNoticeTenants();
+$("printQuickNoticeTemplateBtn").addEventListener("click", printQuickNoticeTemplate);
+$("adminLogoutBtn").addEventListener("click", () => {
+  $("adminDashboard").classList.add("hidden");
+  $("loginPanel").classList.remove("hidden");
+  $("adminLoginPanel").classList.remove("hidden");
+  $("adminPin").value = "";
+  $("adminUser").value = "";
+});
+
+$("logoutBtn").addEventListener("click", () => {
+  activeTenant = null;
+  $("dashboard").classList.add("hidden");
+  $("loginPanel").classList.remove("hidden");
+  $("adminLoginPanel").classList.remove("hidden");
+  $("phoneInput").value = "";
+});
+
+$("printReceiptBtn").addEventListener("click", () => {
+  if (selectedPayment) window.print();
+});
+$("printHistoryBtn").addEventListener("click", () => window.print());
+$("printTenantRentSummaryBtn").addEventListener("click", printTenantRentSummary);
+
+$("copyPaymentBtn").addEventListener("click", async () => {
+  const details = (activeTenant && activeTenant.paymentInstructions)
+    ? activeTenant.paymentInstructions
+    : APP_SETTINGS.paymentInstructions;
+  const notice = $("copyNotice");
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(details);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = details;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("Copy unavailable");
+    }
+    notice.textContent = "Payment details copied";
+  } catch {
+    notice.textContent = "Please select and copy the details above";
+  }
+  setTimeout(() => { notice.textContent = ""; }, 2800);
+});
+
+/* Back to top */
+const backToTopButton = $("backToTop");
+function updateBackToTop() {
+  backToTopButton.classList.toggle("visible", window.scrollY > 280);
+}
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+backToTopButton.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+updateBackToTop();
+</script>
+</body>
+</html>
