@@ -337,6 +337,33 @@
     }
 
     /* Experience & Education styles */
+    .company-group { margin-bottom: 16px; }
+    .company-heading { font-weight: 700; font-size: 14px; margin-bottom: 7px; }
+    .job-role { margin: 0 0 10px 12px; padding-left: 10px; border-left: 2px solid var(--border, #dbe2ea); }
+    .job-role:last-child { margin-bottom: 0; }
+    /* Timeline dot on every role, including roles grouped under one company */
+    .exp-style-timeline .company-group .job-role {
+      position: relative;
+      margin: 0;
+      padding: 0 0 12px 18px;
+      border-left: 2px solid #e2e8f0;
+    }
+    .exp-style-timeline .company-group .job-role:last-child { padding-bottom: 3px; }
+    .timeline-dot { display: none; }
+    .exp-style-timeline .timeline-dot {
+      display: block;
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent, #2563eb);
+      border: 2px solid #fff;
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
     .exp-style-standard .job { margin-bottom: 16px; }
     .exp-style-compact .job { margin-bottom: 10px; }
     .exp-style-compact .job-title { font-size: 13.5px; }
@@ -676,7 +703,7 @@
         <select id="experience-style">
           <option value="standard">Standard</option>
           <option value="compact">Compact</option>
-          <option value="timeline">Timeline</option>
+          <option value="timeline" selected>Timeline</option>
           <option value="card">Card</option>
         </select>
         <label class="icon-toggle" style="margin-top:10px"><input type="checkbox" id="icon-experience" checked> Show icon for Experience</label>
@@ -893,6 +920,7 @@
         <label>Description</label>
         <textarea class="exp-desc">${data.desc || ''}</textarea>
         <div class="item-controls">
+          <button type="button" onclick="duplicateResumeItem(this, 'experience')">Duplicate</button>
           <button type="button" class="danger" onclick="this.closest('.item').remove(); updatePreview(); saveData(); refreshItemOrderButtons('experience-list');">Remove</button>
           <div class="item-order-controls" aria-label="Reorder experience">
             <button type="button" onclick="moveResumeItem(this, -1)" title="Move up">↑ Up</button>
@@ -918,6 +946,7 @@
         <label>Dates</label>
         <input class="edu-dates" value="${data.dates || ''}">
         <div class="item-controls">
+          <button type="button" onclick="duplicateResumeItem(this, 'education')">Duplicate</button>
           <button type="button" class="danger" onclick="this.closest('.item').remove(); updatePreview(); saveData(); refreshItemOrderButtons('education-list');">Remove</button>
           <div class="item-order-controls" aria-label="Reorder education">
             <button type="button" onclick="moveResumeItem(this, -1)" title="Move up">↑ Up</button>
@@ -929,6 +958,31 @@
       div.querySelectorAll('input').forEach(el => el.addEventListener('input', updatePreview));
       refreshItemOrderButtons('education-list');
       updatePreview();
+    }
+
+    function duplicateResumeItem(button, type) {
+      const item = button.closest('.item');
+      if (!item) return;
+      if (type === 'experience') {
+        addExperience({
+          title: item.querySelector('.exp-title').value,
+          company: item.querySelector('.exp-company').value,
+          dates: item.querySelector('.exp-dates').value,
+          desc: item.querySelector('.exp-desc').value
+        });
+      } else {
+        addEducation({
+          degree: item.querySelector('.edu-degree').value,
+          school: item.querySelector('.edu-school').value,
+          dates: item.querySelector('.edu-dates').value
+        });
+      }
+      const list = document.getElementById(type === 'experience' ? 'experience-list' : 'education-list');
+      const copy = list.lastElementChild;
+      list.insertBefore(copy, item.nextSibling);
+      refreshItemOrderButtons(type === 'experience' ? 'experience-list' : 'education-list');
+      updatePreview();
+      saveData();
     }
 
     function refreshItemOrderButtons(listId) {
@@ -1114,13 +1168,20 @@
       const expStyle = document.getElementById('experience-style').value;
       const expContainer = document.getElementById("prev-experience");
       expContainer.className = 'exp-style-' + expStyle;
-      const expHtml = Array.from(document.querySelectorAll("#experience-list .item")).map(item => {
-        const title = item.querySelector(".exp-title").value;
-        const company = item.querySelector(".exp-company").value;
-        const dates = item.querySelector(".exp-dates").value;
-        const desc = item.querySelector(".exp-desc").value;
-        if (!title && !company) return "";
-        return `<div class="job"><div class="job-title">${title}</div><div class="job-meta">${company}${dates ? " · " + dates : ""}</div><div>${desc}</div></div>`;
+      const experienceGroups = new Map();
+      Array.from(document.querySelectorAll("#experience-list .item")).forEach(item => {
+        const title = item.querySelector(".exp-title").value.trim();
+        const company = item.querySelector(".exp-company").value.trim();
+        const dates = item.querySelector(".exp-dates").value.trim();
+        const desc = item.querySelector(".exp-desc").value.trim();
+        if (!title && !company && !desc) return;
+        const key = company.toLowerCase() || `__ungrouped_${experienceGroups.size}`;
+        if (!experienceGroups.has(key)) experienceGroups.set(key, { company, roles: [] });
+        experienceGroups.get(key).roles.push({ title, dates, desc });
+      });
+      const expHtml = Array.from(experienceGroups.values()).map(group => {
+        const roles = group.roles.map(role => `<div class="job-role"><span class="timeline-dot" aria-hidden="true"></span><div class="job-title">${role.title}</div>${role.dates ? `<div class="job-meta">${role.dates}</div>` : ''}<div>${role.desc}</div></div>`).join('');
+        return `<div class="company-group">${group.company ? `<div class="company-heading">${group.company}</div>` : ''}${roles}</div>`;
       }).join("");
       expContainer.innerHTML = expHtml || "<em style='color:#94a3b8'>Add experience to see it here</em>";
 
