@@ -339,6 +339,8 @@
     /* Experience & Education styles */
     .company-group { margin-bottom: 16px; }
     .company-heading { font-weight: 700; font-size: 14px; margin-bottom: 7px; }
+    .company-dates { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+    .resume-sidebar .company-dates { color: rgba(255,255,255,0.7); }
     .job-role { margin: 0 0 10px 12px; padding-left: 10px; border-left: 2px solid var(--border, #dbe2ea); }
     .job-role:last-child { margin-bottom: 0; }
     /* Timeline dot on every role, including roles grouped under one company */
@@ -1180,8 +1182,10 @@
         experienceGroups.get(key).roles.push({ title, dates, desc });
       });
       const expHtml = Array.from(experienceGroups.values()).map(group => {
-        const roles = group.roles.map(role => `<div class="job-role"><span class="timeline-dot" aria-hidden="true"></span><div class="job-title">${role.title}</div>${role.dates ? `<div class="job-meta">${role.dates}</div>` : ''}<div>${role.desc}</div></div>`).join('');
-        return `<div class="company-group">${group.company ? `<div class="company-heading">${group.company}</div>` : ''}${roles}</div>`;
+        const single = group.company && group.roles.length === 1;
+        const companyDates = single && group.roles[0].dates ? `<span class="company-dates"> · ${group.roles[0].dates}</span>` : '';
+        const roles = group.roles.map(role => `<div class="job-role"><span class="timeline-dot" aria-hidden="true"></span><div class="job-title">${role.title}</div>${role.dates && !single ? `<div class="job-meta">${role.dates}</div>` : ''}<div>${role.desc}</div></div>`).join('');
+        return `<div class="company-group">${group.company ? `<div class="company-heading">${group.company}${companyDates}</div>` : ''}${roles}</div>`;
       }).join("");
       expContainer.innerHTML = expHtml || "<em style='color:#94a3b8'>Add experience to see it here</em>";
 
