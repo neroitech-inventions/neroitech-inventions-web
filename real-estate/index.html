@@ -1337,7 +1337,7 @@ function populateMessageTenantOptions() {
   const select = $("messageTenantSelect");
   if (!select) return;
   const previous = select.value;
-  select.innerHTML = '<option value="">Choose a tenant</option>' + TENANTS.map((t, i) => `<option value="${i}">${escapeHTML(tenantDisplayName(t))} — ${escapeHTML(t.houseName || "House not set")}</option>`).join("");
+  select.innerHTML = '<option value="">Choose a tenant</option>' + TENANTS.map((t, i) => `<option value="${i}">${escapeHTML(tenantDisplayName(t))} - ${escapeHTML(t.houseName || "House not set")}</option>`).join("");
   if (previous !== "" && Number(previous) < TENANTS.length) select.value = previous;
 }
 
