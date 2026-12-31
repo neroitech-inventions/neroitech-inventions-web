@@ -1194,7 +1194,7 @@
           span = first === last ? `${first}` : `${first} – ${last}`;
         }
         const companyDates = group.company && span ? `<span class="company-dates"> · ${span}</span>` : '';
-        const roles = group.roles.map(role => `<div class="job-role"><span class="timeline-dot" aria-hidden="true"></span><div class="job-title">${role.title}</div>${role.dates && !single ? `<div class="job-meta">${role.dates}</div>` : ''}<div>${role.desc}</div></div>`).join('');
+        const roles = group.roles.map(role => `<div class="job-role"><span class="timeline-dot" aria-hidden="true"></span><div class="job-title">${role.title}${role.dates && !single ? `<span class="company-dates"> · ${role.dates}</span>` : ''}</div><div>${role.desc}</div></div>`).join('');
         return `<div class="company-group">${group.company ? `<div class="company-heading">${group.company}${companyDates}</div>` : ''}${roles}</div>`;
       }).join("");
       expContainer.innerHTML = expHtml || "<em style='color:#94a3b8'>Add experience to see it here</em>";
