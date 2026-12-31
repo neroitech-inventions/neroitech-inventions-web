@@ -1191,7 +1191,7 @@
         else if (years.length) {
           const first = Math.min(...years);
           const last = ongoing ? 'Present' : Math.max(...years);
-          span = first === last ? `${first}` : `${first} – ${last}`;
+          span = first === last ? `${first}` : `${first} - ${last}`;
         }
         const companyDates = group.company && span ? `<span class="company-dates"> · ${span}</span>` : '';
         const roles = group.roles.map(role => `<div class="job-role"><span class="timeline-dot" aria-hidden="true"></span><div class="job-title">${role.title}${role.dates && !single ? `<span class="company-dates"> · ${role.dates}</span>` : ''}</div><div>${role.desc}</div></div>`).join('');
@@ -1784,19 +1784,19 @@
       addExperience({
         title: "Product Designer",
         company: "Studio North",
-        dates: "2021 – Present",
+        dates: "2021 - Present",
         desc: "Lead designer for mobile and web products. Improved conversion by 28% through redesigns."
       });
       addExperience({
         title: "UI Designer",
         company: "Digital Agency",
-        dates: "2018 – 2021",
+        dates: "2018 - 2021",
         desc: "Designed interfaces for fintech and e-commerce clients."
       });
       addEducation({
         degree: "BA Interaction Design",
         school: "University of the Arts",
-        dates: "2014 – 2018"
+        dates: "2014 - 2018"
       });
     }
     initSectionReordering();
