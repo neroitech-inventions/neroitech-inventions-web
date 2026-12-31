@@ -717,61 +717,78 @@ const ADMIN_LOGIN = { username: "mary", password: "pass" };
    paidMonths: list of "YYYY-MM" marked paid by landlord
    Quick notices are generated as standalone printable templates in the admin dashboard.
    ========================================================== */
+/* HOW TO UPDATE A TENANT (edit inside that tenant's { } below)
+   paidMonths:      ["2027-01", "2027-02"]
+   advanceCoverage: "Paid in advance up to June 2027"
+   payments:        [{ date: "2027-01-05", amount: 25000, period: "January 2027",
+                       method: "Bank transfer", reference: "ABC123" }]
+   quickNotice:     { issued: true, issueDate: "2027-01-05", details: "Please renew your rent." }
+   Rent dates:      change paidThroughDate and expiryDate (YYYY-MM-DD).
+   Keep the quotes, commas and brackets exactly as shown. */
 const TENANTS = [
   // Kotokoto House No. 2 - 4 stores
   {
     phones: [], name: "Issiah", title: "Tenant", houseName: "Kotokoto Store",
     propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 10000,
     paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08037477565"], name: "Doreen Feboke", title: "Tenant", houseName: "Kotokoto Store",
     propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 10000,
     paidThroughDate: "2026-02-28", expiryDate: "2026-02-28", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08138955921", "08153757621"], name: "Lovely", title: "Tenant", houseName: "Kotokoto Store",
     propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 10000,
     paidThroughDate: "2026-09-30", expiryDate: "2026-09-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08030939879"], name: "Eboma Saturday", title: "Tenant", houseName: "Kotokoto Store",
     propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 10000,
     paidThroughDate: "2027-02-28", expiryDate: "2027-02-28", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08074941783"], name: "Esiri Doris", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Self Contained", houseLocation: "Kotokoto House, Udu", rentAmount: 25000,
     paidThroughDate: "2027-09-30", expiryDate: "2027-09-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08064070562", "09060400213"], name: "Tijoyoye Agnes", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Self Contained", houseLocation: "Kotokoto House, Udu", rentAmount: 25000,
     paidThroughDate: "2027-05-31", expiryDate: "2027-05-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08034420907", "08057212814"], name: "Felicia Agboro", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Self Contained", houseLocation: "Kotokoto House, Udu", rentAmount: 25000,
     paidThroughDate: "2027-03-31", expiryDate: "2027-03-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["09038741130"], name: "Atari Itise", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Self Contained", houseLocation: "Kotokoto House, Udu", rentAmount: 25000,
     paidThroughDate: "2027-01-31", expiryDate: "2027-01-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08167385212", "08122061732"], name: "Edima Aaron", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Bedsitter", houseLocation: "Kotokoto House, Udu", rentAmount: 20000,
     paidThroughDate: "2027-11-30", expiryDate: "2027-11-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
 
   // Kotokoto House No. 1 - 1 store
@@ -779,31 +796,36 @@ const TENANTS = [
     phones: ["07035423176"], name: "Happiness Chidinma", title: "Tenant", houseName: "Kotokoto Store",
     propertyType: "Store", houseLocation: "Kotokoto Store, Udu", rentAmount: 15000,
     paidThroughDate: "2027-08-31", expiryDate: "2027-08-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["09159038273"], name: "Miracle Mukoro", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Bedsitter", houseLocation: "Kotokoto House, Udu", rentAmount: 20000,
     paidThroughDate: "2027-01-31", expiryDate: "2027-01-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08028807594"], name: "Amechi Engene", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Two Bedroom", houseLocation: "Kotokoto House, Udu", rentAmount: 30000,
     paidThroughDate: "2026-10-31", expiryDate: "2026-10-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08165252803"], name: "David Oghenevwegba", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Two Bedroom", houseLocation: "Kotokoto House, Udu", rentAmount: 41666.666666666,
     paidThroughDate: "2027-08-31", expiryDate: "2027-08-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["07068165133"], name: "Kelvin Isaan", title: "Tenant", houseName: "Kotokoto House",
     propertyType: "Not specified", houseLocation: "Kotokoto House, Udu", rentAmount: 50000,
     paidThroughDate: "2027-07-31", expiryDate: "2027-07-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
 
   // Udu Garage House
@@ -811,19 +833,22 @@ const TENANTS = [
     phones: ["07068084218", "08107820382"], name: "Queen Duku", title: "Tenant", houseName: "Udu Garage House",
     propertyType: "Self Contain", houseLocation: "Isuru Close, Behind Udu Garage", rentAmount: 25000,
     paidThroughDate: "2027-04-30", expiryDate: "2027-04-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08169972250", "080724176758"], name: "Felicia Ohis", title: "Tenant", houseName: "Udu Garage House",
     propertyType: "Self Contain", houseLocation: "Isuru Close, Behind Udu Garage", rentAmount: 25000,
     paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08039324541", "08026460498"], name: "Yaya Yusuf", title: "Tenant", houseName: "Udu Garage House",
     propertyType: "Self Contain", houseLocation: "Isuru Close, Behind Udu Garage", rentAmount: 25000,
     paidThroughDate: "2027-01-31", expiryDate: "2027-01-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
 
   // Ughelli Ekiugbo House
@@ -831,13 +856,15 @@ const TENANTS = [
     phones: ["07032480644", "08072246811"], name: "Oghenetega", title: "Tenant", houseName: "Ughelli Ekiugbo House",
     propertyType: "Self Contain", houseLocation: "Ughelli Ekiugbo", rentAmount: 20000,
     paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08030645744"], name: "Kingsley", title: "Tenant", houseName: "Ughelli Ekiugbo House",
     propertyType: "Self Contain", houseLocation: "Ughelli Ekiugbo", rentAmount: 23000,
     paidThroughDate: "2027-06-30", expiryDate: "2027-06-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
 
   // Panama L/O House
@@ -845,25 +872,29 @@ const TENANTS = [
     phones: ["08068538471", "08137842169"], name: "Edore", title: "Tenant", houseName: "Panama L/O House",
     propertyType: "Bedsitter", houseLocation: "Panama L/O, Ughelli", rentAmount: 20000,
     paidThroughDate: "2027-08-31", expiryDate: "2027-08-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08109965358", "08066373979", "08069802376"], name: "Charlea Otuya", title: "Tenant", houseName: "Panama L/O House",
     propertyType: "Self Contain", houseLocation: "Panama L/O, Ughelli", rentAmount: 25000,
     paidThroughDate: "2027-09-30", expiryDate: "2027-09-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["09041256646", "07073819072"], name: "Samual Oghenerero", title: "Tenant", houseName: "Panama L/O House",
     propertyType: "Self Contain", houseLocation: "Panama L/O, Ughelli", rentAmount: 25000,
     paidThroughDate: "2027-09-30", expiryDate: "2027-09-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["08079497200"], name: "Orubu Miracle", title: "Tenant", houseName: "Panama L/O House",
     propertyType: "Self Contain", houseLocation: "Panama L/O, Ughelli", rentAmount: 25000,
     paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
 
   // Amekpa House
@@ -871,25 +902,29 @@ const TENANTS = [
     phones: ["07067167432", "08075332763"], name: "Matthew Ekwela", title: "Tenant", houseName: "Amekpa House",
     propertyType: "Two Bedroom", houseLocation: "Amekpa House, Ughelli", rentAmount: 25000,
     paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["07066112961"], name: "Chidi Okoro", title: "Tenant", houseName: "Amekpa House",
     propertyType: "Self Contain", houseLocation: "Amekpa House, Ughelli", rentAmount: 20000,
     paidThroughDate: "2027-06-30", expiryDate: "2027-06-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["07073102722", "07059964631", "09156241394"], name: "Emmanuel Erelun", title: "Tenant", houseName: "Amekpa House",
     propertyType: "Two Bedroom", houseLocation: "Amekpa House, Ughelli", rentAmount: 25000,
     paidThroughDate: "2026-11-30", expiryDate: "2026-11-30", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   },
   {
     phones: ["07039222995", "08111879605"], name: "Sunday Killion", title: "Tenant", houseName: "Amekpa House",
     propertyType: "Two Bedroom", houseLocation: "Amekpa House, Ughelli", rentAmount: 25000,
     paidThroughDate: "2026-12-31", expiryDate: "2026-12-31", advanceCoverage: "",
-    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: []
+    paidMonths: [], paymentInstructions: APP_SETTINGS.paymentInstructions, payments: [],
+    quickNotice: { issued: false, issueDate: "", details: "" }
   }
 ];
 
