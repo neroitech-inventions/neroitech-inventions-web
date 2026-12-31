@@ -1183,7 +1183,17 @@
       });
       const expHtml = Array.from(experienceGroups.values()).map(group => {
         const single = group.company && group.roles.length === 1;
-        const companyDates = single && group.roles[0].dates ? `<span class="company-dates"> · ${group.roles[0].dates}</span>` : '';
+        const allDates = group.roles.map(r => r.dates).filter(Boolean);
+        const years = (allDates.join(' ').match(/\b(19|20)\d{2}\b/g) || []).map(Number);
+        const ongoing = /present|current|\bnow\b/i.test(allDates.join(' '));
+        let span = '';
+        if (new Set(allDates).size === 1) span = allDates[0];
+        else if (years.length) {
+          const first = Math.min(...years);
+          const last = ongoing ? 'Present' : Math.max(...years);
+          span = first === last ? `${first}` : `${first} – ${last}`;
+        }
+        const companyDates = group.company && span ? `<span class="company-dates"> · ${span}</span>` : '';
         const roles = group.roles.map(role => `<div class="job-role"><span class="timeline-dot" aria-hidden="true"></span><div class="job-title">${role.title}</div>${role.dates && !single ? `<div class="job-meta">${role.dates}</div>` : ''}<div>${role.desc}</div></div>`).join('');
         return `<div class="company-group">${group.company ? `<div class="company-heading">${group.company}${companyDates}</div>` : ''}${roles}</div>`;
       }).join("");
