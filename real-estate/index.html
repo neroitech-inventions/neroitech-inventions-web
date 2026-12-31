@@ -369,12 +369,14 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 #tenantModal dt { margin-top: 12px; font-size: 12px; color: #64748b; }
 #tenantModal dd { margin: 2px 0 0; font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
 
-/* Admin login: its own colour */
-#adminLoginPanel { background: #0f4c4a; border-color: #0f4c4a; color: #fff; }
+/* Admin login: matches the blue header */
+#adminLoginPanel { background: linear-gradient(135deg, #13285c 0%, #1e4fb0 100%); border-color: transparent; color: #fff; }
 #adminLoginPanel h2, #adminLoginPanel label, #adminLoginPanel .muted { color: #fff; }
-#adminLoginPanel input:not([type=checkbox]) { background: #fff; color: #172033; }
-#adminLoginPanel #adminLoginBtn { background: #f5b942; color: #1d1a10; box-shadow: none; }
-#adminLoginPanel .error { color: #ffd0cc; }
+#adminLoginPanel input:not([type=checkbox]) { background: #fff; color: #172033; height: 50px; }
+#adminLoginPanel #adminLoginBtn { background: #fff; color: #1746b2; box-shadow: none; height: 50px; flex: none; }
+#adminLoginPanel .login-row > div { min-width: 0; }
+#adminLoginPanel .show-pass { width: fit-content; margin-top: 12px; }
+#adminLoginPanel .error { color: #ffd5d1; }
 
 /* Admin on phones and small tablets */
 @media screen and (max-width: 800px) {
@@ -475,10 +477,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
       <div>
         <label for="adminPin">Password / PIN</label>
         <input id="adminPin" type="password" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Admin password">
-        <label class="show-pass"><input type="checkbox" id="showPass"> Show password</label>
       </div>
       <button id="adminLoginBtn" type="button">Open admin dashboard</button>
     </div>
+    <label class="show-pass"><input type="checkbox" id="showPass"> Show password</label>
     <div id="adminLoginError" class="error" role="alert"></div>
   </section>
 
