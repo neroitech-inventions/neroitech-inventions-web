@@ -626,7 +626,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
         <div class="info"><small>Monthly rent</small><strong id="rentAmount"></strong></div>
         <div class="info"><small>Yearly rent (12 months)</small><strong id="yearlyRentAmount"></strong></div>
         <div class="info"><small>Rent paid through</small><strong id="paidThrough"></strong></div>
-        <div class="info"><small>Next expiry date</small><strong id="expiryDate"></strong></div>
+        <div class="info"><small id="expiryLabel">Expiry date</small><strong id="expiryDate"></strong></div>
         <div class="info">
           <small>Where to pay</small>
           <strong id="paymentInstructions" class="payment-details"></strong>
@@ -982,11 +982,33 @@ function escapeHTML(value) {
   );
 }
 
-function playAlert() {
+/* Repeating alarm for a tenant with expired rent */
+let alarmTimer = null, alarmCtx = null;
+
+function startAlarm() {
+  stopAlarm();
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  alarmCtx = new AudioContext();
+  const beep = () => {
+    if (alarmCtx.state === "suspended") alarmCtx.resume();
+    playAlert(alarmCtx);
+  };
+  beep();
+  alarmTimer = setInterval(beep, 1500);
+}
+
+function stopAlarm() {
+  clearInterval(alarmTimer);
+  if (alarmCtx) alarmCtx.close();
+  alarmTimer = alarmCtx = null;
+}
+
+function playAlert(shared) {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
-    const ctx = new AudioContext();
+    const ctx = shared || new AudioContext();
     if (ctx.state === "suspended") ctx.resume();
     [0, 0.35, 0.7].forEach(delay => {
       const osc = ctx.createOscillator();
@@ -1001,7 +1023,7 @@ function playAlert() {
       osc.start(ctx.currentTime + delay);
       osc.stop(ctx.currentTime + delay + 0.24);
     });
-    setTimeout(() => ctx.close(), 1400);
+    if (!shared) setTimeout(() => ctx.close(), 1400);
   } catch (e) {
     console.warn("Audio alert unavailable", e);
   }
@@ -1024,7 +1046,7 @@ function login() {
   }
   activeTenant = tenant;
   renderDashboard();
-  if (rentStatus(tenant.expiryDate) === "expired") playAlert();
+  if (rentStatus(tenant.expiryDate) === "expired") startAlarm();
   $("loginPanel").classList.add("hidden");
   $("adminLoginPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
@@ -1044,6 +1066,7 @@ function renderDashboard() {
   $("yearlyRentAmount").textContent = money(Number(t.rentAmount || 0) * 12);
   $("paidThrough").textContent = formatDate(t.paidThroughDate);
   $("expiryDate").textContent = formatDate(t.expiryDate);
+  $("expiryLabel").textContent = state === "expired" ? "Rent expired on" : "Expiry date";
   $("paymentInstructions").textContent = t.paymentInstructions || APP_SETTINGS.paymentInstructions;
 
   const badge = $("statusBadge");
@@ -1533,6 +1556,7 @@ $("adminLogoutBtn").addEventListener("click", () => {
 });
 
 $("logoutBtn").addEventListener("click", () => {
+  stopAlarm();
   activeTenant = null;
   $("dashboard").classList.add("hidden");
   $("loginPanel").classList.remove("hidden");
