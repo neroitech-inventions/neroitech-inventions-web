@@ -604,7 +604,7 @@
 </head>
 <body>
   <header>
-    <h1><a href="index.html" onclick="localStorage.removeItem('neroitech-resume'); sessionStorage.clear();"  class="resume-link">
+    <h1><a href="index.html"  class="resume-link">
   Free Resume Builder
 </a></h1>
     <button onclick="showHelp()" style="background:transparent; border:1px solid white; padding:6px 14px; font-size:0.85rem;">Help</button>
@@ -919,13 +919,13 @@
       div.draggable = true;
       div.innerHTML = `
         <label>Job Title</label>
-        <input class="exp-title" value="${data.title || ''}">
+        <input class="exp-title" value="${esc(data.title)}">
         <label>Company</label>
-        <input class="exp-company" value="${data.company || ''}">
+        <input class="exp-company" value="${esc(data.company)}">
         <label>Dates</label>
-        <input class="exp-dates" value="${data.dates || ''}">
+        <input class="exp-dates" value="${esc(data.dates)}">
         <label>Description</label>
-        <textarea class="exp-desc">${data.desc || ''}</textarea>
+        <textarea class="exp-desc">${esc(data.desc)}</textarea>
         <div class="item-controls">
           <button type="button" onclick="duplicateResumeItem(this, 'experience')">Duplicate</button>
           <button type="button" class="danger" onclick="this.closest('.item').remove(); updatePreview(); saveData(); refreshItemOrderButtons('experience-list');">Remove</button>
@@ -947,11 +947,11 @@
       div.draggable = true;
       div.innerHTML = `
         <label>Degree</label>
-        <input class="edu-degree" value="${data.degree || ''}">
+        <input class="edu-degree" value="${esc(data.degree)}">
         <label>School</label>
-        <input class="edu-school" value="${data.school || ''}">
+        <input class="edu-school" value="${esc(data.school)}">
         <label>Dates</label>
-        <input class="edu-dates" value="${data.dates || ''}">
+        <input class="edu-dates" value="${esc(data.dates)}">
         <div class="item-controls">
           <button type="button" onclick="duplicateResumeItem(this, 'education')">Duplicate</button>
           <button type="button" class="danger" onclick="this.closest('.item').remove(); updatePreview(); saveData(); refreshItemOrderButtons('education-list');">Remove</button>
@@ -1239,8 +1239,12 @@
       });
     });
 
-    function saveData() {
-      const data = {
+    let storageKey = "neroitech-resume";
+    let sharedSnapshot = "";
+    let isLoading = false;
+
+    function collectData() {
+      return {
         name: document.getElementById("name").value,
         fullName: document.getElementById("fullname").value,
         title: document.getElementById("title").value,
@@ -1281,14 +1285,50 @@
           dates: item.querySelector(".edu-dates").value
         }))
       };
-      localStorage.setItem("neroitech-resume", JSON.stringify(data));
+    }
+
+    function saveData() {
+      if (isLoading) return;
+      const json = JSON.stringify(collectData());
+      try {
+        localStorage.setItem(storageKey, json);
+      } catch (e) {
+        showToast("Browser storage is full or blocked. Changes are not being saved.");
+      }
+      isDirty = json !== sharedSnapshot;
+      updateShareButton();
+    }
+
+    function esc(v) {
+      return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    }
+
+    // Small copy of an uploaded photo, so it fits in storage and in the link
+    function shrinkPhoto(src, max) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * k);
+          c.height = Math.round(img.height * k);
+          const x = c.getContext("2d");
+          x.fillStyle = "#fff";
+          x.fillRect(0, 0, c.width, c.height);
+          x.drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", 0.8));
+        };
+        img.onerror = () => resolve("");
+        img.src = src;
+      });
     }
 
     function loadData() {
-      const saved = localStorage.getItem("neroitech-resume");
+      const saved = localStorage.getItem(storageKey);
       if (!saved) return false;
       try {
         const data = JSON.parse(saved);
+        isLoading = true;
         document.getElementById("name").value = data.name || "";
         document.getElementById("fullname").value = data.fullName || "";
         document.getElementById("title").value = data.title || "";
@@ -1356,8 +1396,10 @@
         document.getElementById("education-list").innerHTML = "";
         (data.education || []).forEach(edu => addEducation(edu));
         if (Array.isArray(data.sectionOrder)) applySectionOrder(data.sectionOrder);
+        isLoading = false;
         return true;
       } catch (e) {
+        isLoading = false;
         return false;
       }
     }
@@ -1370,7 +1412,7 @@
     }
 
     function clearData() {
-      localStorage.removeItem("neroitech-resume");
+      localStorage.removeItem(storageKey);
     }
 
     function showConfirm(title, message, onConfirm, withInput = false) {
@@ -1509,56 +1551,23 @@
     }
 
     async function createShareLink(lockCode) {
-      const data = {
-        name: document.getElementById("name").value,
-        fullName: document.getElementById("fullname").value,
-        title: document.getElementById("title").value,
-        email: document.getElementById("email").value,
-        phone: document.getElementById("phone").value,
-        location: document.getElementById("location").value,
-        link: document.getElementById("link").value,
-        summary: document.getElementById("summary").value,
-        skills: document.getElementById("skills").value,
-        font: document.getElementById("font-select").value,
-        style: document.getElementById("style-select")?.value || "sidebar",
-        skillsStyle: document.getElementById("skills-style")?.value || "list",
-        experienceStyle: document.getElementById("experience-style")?.value || "standard",
-        educationStyle: document.getElementById("education-style")?.value || "standard",
-        sectionOrder: getSectionOrder(),
-        color: getComputedStyle(document.documentElement).getPropertyValue("--sidebar").trim(),
-        textColor: getComputedStyle(document.documentElement).getPropertyValue("--sidebar-text").trim(),
-        photoBorder: document.getElementById("photo-border-color").value || "#ffffff",
-        photoUrl: document.getElementById("photo-url").value.trim(),
-        lockCode: btoa(lockCode),
-        shortUrl: currentShortUrl,
-        iconEmail: document.getElementById("icon-email").checked,
-        iconPhone: document.getElementById("icon-phone").checked,
-        iconLocation: document.getElementById("icon-location").checked,
-        iconLink: document.getElementById("icon-link").checked,
-        iconSummary: document.getElementById("icon-summary").checked,
-        iconExperience: document.getElementById("icon-experience").checked,
-        iconEducation: document.getElementById("icon-education").checked,
-        iconSkills: document.getElementById("icon-skills").checked,
-        experiences: Array.from(document.querySelectorAll("#experience-list .item")).map(item => ({
-          title: item.querySelector(".exp-title").value,
-          company: item.querySelector(".exp-company").value,
-          dates: item.querySelector(".exp-dates").value,
-          desc: item.querySelector(".exp-desc").value
-        })),
-        education: Array.from(document.querySelectorAll("#education-list .item")).map(item => ({
-          degree: item.querySelector(".edu-degree").value,
-          school: item.querySelector(".edu-school").value,
-          dates: item.querySelector(".edu-dates").value
-        }))
-      };
+      const snapshot = JSON.stringify(collectData());
+      const data = collectData();
+      data.lockCode = btoa(unescape(encodeURIComponent(lockCode)));
+      data.photo = !data.photoUrl && data.photo.startsWith("data:") ? await shrinkPhoto(data.photo, 240) : "";
       try {
         const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
         const longUrl = window.location.origin + window.location.pathname + "#cv=" + encoded;
 
+        if (longUrl.length > 45000) {
+          showToast("Resume is too long for a link. Shorten some descriptions.");
+          return;
+        }
         showToast("Checking for existing link...");
         const existing = await findExistingShortLink(longUrl);
         if (existing) {
           currentShortUrl = existing;
+          sharedSnapshot = snapshot;
           isDirty = false;
           updateShareButton();
           navigator.clipboard.writeText(existing).then(() => {
@@ -1573,6 +1582,7 @@
         showToast("Creating short link...");
         const shortUrl = await createShortLink(code, longUrl, name || 'resume');
         currentShortUrl = shortUrl;
+        sharedSnapshot = snapshot;
         isDirty = false;
         updateShareButton();
         navigator.clipboard.writeText(shortUrl).then(() => {
@@ -1634,11 +1644,8 @@
           currentLockCode = atob(data.lockCode);
           isReadOnly = true;
         }
-        if (data.shortUrl) {
-          currentShortUrl = data.shortUrl;
-          isDirty = false;
-        }
-        localStorage.setItem("neroitech-resume", JSON.stringify(data));
+        storageKey = "neroitech-shared"; // viewing a link must not overwrite your own resume
+        localStorage.setItem(storageKey, JSON.stringify(data));
         return true;
       } catch (e) {
         showToast("Invalid share link");
@@ -1665,6 +1672,9 @@
       showConfirm("Unlock CV", "Enter the lock code to edit this resume.", (code) => {
         if (code === currentLockCode) {
           isReadOnly = false;
+          storageKey = "neroitech-resume";
+          history.replaceState(null, "", location.pathname + location.search);
+          saveData();
           document.getElementById("readonly-banner")?.remove();
           document.querySelector(".form-panel").style.display = "";
           document.querySelector(".tabs").style.display = "";
@@ -1743,9 +1753,12 @@
       const reader = new FileReader();
       reader.onload = function(ev) {
         const img = document.getElementById("prev-photo");
-        img.src = ev.target.result;
-        img.classList.add("show");
-        saveData();
+        shrinkPhoto(ev.target.result, 400).then(small => {
+          img.src = small || ev.target.result;
+          img.classList.add("show");
+          document.getElementById("photo-url").value = "";
+          saveData();
+        });
       };
       reader.readAsDataURL(file);
     });
@@ -1786,6 +1799,10 @@
     document.getElementById("font-select").addEventListener("change", function() {
       document.getElementById("resume").style.fontFamily = this.value;
       saveData();
+    });
+
+    ["icon-email","icon-phone","icon-location","icon-link","icon-summary","icon-experience","icon-education","icon-skills","experience-style","education-style"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updatePreview);
     });
 
     loadFromShareLink();
