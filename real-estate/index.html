@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Isuru Property – simple tenant rent records in one place.">
-<title>Isuru Property – Your rent records all in one place</title>
+<meta name="description" content="Isuru Property - simple tenant rent records in one place.">
+<title>Isuru Property - Your rent records all in one place</title>
 <link rel="icon" href="images/favicon.ico">
 <style>
 :root {
@@ -343,6 +343,60 @@ footer {
   .actions button { flex: 1; min-width: 120px; }
 }
 
+button { transition: filter .15s, transform .15s; }
+button:not(:disabled):hover { filter: brightness(1.07); transform: translateY(-1px); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(49,93,181,.4); outline-offset: 2px; }
+.show-pass { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; font-weight: 400; }
+.show-pass input { width: auto; min-height: 0; margin: 0; }
+.table-wrap tbody tr:hover { background: #f3f7ff; }
+
+#adminTenantRows tr[data-tenant] { cursor: pointer; }
+#adminTenantRows tr.row-expired td, .key-bad { background: #fbd5d5; }
+#adminTenantRows tr.row-soon td, .key-soon { background: #ffe8a8; }
+#adminTenantRows tr[data-tenant]:hover td { filter: brightness(.95); }
+#adminTenantRows tr.row-expired td:first-child { box-shadow: inset 5px 0 0 #b42318; }
+#adminTenantRows tr.row-soon td:first-child { box-shadow: inset 5px 0 0 #b7791f; }
+.tenant-link { background: none; border: 0; padding: 0; min-height: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-align: left; box-shadow: none; cursor: pointer; }
+.row-key { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+.row-key span { padding: 4px 9px; border-radius: 8px; }
+#tenantModal { width: min(560px, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: 16px; color: #172033; }
+#tenantModal::backdrop { background: rgba(10,20,40,.6); }
+.modal-inner { padding: 20px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.contact a { padding: 9px 16px; border-radius: 10px; background: #1746b2; color: #fff; text-decoration: none; font-weight: 700; }
+#tenantModal dt { margin-top: 12px; font-size: 12px; color: #64748b; }
+#tenantModal dd { margin: 2px 0 0; font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Admin login: its own colour */
+#adminLoginPanel { background: #0f4c4a; border-color: #0f4c4a; color: #fff; }
+#adminLoginPanel h2, #adminLoginPanel label, #adminLoginPanel .muted { color: #fff; }
+#adminLoginPanel input:not([type=checkbox]) { background: #fff; color: #172033; }
+#adminLoginPanel #adminLoginBtn { background: #f5b942; color: #1d1a10; box-shadow: none; }
+#adminLoginPanel .error { color: #ffd0cc; }
+
+/* Admin on phones and small tablets */
+@media screen and (max-width: 800px) {
+  .login-row { flex-direction: column; align-items: stretch; }
+  .login-row button { width: 100%; }
+  #adminDashboard .grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #adminDashboard .info strong { overflow-wrap: anywhere; }
+  table:has(#adminTenantRows), #adminTenantRows { display: block; width: 100%; min-width: 0; }
+  table:has(#adminTenantRows) thead { display: none; }
+  #adminTenantRows tr { display: block; margin-bottom: 12px; border: 1px solid #dce3ef; border-radius: 12px; overflow: hidden; }
+  #adminTenantRows td { display: flex; justify-content: space-between; gap: 14px; padding: 6px 12px; border: 0; border-radius: 0; white-space: normal; text-align: right; }
+  #adminTenantRows td:first-child { display: block; text-align: left; padding-top: 12px; font-size: 16px; }
+  #adminTenantRows td::before { color: #475569; font-size: 12px; text-align: left; }
+  #adminTenantRows tr[data-tenant] td:nth-child(2)::before { content: "House"; }
+  #adminTenantRows tr[data-tenant] td:nth-child(3)::before { content: "Property type"; }
+  #adminTenantRows tr[data-tenant] td:nth-child(4)::before { content: "Location"; }
+  #adminTenantRows tr[data-tenant] td:nth-child(5)::before { content: "Monthly rent"; }
+  #adminTenantRows tr[data-tenant] td:nth-child(6)::before { content: "Yearly rent"; }
+  #adminTenantRows tr[data-tenant] td:nth-child(7)::before { content: "Paid through"; }
+  #adminTenantRows tr[data-tenant] td:nth-child(8)::before { content: "Status"; }
+}
+
 @media print {
   body { background: #fff; }
   .no-print, header, footer, #loginPanel, #adminLoginPanel, #dashboardActions, #backToTop { display: none !important; }
@@ -416,11 +470,12 @@ footer {
     <div class="login-row">
       <div>
         <label for="adminUser">Username</label>
-        <input id="adminUser" autocomplete="username" placeholder="Admin username">
+        <input id="adminUser" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="Admin username">
       </div>
       <div>
         <label for="adminPin">Password / PIN</label>
-        <input id="adminPin" type="password" autocomplete="current-password" placeholder="Admin password">
+        <input id="adminPin" type="password" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Admin password">
+        <label class="show-pass"><input type="checkbox" id="showPass"> Show password</label>
       </div>
       <button id="adminLoginBtn" type="button">Open admin dashboard</button>
     </div>
@@ -460,6 +515,7 @@ footer {
         <div><label for="adminTenantSearch">Search tenant / house / phone</label><input id="adminTenantSearch" placeholder="Type a name, house or phone number"></div>
       </div>
       <p class="muted" id="adminResultsSummary" style="font-size:13px;margin:0 0 8px"></p>
+      <p class="row-key"><span class="key-bad">Red: expired</span><span class="key-soon">Amber: expires within 30 days</span><span>Tap a tenant for full details.</span></p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -485,11 +541,11 @@ footer {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
         <div><label for="messageTenantSelect">Choose tenant</label><select id="messageTenantSelect" style="width:100%;padding:12px;border:1px solid #cfd9ea;border-radius:12px;background:#fff;font:inherit"><option value="">Choose a tenant</option></select></div>
         <div><label for="messageTemplateSelect">Built-in message</label><select id="messageTemplateSelect" style="width:100%;padding:12px;border:1px solid #cfd9ea;border-radius:12px;background:#fff;font:inherit">
-          <option value="expired_polite">Expired rent – polite reminder</option>
-          <option value="expired_firm">Expired rent – follow-up</option>
-          <option value="expired_query">Query – rent has expired</option>
+          <option value="expired_polite">Expired rent - polite reminder</option>
+          <option value="expired_firm">Expired rent - follow-up</option>
+          <option value="expired_query">Query - rent has expired</option>
           <option value="soon">Rent expiring soon</option>
-          <option value="active">Active rent – confirmation</option>
+          <option value="active">Active rent - confirmation</option>
           <option value="payment_details">Payment reminder with account details</option>
           <option value="thank_you">Thank you for payment</option>
         </select></div>
@@ -500,7 +556,7 @@ footer {
 
     <div class="panel no-print quick-notice-panel" id="quickNoticeGenerator">
       <div class="quick-notice-heading">
-        <div class="quick-notice-icon" aria-hidden="true">✉</div>
+        <div class="quick-notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h3l8 4V6l-8 4H4a1 1 0 0 0-1 1z"/><path d="M18.5 9a5 5 0 0 1 0 7M7 15l1.5 5h3L10 16.3"/></svg></div>
         <div>
           <span class="quick-notice-eyebrow">DOCUMENT CENTER</span>
           <h2>Quick Notice Generator</h2>
@@ -619,6 +675,13 @@ footer {
     </div>
   </section>
 </main>
+
+<dialog id="tenantModal" class="no-print" aria-labelledby="tenantModalName">
+  <div class="modal-inner">
+    <div class="modal-head"><h2 id="tenantModalName"></h2><button type="button" class="light" id="tenantModalClose">Close</button></div>
+    <div id="tenantModalBody"></div>
+  </div>
+</dialog>
 
 <footer>For rent-related enquiries, please contact your landlord directly.</footer>
 
@@ -838,7 +901,7 @@ let adminStatusFilter = "all";
 let adminSearchTerm = "";
 
 $("appName").textContent = APP_SETTINGS.appName;
-document.title = APP_SETTINGS.appName + " – Your rent records all in one place";
+document.title = APP_SETTINGS.appName + " - Your rent records all in one place";
 
 function normalisePhone(value) {
   return String(value || "").replace(/\D/g, "").replace(/^234/, "0");
@@ -887,6 +950,7 @@ function playAlert() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
     const ctx = new AudioContext();
+    if (ctx.state === "suspended") ctx.resume();
     [0, 0.35, 0.7].forEach(delay => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -923,6 +987,7 @@ function login() {
   }
   activeTenant = tenant;
   renderDashboard();
+  if (rentStatus(tenant.expiryDate) === "expired") playAlert();
   $("loginPanel").classList.add("hidden");
   $("adminLoginPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
@@ -976,36 +1041,51 @@ function renderDashboard() {
   $("printReceiptBtn").disabled = true;
 }
 
+/* One print method for every print button: a hidden frame, so no pop-up is needed */
+function printDocument(html) {
+  const old = $("printFrame");
+  if (old) old.remove();
+  const frame = document.createElement("iframe");
+  frame.id = "printFrame";
+  frame.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;height:1000px;border:0";
+  frame.onload = () => { frame.contentWindow.focus(); frame.contentWindow.print(); };
+  frame.srcdoc = html;
+  document.body.appendChild(frame);
+}
+
+function printSection(title, body) {
+  printDocument(`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>
+    <style>body{font:13px/1.45 Arial,sans-serif;color:#172033;padding:20px}h2{margin:6px 0}
+    table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #d6dce5;padding:6px;text-align:left}
+    thead{display:table-header-group}tr{break-inside:avoid}button{border:0;background:none;padding:0;font:inherit}.row-expired td{background:#fbd5d5}.row-soon td{background:#ffe8a8}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head>
+    <body><h1>${escapeHTML(APP_SETTINGS.appName)}</h1>${body}</body></html>`);
+}
+
+function printTable(rowsId) {
+  const table = $(rowsId).closest("table").cloneNode(true);
+  return table.outerHTML;
+}
+
 function printTenantRentSummary() {
   const t = activeTenant;
   if (!t) return;
   const notice = t.quickNotice && t.quickNotice.issued;
-  const w = window.open("", "_blank", "width=720,height=800");
-  if (!w) {
-    alert("Please allow pop-ups to print the rent details.");
-    return;
-  }
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Tenant Rent Details</title>
+  printDocument(`<!doctype html><html><head><meta charset="utf-8"><title>Tenant Rent Details</title>
     <style>body{font:16px Arial,sans-serif;padding:36px;color:#172033;line-height:1.55}h1{margin-bottom:4px}h2{margin-top:24px} .detail{padding:18px;border:1px solid #d6dce5;border-radius:12px}</style></head><body>
     <h1>${escapeHTML(APP_SETTINGS.appName)}</h1><h2>Tenant Rent Details</h2><div class="detail">
-    <p><b>Tenant name:</b> ${escapeHTML(tenantDisplayName(t))}</p>
     <p><b>Tenant name:</b> ${escapeHTML(tenantDisplayName(t))}</p>
     <p><b>House / compound:</b> ${escapeHTML(t.houseName || "Not recorded")}</p>
     <p><b>House contact:</b> ${escapeHTML(APP_SETTINGS.managerContact || "Property Manager")}</p>
     <p><b>Rent expires:</b> ${escapeHTML(formatDate(t.expiryDate))}</p>
+    <p><b>Monthly rent:</b> ${escapeHTML(money(t.rentAmount))}</p>
+    <p><b>Yearly rent:</b> ${escapeHTML(money(Number(t.rentAmount || 0) * 12))}</p>
     ${notice ? `<p><b>QUICK NOTICE ISSUED</b></p><p><b>Notice date:</b> ${escapeHTML(formatDate(t.quickNotice.issueDate))}</p><p>${escapeHTML(t.quickNotice.details || t.quickNotice.note || "")}</p>` : ""}
     </div></body></html>`);
-  w.document.close(); w.focus(); w.print();
 }
 
 function printExpiryRecord() {
   const t = activeTenant;
-  const w = window.open("", "_blank", "width=720,height=800");
-  if (!w) {
-    alert("Please allow pop-ups to print the rent expiry record.");
-    return;
-  }
-  w.document.write(`<!doctype html><html><head><title>Rent Expiry Record</title>
+  printDocument(`<!doctype html><html><head><title>Rent Expiry Record</title>
     <style>body{font:16px Arial,sans-serif;padding:36px;color:#0f1c2e}h1{color:#1e4fd6}p{margin:14px 0}
     .notice{padding:16px;border:1px solid #c03645;border-radius:10px;background:#fff1f2}</style></head>
     <body><h1>${escapeHTML(APP_SETTINGS.appName)}</h1><h2>Rent Expiry Record</h2>
@@ -1015,10 +1095,8 @@ function printExpiryRecord() {
     <p><b>Location:</b> ${escapeHTML(t.houseLocation)}</p>
     <p><b>Rent expired on:</b> ${escapeHTML(formatDate(t.expiryDate))}</p>
     <p><b>Monthly rent:</b> ${escapeHTML(money(t.rentAmount))}</p>
+    <p><b>Yearly rent:</b> ${escapeHTML(money(Number(t.rentAmount || 0) * 12))}</p>
     <p>This is an expiry record, not a payment receipt.</p></body></html>`);
-  w.document.close();
-  w.focus();
-  w.print();
 }
 
 function renderHistory() {
@@ -1085,9 +1163,10 @@ function showReceipt(p) {
 
 function adminLogin() {
   const username = $("adminUser").value.trim();
-  const password = $("adminPin").value;
+  const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+  const password = $("adminPin").value.trim();
   $("adminLoginError").textContent = "";
-  if (username !== ADMIN_LOGIN.username || password !== ADMIN_LOGIN.password) {
+  if (!same(username, ADMIN_LOGIN.username) || !same(password, ADMIN_LOGIN.password)) {
     $("adminLoginError").textContent = "Incorrect admin username or password.";
     return;
   }
@@ -1121,7 +1200,7 @@ function renderAdminDashboard() {
   populateMessageTenantOptions();
   generateTenantMessage();
 
-  $("adminExpiredList").innerHTML = expired.length
+  if ($("adminExpiredList")) $("adminExpiredList").innerHTML = expired.length
     ? `<div class="table-wrap"><table>
         <thead><tr><th>Tenant</th><th>House</th><th>Location</th><th>Expiry date</th><th>Monthly rent</th></tr></thead>
         <tbody>${expired.map(t => `<tr>
@@ -1153,13 +1232,45 @@ function renderAdminTenantTable() {
   $("adminTenantRows").innerHTML = rows.map(({tenant:t, state}) => {
     const label = state === "expired" ? "EXPIRED" : state === "soon" ? "EXPIRING SOON" : state === "active" ? "ACTIVE" : "UNKNOWN";
     const cls = state === "expired" ? "bad" : state === "soon" ? "soon" : "ok";
-    return `<tr>
-      <td>${escapeHTML(tenantDisplayName(t))}</td><td>${escapeHTML(t.houseName)}</td>
+    return `<tr class="row-${state}" data-tenant="${TENANTS.indexOf(t)}">
+      <td><button type="button" class="tenant-link">${escapeHTML(tenantDisplayName(t))}</button></td><td>${escapeHTML(t.houseName)}</td>
       <td>${escapeHTML(t.propertyType || "Not specified")}</td><td>${escapeHTML(t.houseLocation)}</td>
       <td>${escapeHTML(money(t.rentAmount))}</td><td>${escapeHTML(money(Number(t.rentAmount || 0) * 12))}</td>
       <td>${escapeHTML(formatDate(t.paidThroughDate))}</td><td><span class="status ${cls}">${label}</span></td>
     </tr>`;
   }).join("") || '<tr><td colspan="8">No tenants match this filter.</td></tr>';
+}
+
+function showTenantDetails(t) {
+  const state = rentStatus(t.expiryDate);
+  const end = parseLocalDate(t.expiryDate);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = end ? Math.round((end - today) / 86400000) : null;
+  const when = days === null ? "Unknown" : days < 0 ? `Expired ${-days} day(s) ago` : days === 0 ? "Expires today" : `${days} day(s) left`;
+  const phones = (Array.isArray(t.phones) ? t.phones : [t.phone]).filter(Boolean);
+  const notice = t.quickNotice && t.quickNotice.issued ? t.quickNotice : null;
+  const rows = [
+    ["Title", t.title || "Tenant"], ["House", t.houseName], ["Property type", t.propertyType],
+    ["Location", t.houseLocation], ["Monthly rent", money(t.rentAmount)],
+    ["Yearly rent", money(Number(t.rentAmount || 0) * 12)],
+    ["Paid through", formatDate(t.paidThroughDate)], ["Rent expiry", formatDate(t.expiryDate)],
+    ["Time left", when], ["Months marked paid", (t.paidMonths || []).join(", ") || "None"],
+    ["Advance rent", t.advanceCoverage || "None recorded"],
+    ["Payments", (t.payments || []).map(p => `${formatDate(p.date)}: ${money(p.amount)} (${p.period || "period not specified"})`).join("; ") || "None recorded"],
+    ["Quick notice", notice ? `Issued ${formatDate(notice.issueDate)}. ${notice.details || notice.note || ""}` : "None"],
+    ["Payment instructions", t.paymentInstructions || APP_SETTINGS.paymentInstructions]
+  ];
+  const contacts = phones.map(n => {
+    const digits = String(n).replace(/\D/g, "");
+    const intl = digits.startsWith("0") ? "234" + digits.slice(1) : digits;
+    return `<div class="contact"><strong>${escapeHTML(n)}</strong><a href="tel:${digits}">Call</a><a href="https://wa.me/${intl}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+  }).join("") || "<p>No phone number recorded.</p>";
+  $("tenantModalName").textContent = tenantDisplayName(t);
+  $("tenantModalBody").innerHTML =
+    `<span class="status ${state === "expired" ? "bad" : state === "soon" ? "soon" : "ok"}">${state === "expired" ? "EXPIRED" : state === "soon" ? "EXPIRING SOON" : state === "active" ? "ACTIVE" : "UNKNOWN"}</span>
+    ${contacts}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHTML(v || "Not recorded")}</dd>`).join("")}</dl>`;
+  $("tenantModal").showModal();
+  $("tenantModal").scrollTop = 0;
 }
 
 function populateMessageTenantOptions() {
@@ -1293,12 +1404,7 @@ function printQuickNoticeTemplate() {
     return;
   }
   const phones = Array.isArray(t.phones) ? t.phones.join(", ") : (t.phone || "Not recorded");
-  const w = window.open("", "_blank", "width=760,height=900");
-  if (!w) {
-    status.textContent = "Please allow pop-ups to generate and print the notice.";
-    return;
-  }
-  w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Quick Notice - ${escapeHTML(tenantDisplayName(t))}</title>
+  printDocument(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Quick Notice - ${escapeHTML(tenantDisplayName(t))}</title>
     <style>
       *{box-sizing:border-box}
       body{font:13px/1.42 Arial,sans-serif;color:#172033;padding:24px;max-width:760px;margin:0 auto}
@@ -1322,18 +1428,24 @@ function printQuickNoticeTemplate() {
       <p><b>Property type:</b> ${escapeHTML(t.propertyType || "Not specified")}</p>
       <p><b>Property location:</b> ${escapeHTML(t.houseLocation || "Not recorded")}</p>
       <p><b>Monthly rent:</b> ${escapeHTML(money(t.rentAmount))}</p>
+      <p><b>Yearly rent:</b> ${escapeHTML(money(Number(t.rentAmount || 0) * 12))}</p>
       <p><b>Current rent expiry date:</b> ${escapeHTML(formatDate(t.expiryDate))}</p>
     </div>
     <b>Notice details</b><div class="message">${escapeHTML(message)}</div>
     <div class="foot"><p>Regards,</p><p><b>${escapeHTML(APP_SETTINGS.managerContact || "Property Manager")}</b><br>Property Management</p><div class="line">Landlord / Manager's signature</div></div>
     </body></html>`);
-  w.document.close();
-  w.focus();
-  w.print();
   status.textContent = "Quick notice template generated for " + tenantDisplayName(t) + ".";
 }
 
 /* Event listeners */
+$("adminTenantRows").addEventListener("click", e => {
+  const row = e.target.closest("tr[data-tenant]");
+  if (row) showTenantDetails(TENANTS[Number(row.dataset.tenant)]);
+});
+$("tenantModalClose").addEventListener("click", () => $("tenantModal").close());
+$("tenantModal").addEventListener("click", e => { if (e.target === $("tenantModal")) $("tenantModal").close(); });
+$("showPass").addEventListener("change", e => { $("adminPin").type = e.target.checked ? "text" : "password"; });
+$("adminUser").addEventListener("keydown", e => { if (e.key === "Enter") adminLogin(); });
 $("loginBtn").addEventListener("click", login);
 $("phoneInput").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
 
@@ -1364,7 +1476,11 @@ $("copyTenantMessageBtn").addEventListener("click", async () => {
     status.textContent = "Message copied. You can now paste and send it.";
   } catch (error) { status.textContent = "Please select the message and copy it manually."; }
 });
-$("adminPrintBtn").addEventListener("click", () => window.print());
+$("adminPrintBtn").addEventListener("click", () => {
+  const stats = [...$("adminDashboard").querySelectorAll(".grid .info")]
+    .map(i => `<p><b>${i.querySelector("small").textContent}:</b> ${i.querySelector("strong").textContent}</p>`).join("");
+  printSection("Property overview", `<h2>Property overview</h2>${stats}${printTable("adminTenantRows")}`);
+});
 $("noticeTenantSelect").addEventListener("change", updateQuickNoticePreview);
 $("noticeTenantSearch").addEventListener("input", filterQuickNoticeTenants);
 $("noticeVacateDate").addEventListener("change", updateQuickNoticePreview);
@@ -1388,9 +1504,8 @@ $("logoutBtn").addEventListener("click", () => {
 });
 
 $("printReceiptBtn").addEventListener("click", () => {
-  if (selectedPayment) window.print();
+  if (selectedPayment) printSection("Rent receipt", $("receiptContent").innerHTML);
 });
-$("printHistoryBtn").addEventListener("click", () => window.print());
 $("printTenantRentSummaryBtn").addEventListener("click", printTenantRentSummary);
 
 $("copyPaymentBtn").addEventListener("click", async () => {
