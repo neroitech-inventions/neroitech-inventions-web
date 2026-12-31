@@ -1291,10 +1291,10 @@ function showTenantDetails(t) {
     ["Location", t.houseLocation], ["Monthly rent", money(t.rentAmount)],
     ["Yearly rent", money(Number(t.rentAmount || 0) * 12)],
     ["Paid through", formatDate(t.paidThroughDate)], ["Rent expiry", formatDate(t.expiryDate)],
-    ["Time left", when], ["Months marked paid", (t.paidMonths || []).join(", ") || "None"],
-    ["Advance rent", t.advanceCoverage || "None recorded"],
-    ["Payments", (t.payments || []).map(p => `${formatDate(p.date)}: ${money(p.amount)} (${p.period || "period not specified"})`).join("; ") || "None recorded"],
-    ["Quick notice", notice ? `Issued ${formatDate(notice.issueDate)}. ${notice.details || notice.note || ""}` : "None"],
+    ["Time left", when], ["Months marked paid", (t.paidMonths || []).join(", ")],
+    ["Advance rent", t.advanceCoverage],
+    ["Payments", (t.payments || []).map(p => `${formatDate(p.date)}: ${money(p.amount)} (${p.period || "period not specified"})`).join("; ")],
+    ["Quick notice", notice ? `Issued ${formatDate(notice.issueDate)}. ${notice.details || notice.note || ""}` : ""],
     ["Payment instructions", t.paymentInstructions || APP_SETTINGS.paymentInstructions]
   ];
   const contacts = phones.map(n => {
@@ -1305,7 +1305,7 @@ function showTenantDetails(t) {
   $("tenantModalName").textContent = tenantDisplayName(t);
   $("tenantModalBody").innerHTML =
     `<span class="status ${state === "expired" ? "bad" : state === "soon" ? "soon" : "ok"}">${state === "expired" ? "EXPIRED" : state === "soon" ? "EXPIRING SOON" : state === "active" ? "ACTIVE" : "UNKNOWN"}</span>
-    ${contacts}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHTML(v || "Not recorded")}</dd>`).join("")}</dl>`;
+    ${contacts}<dl>${rows.filter(([k, v]) => v || !["Months marked paid", "Advance rent", "Payments", "Quick notice"].includes(k)).map(([k, v]) => `<dt>${k}</dt><dd>${escapeHTML(v || "Not recorded")}</dd>`).join("")}</dl>`;
   $("tenantModal").showModal();
   $("tenantModal").scrollTop = 0;
 }
