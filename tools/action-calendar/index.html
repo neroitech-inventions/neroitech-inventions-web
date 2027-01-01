@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM106YDX6N">window.addEventListener('resize',()=>requestAnimationFrame(updatePositionMarker));
+</script>
+  
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QM106YDX6N', {page_location: location.origin + location.pathname}); // keeps shared tasks out of analytics
+  </script>
+
+<title>Action Calendar by Neroitech: Team Task Planner</title>
+<meta name="description" content="Plan team tasks by date with Action Calendar by Neroitech. Add notes, links and owners, spot overdue work, share plans and back them up. Free in your browser.">
+<meta property="og:title" content="Action Calendar by Neroitech: Team Task Planner">
+<meta property="og:description" content="Plan team tasks by date with Action Calendar by Neroitech. Add notes, links and owners, spot overdue work, share plans and back them up. Free in your browser.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+
+<link href="images/favicon.ico" rel="icon">  
+
+<style>
+:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#0f172a;--blue:#2563eb;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif}
+header{background:var(--accent);color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1,h2{margin:0;font-size:1.15rem}
+button,.btn,input,select,textarea{font:inherit;border:1px solid var(--border);border-radius:8px;padding:9px 12px;background:var(--card);color:var(--text)}
+button,.btn{cursor:pointer;font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;padding:16px;max-width:1200px;margin:auto}
+section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font-size:.75rem;color:var(--muted)}
+.day{min-height:84px;padding:5px;text-align:left;font-weight:400;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day.other{opacity:.4}.day.today b{background:var(--blue);color:#fff;border-radius:6px;padding:0 6px;align-self:flex-start}
+.day.sel{outline:3px solid var(--blue)}
+.chip{font-size:.72rem;background:#eef2ff;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.late{background:#fee4e2;color:var(--red)}.done{text-decoration:line-through;opacity:.6}
+details{border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}
+.muted{color:var(--muted);font-size:.85rem}
+.notes{white-space:pre-wrap}
+form{display:grid;gap:8px;margin-top:12px}
+input,select,textarea{width:100%;font-weight:400}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:8px}.day{min-height:54px;padding:3px}.chip{font-size:0;height:6px;padding:0;background:var(--blue)}.chip.late{background:var(--red)}}
+#top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:#fff;z-index:5}
+#top[hidden]{display:none}
+body{padding-bottom:60px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Action Calendar</h1>
+  <div class="row">
+    <button id="share">Share</button>
+    <button id="backup">Backup</button>
+    <label class="btn">Restore<input id="restore" type="file" accept=".json" hidden></label>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="bar"><button id="prev" aria-label="Previous month">‹</button><h2 id="month"></h2><button id="next" aria-label="Next month">›</button><button id="today">Today</button></div>
+    <div class="grid" id="cal"></div>
+  </section>
+  <section>
+    <h2 id="dayTitle"></h2>
+    <p class="muted" id="msg" role="status"></p>
+    <div id="list"></div>
+    <form id="form">
+      <input id="title" placeholder="New task" required maxlength="120">
+      <div class="row"><input id="date" type="date" required aria-label="Date"><input id="time" type="time" aria-label="Time"></div>
+      <div class="row"><input id="owner" placeholder="Assigned to"><select id="status" aria-label="Status"><option>To do</option><option>Doing</option><option>Done</option></select></div>
+      <input id="link" type="url" placeholder="Link (https://…)">
+      <textarea id="notes" rows="3" placeholder="Details"></textarea>
+      <div class="row"><button class="primary" id="save">Add task</button><button type="button" id="cancel" hidden>Cancel</button></div>
+    </form>
+  </section>
+</main>
+<button type="button" id="top" hidden>↑ Back to top</button>
+<script>
+addEventListener("scroll", () => document.getElementById("top").hidden = scrollY < 300);
+document.getElementById("top").onclick = () => scrollTo({top: 0, behavior: "smooth"});
+</script>
+<script>
+const KEY = "neroitech-action-calendar";
+const $ = id => document.getElementById(id);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const esc = v => String(v || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const say = t => $("msg").textContent = t;
+let tasks = [], selected = iso(new Date()), view = new Date(), editing = null, canSave = true;
+
+try { tasks = JSON.parse(localStorage.getItem(KEY)) || []; }
+catch (e) { canSave = false; say("Saved tasks could not be read, so nothing will be overwritten."); }
+
+function save() {
+  if (!canSave) return;
+  try { localStorage.setItem(KEY, JSON.stringify(tasks)); }
+  catch (e) { say("This browser could not save. Use Backup."); }
+}
+
+// Newest copy of each task wins, so teammates can swap links or backups safely
+function merge(list) {
+  if (!Array.isArray(list)) throw new Error("bad data");
+  const map = new Map(tasks.map(t => [t.id, t]));
+  list.forEach(t => {
+    if (!t || !t.id || !/^\d{4}-\d{2}-\d{2}$/.test(t.date)) return;
+    if (!map.has(t.id) || t.updated > map.get(t.id).updated) map.set(t.id, t);
+  });
+  tasks = [...map.values()];
+  save();
+}
+
+const live = () => tasks.filter(t => !t.deleted);
+const isLate = t => t.status !== "Done" && t.date < iso(new Date());
+const byDay = d => live().filter(t => t.date === d).sort((a,b) => String(a.time).localeCompare(String(b.time)));
+
+function render() {
+  $("month").textContent = view.toLocaleDateString(undefined, {month:"long", year:"numeric"});
+  const y = view.getFullYear(), m = view.getMonth();
+  const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+  let html = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d => `<div class="dow">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(y, m, 1 - offset + i), key = iso(d), list = byDay(key);
+    html += `<button class="day${d.getMonth() !== m ? " other" : ""}${key === iso(new Date()) ? " today" : ""}${key === selected ? " sel" : ""}" data-day="${key}" aria-label="${d.toDateString()}, ${list.length} tasks"><b>${d.getDate()}</b>` +
+      list.slice(0,3).map(t => `<span class="chip${isLate(t) ? " late" : ""}${t.status === "Done" ? " done" : ""}">${esc(t.title)}</span>`).join("") +
+      (list.length > 3 ? `<span class="muted">+${list.length - 3}</span>` : "") + `</button>`;
+  }
+  $("cal").innerHTML = html;
+  $("dayTitle").textContent = new Date(selected + "T00:00").toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long"});
+  $("list").innerHTML = byDay(selected).map(t => `
+    <details data-id="${esc(t.id)}" class="${isLate(t) ? "late" : ""}">
+      <summary class="${t.status === "Done" ? "done" : ""}">${esc(t.time)} ${esc(t.title)}</summary>
+      <p class="muted">${esc(t.status)}${t.owner ? " · " + esc(t.owner) : ""}${isLate(t) ? " · Overdue" : ""}</p>
+      <p class="notes">${esc(t.notes)}</p>
+      ${/^https?:\/\//i.test(t.link) ? `<p><a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">${esc(t.link)}</a></p>` : ""}
+      <div class="row"><button data-act="done">Mark done</button><button data-act="edit">Edit</button><button data-act="del">Delete</button></div>
+    </details>`).join("") || `<p class="muted">No tasks for this date. Add one below.</p>`;
+  if (!editing) $("date").value = selected;
+}
+
+function reset() {
+  editing = null; $("form").reset(); $("save").textContent = "Add task"; $("cancel").hidden = true; render();
+}
+
+$("cal").onclick = e => {
+  const b = e.target.closest("[data-day]");
+  if (!b) return;
+  selected = b.dataset.day; view = new Date(selected + "T00:00"); say(""); reset();
+};
+$("list").onclick = e => {
+  const act = e.target.dataset.act;
+  if (!act) return;
+  const t = tasks.find(x => x.id === e.target.closest("details").dataset.id);
+  if (act === "edit") {
+    editing = t.id;
+    ["title","date","time","owner","status","link","notes"].forEach(k => $(k).value = t[k] || "");
+    $("save").textContent = "Save changes"; $("cancel").hidden = false; $("title").focus();
+    return;
+  }
+  if (act === "del") {
+    if (e.target.textContent !== "Tap again to delete") { e.target.textContent = "Tap again to delete"; return; }
+    t.deleted = true;
+  } else t.status = "Done";
+  t.updated = Date.now(); save(); reset();
+};
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const t = { id: editing || Date.now().toString(36) + Math.random().toString(36).slice(2,7), updated: Date.now() };
+  ["title","date","time","owner","status","link","notes"].forEach(k => t[k] = $(k).value.trim());
+  tasks = tasks.filter(x => x.id !== t.id).concat(t);
+  selected = t.date; view = new Date(selected + "T00:00"); save(); say("Saved."); reset();
+};
+$("cancel").onclick = reset;
+$("prev").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); };
+$("next").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); };
+$("today").onclick = () => { view = new Date(); selected = iso(view); reset(); };
+
+// Share link: tasks are compressed into the address itself, nothing is uploaded
+async function pipe(bytes, stream) {
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+}
+$("share").onclick = async () => {
+  const zipped = await pipe(new TextEncoder().encode(JSON.stringify(tasks)), new CompressionStream("gzip"));
+  const url = location.href.split("#")[0] + "#plan=" + btoa(Array.from(zipped, b => String.fromCharCode(b)).join(""));
+  try { await navigator.clipboard.writeText(url); say("Link copied. It holds your tasks as they are now."); }
+  catch (e) { prompt("Copy this link:", url); }
+};
+async function openLink() {
+  if (!location.hash.startsWith("#plan=")) return;
+  try {
+    const bytes = Uint8Array.from(atob(location.hash.slice(6)), c => c.charCodeAt(0));
+    merge(JSON.parse(new TextDecoder().decode(await pipe(bytes, new DecompressionStream("gzip")))));
+    history.replaceState(null, "", location.pathname + location.search);
+    say("Shared tasks added to your calendar."); render();
+  } catch (e) { say("That share link is damaged or incomplete."); }
+}
+$("backup").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(tasks)], {type:"application/json"}));
+  a.download = "action-calendar-backup.json"; a.click();
+};
+$("restore").onchange = async e => {
+  try { merge(JSON.parse(await e.target.files[0].text())); say("Backup merged."); render(); }
+  catch (err) { say("That file is not a calendar backup."); }
+  e.target.value = "";
+};
+window.addEventListener("hashchange", openLink);
+render();
+openLink();
+</script>
+</body>
+</html>
