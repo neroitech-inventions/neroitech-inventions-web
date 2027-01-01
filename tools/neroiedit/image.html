@@ -175,6 +175,19 @@
       overflow: auto;
       position: relative;
     }
+    /* Quick-access position bar stays visible above the canvas. */
+    .quick-position-bar{
+      position:absolute; z-index:120; top:10px; left:50%; transform:translateX(-50%);
+      display:flex; align-items:center; gap:7px; padding:7px 9px;
+      background:rgba(18,20,29,.94); color:#fff; border:1px solid rgba(255,255,255,.18);
+      border-radius:12px; box-shadow:0 8px 26px rgba(0,0,0,.28); backdrop-filter:blur(10px);
+      max-width:calc(100% - 20px); flex-wrap:wrap; justify-content:center;
+    }
+    .quick-position-bar .qp-label{font-size:11px;font-weight:700;white-space:nowrap;color:#d9deeb}
+    .quick-position-bar label{font-size:10px;color:#c5ccda;display:flex;align-items:center;gap:3px}
+    .quick-position-bar input{width:55px;min-width:0;height:30px;padding:4px 5px;border-radius:6px;border:1px solid #596174;background:#252a38;color:#fff;font-size:12px}
+    .quick-position-bar button{height:30px;padding:0 10px;white-space:nowrap}
+    @media(max-width:600px){.quick-position-bar{top:6px;gap:5px;padding:6px}.quick-position-bar .qp-label{display:none}.quick-position-bar input{width:48px}.quick-position-bar button{padding:0 7px;font-size:11px}}
     #stage {
       position: relative; border-radius: 10px; overflow: hidden;
       box-shadow: 0 20px 50px -12px rgba(0,0,0,0.7);
@@ -1281,6 +1294,20 @@ body[data-theme="light"] .fs-export-bar .fs-export-count { color: #697184; }
     .toolbar-menu-item.theme-toggle .theme-toggle-icon{width:16px;text-align:center;font-size:.95rem}
     .toolbar-menu-item.theme-toggle .theme-toggle-label{color:inherit;font-size:inherit}
     .toolbar-menu-item:disabled{opacity:.38;cursor:not-allowed}
+
+    /* Precise positioning lives in a compact header menu, not over the canvas. */
+    .position-menu-trigger{min-width:0!important;display:inline-flex;align-items:center;gap:6px}
+    .position-menu-panel{left:auto;right:0;width:254px;min-width:254px;padding:10px}
+    .position-menu-hint{margin:0 8px 10px;color:#aab1c0;font-size:.68rem;line-height:1.4}
+    .position-menu-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 8px 10px}
+    .position-menu-fields label{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:5px;color:#dce1ec;font-size:.72rem;font-weight:700}
+    .position-menu-fields label span{color:#8f96a8;font-size:.62rem;font-weight:500}
+    .position-menu-fields input{width:100%;min-width:0;height:32px;padding:5px 6px;border:1px solid #454b5c;border-radius:7px;background:#252a38;color:#fff;font:500 .75rem Inter,system-ui,sans-serif}
+    .position-menu-actions{display:flex;gap:7px;padding:0 8px 5px}
+    .position-menu-actions button:first-child{flex:1}
+    body[data-theme="light"] .position-menu-hint{color:#626b7e}
+    body[data-theme="light"] .position-menu-fields input{background:#fff;color:#202431;border-color:#cbd0dc}
+    @media(max-width:600px){.position-menu-panel{right:0;width:min(254px,calc(100vw - 24px));min-width:0}.position-menu-trigger{padding-left:8px;padding-right:8px}}
     .toolbar-menu-item span{color:#858da0;font-size:.68rem}
     .preview-size-control{display:flex;align-items:center;gap:7px;margin:0;color:#9da4b4;
       font-size:.68rem;font-weight:600;white-space:nowrap;text-transform:none;letter-spacing:0}
@@ -2482,7 +2509,11 @@ body[data-theme="light"] #tool-canvas + .control-group input[type="number"]{
           <input type="number" id="objectPosY" min="-100" max="200" step="0.1" value="50">
         </div>
       </div>
-      <div class="hint" id="objectPositionHint">Select an object, then enter its centre position as a percentage of the canvas.</div>
+      <div class="btn-row" style="margin-top:6px;gap:6px">
+        <button type="button" class="btn btn-primary btn-sm" id="applyObjectPositionBtn">Apply </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetObjectPositionBtn">Reset to 50 / 50</button>
+      </div>
+      <div class="hint" id="objectPositionHint">Select any text, image or design object, enter its centre X/Y position as a percentage of the canvas, then apply.</div>
 
       <div class="section-title" id="tool-image">Image</div>
 
@@ -3288,6 +3319,21 @@ body[data-theme="light"] #tool-canvas + .control-group input[type="number"]{
               </button>
               <div class="toolbar-menu-label">Canvas guides</div>
               <button class="toolbar-menu-item" id="togglePositionMarkersBtn" type="button" role="menuitem" aria-pressed="true" title="Show or hide position marker lines">Markers: On</button>
+            </div>
+          </div>
+          <div class="toolbar-menu position-toolbar-menu" data-menu="position">
+            <button class="btn btn-ghost btn-sm toolbar-menu-trigger position-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" title="Set precise position for the selected object">Position</button>
+            <div class="toolbar-menu-panel position-menu-panel" role="group" aria-label="Precise object position">
+              <div class="toolbar-menu-label">Precise positioning</div>
+              <p class="position-menu-hint">Select an object, then set its centre point.</p>
+              <div class="position-menu-fields">
+                <label for="quickObjectPosX">X <span>%</span><input type="number" id="quickObjectPosX" min="-100" max="200" step="0.1" value="50" aria-label="Horizontal position percentage"></label>
+                <label for="quickObjectPosY">Y <span>%</span><input type="number" id="quickObjectPosY" min="-100" max="200" step="0.1" value="50" aria-label="Vertical position percentage"></label>
+              </div>
+              <div class="position-menu-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="quickApplyObjectPositionBtn">Apply</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="quickResetObjectPositionBtn" title="Move selected object to the centre">Center</button>
+              </div>
             </div>
           </div>
           <label class="preview-size-control" for="previewZoom">View scale
@@ -5066,7 +5112,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
         }
         else if(it.type==='image'){
           const img = it._img;
-          if(img) ctx.drawImage(img, x, y, w, h);
+          // Imported project data can contain a stale/non-image _img value.
+          // Only pass a fully loaded image element to CanvasRenderingContext2D.drawImage.
+          if (img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+            ctx.drawImage(img, x, y, w, h);
+          }
         }
         else if(it.type==='rect')ctx.fillRect(x,y,w,h);
         else if(it.type==='circle'){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill();}
@@ -5347,13 +5397,59 @@ If you want to offset all timestamps of a track such that the first one is zero,
       else if(pos==='bottom')cy=stageH-pad-objectH/2;
       setSelectedObjectCenterPercent(cx/stageW*100,cy/stageH*100);
     }
+    function applyManualObjectPosition(){
+      const xInput=document.getElementById('objectPosX');
+      const yInput=document.getElementById('objectPosY');
+      const hint=document.getElementById('objectPositionHint');
+      const x=Number(xInput.value), y=Number(yInput.value);
+      if(!Number.isFinite(x)||!Number.isFinite(y)){
+        if(hint)hint.textContent='Enter valid numeric X and Y percentages.';
+        return;
+      }
+      const el=getPositionTarget();
+      if(!el||!el.isConnected||!stage.contains(el)){
+        if(hint)hint.textContent='Select an object on the canvas or in the Layers panel first.';
+        return;
+      }
+      setSelectedObjectCenterPercent(x,y);
+      if(hint)hint.textContent='Position applied · X '+x+'% · Y '+y+'%';
+    }
+    document.getElementById('applyObjectPositionBtn')?.addEventListener('click',applyManualObjectPosition);
+    document.getElementById('resetObjectPositionBtn')?.addEventListener('click',()=>{
+      document.getElementById('objectPosX').value='50';
+      document.getElementById('objectPosY').value='50';
+      applyManualObjectPosition();
+    });
+    // The same positioning controls are also available in a compact toolbar above the canvas.
+    function syncQuickPositionInputs(){
+      const x=document.getElementById('objectPosX'), y=document.getElementById('objectPosY');
+      const qx=document.getElementById('quickObjectPosX'), qy=document.getElementById('quickObjectPosY');
+      if(x&&qx) qx.value=x.value;
+      if(y&&qy) qy.value=y.value;
+    }
+    function applyQuickObjectPosition(){
+      const qx=document.getElementById('quickObjectPosX'), qy=document.getElementById('quickObjectPosY');
+      const x=document.getElementById('objectPosX'), y=document.getElementById('objectPosY');
+      if(!qx||!qy||!x||!y)return;
+      x.value=qx.value; y.value=qy.value;
+      applyManualObjectPosition();
+    }
+    document.getElementById('quickApplyObjectPositionBtn')?.addEventListener('click',applyQuickObjectPosition);
+    document.getElementById('quickResetObjectPositionBtn')?.addEventListener('click',()=>{
+      const qx=document.getElementById('quickObjectPosX'), qy=document.getElementById('quickObjectPosY');
+      if(qx)qx.value='50'; if(qy)qy.value='50';
+      applyQuickObjectPosition();
+    });
+    ['quickObjectPosX','quickObjectPosY'].forEach(id=>{
+      document.getElementById(id)?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyQuickObjectPosition();}});
+    });
+    const originalSyncObjectPositionInputs=syncObjectPositionInputs;
+    syncObjectPositionInputs=function(){ originalSyncObjectPositionInputs(); syncQuickPositionInputs(); };
+    syncQuickPositionInputs();
     ['objectPosX','objectPosY'].forEach(id=>{
       const input=document.getElementById(id);
-      input?.addEventListener('change',()=>{
-        const x=Number(document.getElementById('objectPosX').value);
-        const y=Number(document.getElementById('objectPosY').value);
-        if(Number.isFinite(x)&&Number.isFinite(y))setSelectedObjectCenterPercent(x,y);
-      });
+      input?.addEventListener('change',applyManualObjectPosition);
+      input?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyManualObjectPosition();}});
     });
 
     // Weight ranges actually loaded from Google Fonts (other fonts have a single weight)
@@ -6751,7 +6847,15 @@ If you want to offset all timestamps of a track such that the first one is zero,
     document.getElementById('exportSelectNoneBtn')?.addEventListener('click', selectNoneScenesForExport);
 
     async function waitForExportAssets(timeoutMs) {
-      timeoutMs = timeoutMs || 4000;
+      timeoutMs = timeoutMs || 12000;
+      // Resolve every design-image source before MP4 frames are rendered. A stale
+      // _img property from an imported project must never reach drawImage().
+      await Promise.all(designItems.filter(it => it.type === 'image' && it.src).map(async it => {
+        if (!(it._img instanceof HTMLImageElement) || !it._img.complete || !it._img.naturalWidth) {
+          try { it._img = await loadImg(it.src); }
+          catch (err) { it._img = null; console.warn('Skipping unavailable design image during MP4 export:', err); }
+        }
+      }));
       const startAt = performance.now();
       while (performance.now() - startAt < timeoutMs) {
         let pending = false;
